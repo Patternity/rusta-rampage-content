@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "rarity_weights": {
+    "common": 6000,
+    "uncommon": 2500,
+    "rare": 1000,
+    "epic": 350,
+    "legendary": 120,
+    "mythic": 30
+  },
+  "luck": {
+    "per_boss": 12,
+    "victory": 25,
+    "per_wave": 1,
+    "combo_step": 25,
+    "per_combo_step": 3,
+    "combo_cap": 12
+  },
+  "presents": {
+    "base": 1,
+    "bosses_for_second": 2,
+    "victory": 1
+  },
+  "category_weights": {
+    "furniture": 100,
+    "lighting": 100,
+    "music": 100,
+    "plants": 100,
+    "decor": 100,
+    "trophies": 100,
+    "pets": 100
+  },
+  "manifestation": {
+    "chill": {
+      "weight": 150,
+      "health": 115
+    },
+    "focus": {
+      "weight": 200,
+      "health": 130
+    },
+    "obsession": {
+      "weight": 300,
+      "health": 160
+    }
+  },
+  "rooms": [
+    {
+      "presents": 0,
+      "width": 900,
+      "height": 640
+    },
+    {
+      "presents": 4,
+      "width": 1100,
+      "height": 760
+    },
+    {
+      "presents": 12,
+      "width": 1350,
+      "height": 900
+    },
+    {
+      "presents": 30,
+      "width": 1650,
+      "height": 1050
+    }
+  ],
+  "items": [
+    {"key": "sofa", "name": "Eternal Chill Sofa", "says": "it has been expecting you", "category": "furniture", "rarity": "common"},
+    {"key": "bean", "name": "Bean There Bag", "says": "done that too", "category": "furniture", "rarity": "common"},
+    {"key": "table", "name": "Table of Contentment", "says": "chapter one: sit down", "category": "furniture", "rarity": "uncommon"},
+    {"key": "hammock", "name": "Hammock of No Plans", "says": "your calendar just sighed", "category": "furniture", "rarity": "rare"},
+    {"key": "bar", "name": "Juice Bar of Destiny", "says": "one mango, shaken by fate", "category": "furniture", "rarity": "epic"},
+    {"key": "couch", "name": "Legendary Couch of Absolute Laziness", "says": "nobody has ever stood up from it", "category": "furniture", "rarity": "legendary"},
+    {"key": "throne", "name": "Throne of Doing Nothing", "says": "long may you snooze", "category": "furniture", "rarity": "mythic"},
+    {"key": "lava", "name": "Cosmic Lava Lamp", "says": "blob. blob. enlightenment. blob.", "category": "lighting", "rarity": "common"},
+    {"key": "garland", "name": "String Theory Lights", "says": "eleven dimensions, one plug", "category": "lighting", "rarity": "uncommon"},
+    {"key": "neon", "name": "Neon Sign of Vague Wisdom", "says": "it says yes. to what?", "category": "lighting", "rarity": "rare"},
+    {"key": "disco", "name": "Disco Ball of Second Chances", "says": "everybody deserves another spin", "category": "lighting", "rarity": "epic"},
+    {"key": "stars", "name": "Pocket Universe Projector", "says": "batteries and gravity included", "category": "lighting", "rarity": "legendary"},
+    {"key": "sun", "name": "Tiny Domesticated Sun", "says": "feed it compliments", "category": "lighting", "rarity": "mythic"},
+    {"key": "records", "name": "Stack of Unpaid Vinyl", "says": "the label sends its regards", "category": "music", "rarity": "common"},
+    {"key": "bongos", "name": "Bongos of Mild Protest", "says": "bum. and i mean it.", "category": "music", "rarity": "uncommon"},
+    {"key": "guitar", "name": "Guitar That Knows One Song", "says": "anyway, here it is again", "category": "music", "rarity": "rare"},
+    {"key": "speaker", "name": "Speaker of the House", "says": "order! order! bass!", "category": "music", "rarity": "epic"},
+    {"key": "turntable", "name": "Turntable of Eternal Sunday", "says": "side b is also sunday", "category": "music", "rarity": "legendary"},
+    {"key": "organ", "name": "Organ of Inner Peace", "says": "surgically relaxing", "category": "music", "rarity": "mythic"},
+    {"key": "cactus", "name": "Emotional Support Cactus", "says": "hugs available, terms apply", "category": "plants", "rarity": "common"},
+    {"key": "palm", "name": "Palm of My Hand", "says": "high five!", "category": "plants", "rarity": "uncommon"},
+    {"key": "mushroom", "name": "Mushroom on the Night Shift", "says": "it glows so you can sleep", "category": "plants", "rarity": "rare"},
+    {"key": "flower", "name": "Flower That Flowers Back", "says": "it thinks you smell nice", "category": "plants", "rarity": "epic"},
+    {"key": "bonsai", "name": "Bonsai Older Than Monday", "says": "it remembers the first weekend", "category": "plants", "rarity": "legendary"},
+    {"key": "fir", "name": "Fir of Endless Holidays", "says": "happy whatever it is!", "category": "plants", "rarity": "mythic"},
+    {"key": "rug", "name": "Rug of Questionable Geometry", "says": "all corners are inner corners", "category": "decor", "rarity": "common"},
+    {"key": "flag", "name": "Flag of No Nation", "says": "population: everybody", "category": "decor", "rarity": "common"},
+    {"key": "poster", "name": "Poster of a Better Poster", "says": "the other one is sold out", "category": "decor", "rarity": "uncommon"},
+    {"key": "tapestry", "name": "Tapestry of Soft Edges", "says": "it tells a story. slowly.", "category": "decor", "rarity": "rare"},
+    {"key": "catcher", "name": "Dream Catcher and Releaser", "says": "the small ones go back", "category": "decor", "rarity": "epic"},
+    {"key": "statue", "name": "Statue of Someone Relaxing", "says": "it took forty years to sit down", "category": "decor", "rarity": "legendary"},
+    {"key": "carpet", "name": "Carpet That Almost Flies", "says": "any day now", "category": "decor", "rarity": "mythic"},
+    {"key": "chest", "name": "Chest of Someone's Socks", "says": "one of each pair", "category": "trophies", "rarity": "common"},
+    {"key": "mail", "name": "Stuffed Unread Email", "says": "still unread, now decorative", "category": "trophies", "rarity": "uncommon"},
+    {"key": "crystal", "name": "Crystal of Mostly Clear Thoughts", "says": "where did i put my, oh", "category": "trophies", "rarity": "rare"},
+    {"key": "clock", "name": "Alarm Clock That Gave Up", "says": "five more eternities", "category": "trophies", "rarity": "epic"},
+    {"key": "skull", "name": "Monday's Skull", "says": "it still asks about your weekend", "category": "trophies", "rarity": "legendary"},
+    {"key": "mango", "name": "Golden Mango of the Ancients", "says": "ripe since the bronze age", "category": "trophies", "rarity": "mythic"},
+    {"key": "dancer", "name": "Dancing Cactus Kevin", "says": "kevin knows both moves", "category": "pets", "rarity": "common"},
+    {"key": "toad", "name": "Chill Toad of Approval", "says": "ribbit. which means well done.", "category": "pets", "rarity": "uncommon"},
+    {"key": "chameleon", "name": "Chameleon Too Lazy to Blend In", "says": "you can see me. so what.", "category": "pets", "rarity": "rare"},
+    {"key": "cat", "name": "Cat Who Thinks Therefore Naps", "says": "if a bowl is empty, am i?", "category": "pets", "rarity": "epic"},
+    {"key": "dragon", "name": "Small Dragon With Big Opinions", "says": "actually, it is smoke season", "category": "pets", "rarity": "legendary"},
+    {"key": "cloud", "name": "Cloud That Followed You Home", "says": "can we keep it?", "category": "pets", "rarity": "mythic"}
+  ]
+}

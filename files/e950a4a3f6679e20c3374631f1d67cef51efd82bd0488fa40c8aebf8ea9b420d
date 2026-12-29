@@ -1,0 +1,38 @@
+{
+  "events": [
+    {
+      "key": "winter", "name": "Let It Slow", "from": "12-15", "to": "01-15",
+      "modifiers": ["slow"], "gift": "snowcat", "floor": "ocean",
+      "visitors": {
+        "weight": 1,
+        "enemies": {
+          "snowflake": { "body": "star", "color": "sky", "eyes": "worried", "mouth": "gasp", "extras": ["party_hat"], "theme": "home", "hp": 16, "size": 20, "speed": 120, "gait": "zigzag" }
+        }
+      }
+    },
+    {
+      "key": "spring", "name": "Everything Sprouts", "from": "03-20", "to": "04-10",
+      "modifiers": ["feast"], "gift": "sprout", "floor": "jungle"
+    },
+    {
+      "key": "summer", "name": "Out Of Office", "from": "07-01", "to": "07-31",
+      "modifiers": ["loud"], "gift": "surfsun", "floor": "sunset"
+    },
+    {
+      "key": "haunted", "name": "Night Of The Living Emails", "from": "10-24", "to": "11-07",
+      "level": "haunted_office", "gift": "ghostmail"
+    }
+  ],
+  "daily": [
+    { "level": "campaign", "modifiers": ["rush"] },
+    { "level": "campaign", "modifiers": ["hail", "feast"] },
+    { "level": "haunted_office", "modifiers": ["loud"] },
+    { "level": "campaign", "modifiers": ["crowd", "loud"] },
+    { "level": "haunted_office", "modifiers": ["feast"] }
+  ],
+  "weekly": [
+    { "level": "haunted_office", "modifiers": ["rush", "loud"] },
+    { "level": "campaign", "modifiers": ["crowd", "hail", "feast"] },
+    { "level": "campaign", "modifiers": ["rush", "crowd", "loud"] }
+  ]
+}

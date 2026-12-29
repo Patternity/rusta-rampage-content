@@ -1,0 +1,84 @@
+{
+  "format": 1,
+  "title": "the haunted office",
+  "floor": "night",
+  "arena": "cozy",
+  "maps": {
+    "cubicles": [
+      ".................",
+      "..bb...f.f...bb..",
+      "..b...........b..",
+      ".................",
+      "..s...........s..",
+      ".................",
+      ".................",
+      ".................",
+      "..b...cc.cc...b..",
+      "..bb.........bb..",
+      "................."
+    ]
+  },
+  "enemies": {
+    "ghost": {
+      "body": "ghost", "color": "teal", "eyes": "worried", "mouth": "gasp", "theme": "home",
+      "hp": 20, "size": 25, "speed": 115, "gait": "wobble"
+    },
+    "error": {
+      "body": "monitor", "color": "sky", "eyes": "wide", "mouth": "flat", "extras": ["headphones"], "theme": "tech",
+      "hp": 40, "size": 27, "speed": 80, "gait": "keep_distance", "rest": 2.5, "range": 600,
+      "attacks": [{ "type": "fan", "shot": "digit", "count": 2, "speed": 230 }]
+    },
+    "mosquito": {
+      "body": "orb", "color": "orange", "eyes": "cyclops", "mouth": "grin", "extras": ["horns"], "theme": "sleep",
+      "hp": 14, "size": 17, "speed": 170, "gait": "zigzag", "rest": 2.5, "range": 300,
+      "attacks": [{ "type": "charge", "times": 1 }]
+    },
+    "star_worker": {
+      "body": "star", "color": "gold", "eyes": "angry", "mouth": "grin", "extras": ["bow", "crown"], "theme": "office",
+      "hp": 60, "size": 32, "speed": 90, "gait": "hop",
+      "split": { "into": "ghost", "count": 2 }
+    },
+    "printer": {
+      "body": "monitor", "color": "orange", "eyes": "many", "mouth": "zigzag", "extras": ["steam", "tie"], "theme": "tech",
+      "hp": 1700, "size": 70, "speed": 90, "gait": "drift", "rest": 1.5,
+      "attacks": [
+        { "type": "fan", "shot": "page", "count": 5, "volleys": 3, "speed": 240 },
+        { "type": "rain", "style": "todo", "secs": 2.5 },
+        { "type": "summon", "who": ["error", "ghost"], "count": 2 }
+      ],
+      "boss": {
+        "title": "the angry printer",
+        "taunt": "have you tried turning it off?",
+        "farewell": "Turned off and on again!",
+        "furious": "PAPER JAM!",
+        "shouts": ["PAPER JAM!", "UPDATING... 3%", "404: JOY NOT FOUND"]
+      }
+    },
+    "manager": {
+      "body": "ghost", "color": "purple", "eyes": "cyclops", "mouth": "scowl", "extras": ["crown", "tie", "horns"], "theme": "office",
+      "hp": 4200, "size": 84, "speed": 85, "gait": "chase", "rest": 1.4,
+      "attacks": [
+        { "type": "blink", "shot": "orb", "count": 12 },
+        { "type": "beams", "hands": 3, "secs": 3 },
+        { "type": "spiral", "shot": "coffee", "arms": 3, "secs": 2.4 },
+        { "type": "stomp", "shot": "question", "count": 12 }
+      ],
+      "boss": {
+        "title": "haunted manager",
+        "taunt": "it is not angry, just disappointed",
+        "farewell": "Out of office forever!",
+        "auras": ["gloom"],
+        "furious": "GET A REAL JOB!",
+        "shouts": ["SHARE YOUR SCREEN!", "IS THIS A BAD TIME?", "ONE MORE THING..."]
+      }
+    }
+  },
+  "waves": [
+    { "count": 16, "mix": { "ghost": 3, "mosquito": 1 }, "map": "cubicles" },
+    { "count": 22, "mix": { "ghost": 3, "mosquito": 1, "error": 1 }, "map": "cubicles" },
+    { "boss": "printer", "mix": { "ghost": 1 } },
+    { "count": 28, "mix": { "ghost": 3, "mosquito": 1, "error": 1, "star_worker": 1 }, "map": "cubicles" },
+    { "count": 34, "mix": { "ghost": 3, "mosquito": 2, "error": 1, "star_worker": 1 }, "map": "cubicles" },
+    { "boss": "manager", "mix": { "ghost": 2, "mosquito": 1 } }
+  ]
+}

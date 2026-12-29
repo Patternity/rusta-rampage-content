@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "content": 1,
+  "title": "first breath",
+  "schema": 1,
+  "engine_min": "0.2.0",
+  "engine_max": null,
+  "simulation": 1,
+  "gameplay_hash": "73c6da7f6377d5d942e0e71c6bdd27f65e3ba7ae9275604efece4f12513287f2",
+  "assets_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files": {
+    "gameplay/balance.json": {
+      "size": 4217,
+      "sha256": "2bf56e9fa883fcf90345470b8877164099efc8bf43e3c940fff43d272e2dab9a"
+    },
+    "gameplay/levels/campaign.json": {
+      "size": 8866,
+      "sha256": "b886836f17d11d4e763d538595e984fd55de2d2a2b2b127669db8c03f744d6ab"
+    },
+    "gameplay/levels/haunted_office.json": {
+      "size": 3517,
+      "sha256": "0a999e0911e6d41d54a7e157e11fb2048d176f4a4cdf5fc8e401ac100628ec13"
+    },
+    "gameplay/rules/room-1.json": {
+      "size": 7085,
+      "sha256": "81f5d3cd67d45c5e4da45511a014869c5f9a81ca2ba6e49bb2548478222b9d8c"
+    },
+    "gameplay/rules/room-2.json": {
+      "size": 12748,
+      "sha256": "3b8d8dc2e65fd2e4fa17acf54d284c9fd0c1b4ae3b194dbcf2c9a398c7341dc6"
+    },
+    "gameplay/season.json": {
+      "size": 1462,
+      "sha256": "e950a4a3f6679e20c3374631f1d67cef51efd82bd0488fa40c8aebf8ea9b420d"
+    }
+  }
+}

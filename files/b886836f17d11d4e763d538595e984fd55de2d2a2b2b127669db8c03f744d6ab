@@ -1,0 +1,213 @@
+{
+  "format": 1,
+  "title": "bad vibes rampage",
+  "floor": "rasta",
+  "arena": "big",
+  "maps": {
+    "garden": [
+      ".........................",
+      ".........................",
+      "...ttt...tt...tt...ttt...",
+      "...t......t...t......t...",
+      ".........................",
+      ".........................",
+      ".....tt...........tt.....",
+      ".........................",
+      ".........................",
+      ".tt...................tt.",
+      ".t......pp.....pp......t.",
+      "........pp.....pp........",
+      "....t.....t...t.....t....",
+      "....tt....ttttt....tt....",
+      ".........................",
+      "........................."
+    ],
+    "yard": [
+      ".........................",
+      "..cc.................cc..",
+      "..c.....tt.....tt.....c..",
+      "........f...b...f........",
+      ".....cc.f.......f.cc.....",
+      ".........................",
+      ".bb...................bb.",
+      ".b.....................b.",
+      ".........................",
+      ".....f.............f.....",
+      ".....f...cc.b.cc...f.....",
+      "..........c...c..........",
+      "..tt.................tt..",
+      "..t.....bb.....bb.....t..",
+      ".........................",
+      "........................."
+    ],
+    "office": [
+      ".........................",
+      "..bbbb..bb.....bb..bbbb..",
+      "..b...................b..",
+      "..b....c..b...b..c....b..",
+      ".........................",
+      ".........................",
+      "..cc.................cc..",
+      "......f...........f......",
+      "......f...........f......",
+      ".........................",
+      "..b....bbpp...ppbb....b..",
+      "..b......ppp.ppp......b..",
+      "..bbb..c.........c..bbb..",
+      ".......c..bbbbb..c.......",
+      ".........................",
+      "........................."
+    ],
+    "club": [
+      ".........................",
+      "....s...............s....",
+      "..r.....cc..r..cc.....r..",
+      "..........ff.ff..........",
+      "......f...........f......",
+      "......f...........f......",
+      ".ss...................ss.",
+      ".........................",
+      "..pp.................pp..",
+      "..pp.................pp..",
+      "......b..ts...st..b......",
+      "......bb.........bb......",
+      "..r...................r..",
+      "....c....r..s..r....c....",
+      ".........................",
+      "........................."
+    ],
+    "stage": [
+      ".........................",
+      ".........................",
+      "...r.....p.....p.....r...",
+      "..........t...t..........",
+      ".........................",
+      ".....s.............s.....",
+      ".........................",
+      ".........................",
+      ".........................",
+      ".........................",
+      ".....s.............s.....",
+      ".........................",
+      "............r............",
+      "...r.....p.....p.....r...",
+      ".........................",
+      "........................."
+    ]
+  },
+  "enemies": {
+    "grump": {
+      "body": "blob", "color": "grey", "eyes": "angry", "mouth": "frown", "theme": "mood",
+      "hp": 24, "size": 24, "speed": 105, "gait": "wobble"
+    },
+    "email": {
+      "body": "envelope", "color": "cream", "eyes": "angry", "mouth": "flat", "extras": ["badge"], "theme": "mail",
+      "hp": 12, "size": 19, "speed": 205, "gait": "zigzag"
+    },
+    "coffee": {
+      "body": "mug", "color": "cream", "eyes": "sleepy", "mouth": "gasp", "extras": ["steam"], "theme": "coffee",
+      "hp": 34, "size": 23, "speed": 95, "gait": "keep_distance", "rest": 2, "range": 620,
+      "attacks": [{ "type": "fan", "shot": "coffee", "count": 1, "speed": 270 }]
+    },
+    "alarm": {
+      "body": "alarm", "color": "red", "eyes": "angry", "mouth": "gasp", "theme": "sleep",
+      "hp": 42, "size": 25, "speed": 140, "gait": "hop", "rest": 2.4, "range": 250,
+      "attacks": [{ "type": "ring", "shot": "orb", "count": 9, "speed": 205 }]
+    },
+    "meeting": {
+      "body": "board", "color": "blue", "eyes": "angry", "mouth": "scowl", "theme": "office",
+      "hp": 110, "size": 40, "speed": 62, "gait": "chase",
+      "split": { "into": "follow_up", "count": 3 }
+    },
+    "follow_up": {
+      "body": "card", "color": "sky", "eyes": "angry", "mouth": "flat", "theme": "office",
+      "hp": 18, "size": 19, "speed": 165, "gait": "wobble"
+    },
+    "worry": {
+      "body": "orb", "color": "purple", "eyes": "wide", "mouth": "gasp", "theme": "thoughts",
+      "hp": 9, "size": 15, "speed": 185, "gait": "wobble"
+    },
+    "anxiety": {
+      "body": "spiky", "color": "purple", "eyes": "many", "mouth": "zigzag", "theme": "thoughts",
+      "hp": 1500, "size": 66, "speed": 130, "gait": "drift", "rest": 1.5,
+      "attacks": [
+        { "type": "blink", "shot": "orb", "count": 14 },
+        { "type": "fan", "shot": "question", "count": 5, "volleys": 3, "speed": 260 },
+        { "type": "summon", "who": ["worry"], "count": 3 },
+        { "type": "spiral", "shot": "question", "arms": 3, "secs": 2.3, "speed": 195 }
+      ],
+      "boss": {
+        "title": "anxiety",
+        "taunt": "what if you left the stove on?",
+        "farewell": "Anxiety left the chat!",
+        "shouts": ["WHAT IF?!", "THEY SAW THAT!", "DID I LOCK IT?", "WE NEED TO TALK", "SEEN 14:02. NO REPLY."]
+      }
+    },
+    "deadline": {
+      "body": "clock", "color": "red", "eyes": "angry", "mouth": "scowl", "theme": "office",
+      "hp": 3300, "size": 74, "speed": 120, "gait": "chase", "rest": 1.6,
+      "attacks": [
+        { "type": "charge", "times": 2 },
+        { "type": "ring", "shot": "digit", "count": 12, "volleys": 2, "speed": 200 },
+        { "type": "beams", "hands": 2, "secs": 3.7, "long": true }
+      ],
+      "boss": {
+        "title": "deadline",
+        "taunt": "it was due yesterday",
+        "farewell": "Deadline cancelled!",
+        "shouts": ["TICK TOCK!", "EOD MEANS NOW!", "ASAP!!!", "ANY UPDATES?", "IT'S JUST ONE BUTTON"]
+      }
+    },
+    "depression": {
+      "body": "cloud", "color": "night", "eyes": "sleepy", "mouth": "frown", "extras": ["party_hat", "tears"], "theme": "mood",
+      "hp": 5600, "size": 92, "speed": 60, "gait": "chase", "rest": 1.5,
+      "attacks": [
+        { "type": "ring", "shot": "tear", "count": 9, "volleys": 3, "speed": 165 },
+        { "type": "summon", "who": ["grump"], "count": 3 },
+        { "type": "rain", "style": "drops", "secs": 3.2 }
+      ],
+      "boss": {
+        "title": "depression",
+        "taunt": "it has seen your backlog",
+        "farewell": "Sun's out, mon!",
+        "auras": ["gloom", "pull"],
+        "shouts": ["meh...", "why bother...", "stay in bed...", "everything is grey...", "*sigh*"]
+      }
+    },
+    "monday": {
+      "body": "calendar", "color": "cream", "eyes": "angry", "mouth": "scowl", "extras": ["tie", "briefcase"], "theme": "office",
+      "hp": 9500, "size": 86, "speed": 95, "gait": "chase", "rest": 1.3,
+      "attacks": [
+        { "type": "stomp", "shot": "page", "count": 16 },
+        { "type": "rain", "style": "todo", "secs": 2.8 },
+        { "type": "summon", "who": ["email", "alarm", "coffee", "follow_up"], "count": 3 },
+        { "type": "spiral", "shot": "coffee", "arms": 4, "secs": 2.6, "speed": 205 },
+        { "type": "fan", "shot": "page", "count": 7, "volleys": 3, "speed": 265 }
+      ],
+      "boss": {
+        "title": "monday",
+        "taunt": "nobody invited it. it came anyway.",
+        "farewell": "It's Friday now!",
+        "furious": "NO WEEKEND FOR YOU!",
+        "shouts": [
+          "QUICK SYNC?", "PER MY LAST EMAIL...", "CIRCLE BACK!", "STAND-UP IN 5!", "WHO BROKE PROD?",
+          "LET'S TAKE IT OFFLINE", "YOU'RE ON MUTE!"
+        ]
+      }
+    }
+  },
+  "waves": [
+    { "count": 17, "mix": { "grump": 2, "email": 1 }, "map": "garden" },
+    { "count": 22, "mix": { "grump": 4, "email": 2, "coffee": 2 }, "map": "garden" },
+    { "boss": "anxiety", "mix": { "grump": 1, "email": 2 }, "map": "stage" },
+    { "count": 32, "mix": { "grump": 3, "email": 1, "coffee": 1, "alarm": 1 }, "map": "yard" },
+    { "count": 37, "mix": { "grump": 7, "email": 2, "coffee": 2, "alarm": 2, "meeting": 2 }, "map": "yard" },
+    { "boss": "deadline", "mix": { "grump": 1, "email": 2 }, "map": "stage" },
+    { "count": 47, "mix": { "grump": 7, "email": 2, "coffee": 2, "alarm": 2, "meeting": 2 }, "map": "office" },
+    { "count": 52, "mix": { "grump": 7, "email": 2, "coffee": 2, "alarm": 2, "meeting": 2 }, "map": "office" },
+    { "boss": "depression", "mix": { "grump": 1, "email": 2 }, "map": "stage" },
+    { "count": 62, "mix": { "grump": 7, "email": 2, "coffee": 2, "alarm": 2, "meeting": 2 }, "map": "club" },
+    { "count": 67, "mix": { "grump": 7, "email": 2, "coffee": 2, "alarm": 2, "meeting": 2 }, "map": "club" },
+    { "boss": "monday", "mix": { "grump": 1, "email": 2 }, "map": "stage" }
+  ]
+}
