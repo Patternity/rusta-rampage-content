@@ -1,0 +1,9 @@
+fn draw(g, face, mood) {
+    let w = face.mouth_w;
+    let from = [];
+    for i in 0..9 {
+        let to = [w * (i / 4.0 - 1.0), face.mouth_y + w * if i % 2 == 0 { 0.17 } else { -0.17 } * mood.loud];
+        if i > 0 { g.line(from, to, max(w * 0.24, 2.5) * 0.8, INK); }
+        from = to;
+    }
+}

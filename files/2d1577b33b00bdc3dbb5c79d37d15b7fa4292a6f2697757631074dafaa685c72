@@ -1,0 +1,20 @@
+// Plastic. Needs no water, gets some anyway.
+let PLASTIC = rgb(0.42, 0.62, 0.45);
+let CUP = rgb(0.86, 0.84, 0.8);
+
+fn draw(g, on, time) {
+    g.limb([0, 8], [0, -24], 13, PLASTIC);
+    g.limb([-14, -9], [-14, -16], 6, PLASTIC);
+    g.limb([0, -5], [-14, -7], 6, PLASTIC);
+    g.line([0, 6], [0, -24], 13, PLASTIC);
+    g.line([4, -26], [4, 4], 1.4, fade(INK, 0.35));
+    g.line([-3, -24], [-3, 4], 2, fade(WHITE, 0.3));
+    // The price tag is still on it.
+    g.line([7, -20], [16, -12], 1.4, INK);
+    let tag = g.moved(20, -7).rotated(if on { (time * 1.5).sin() * 0.25 } else { 0.1 });
+    tag.slab(0, 0, 13, 9, CREAM);
+    tag.line([-3, 0], [3, 0], 2.4, RED);
+    g.slab(0, 18, 25, 18, CUP);
+    g.slab(0, 9, 29, 5, CUP);
+    g.rect(0, 20, 25, 3, fade(INK, 0.15));
+}

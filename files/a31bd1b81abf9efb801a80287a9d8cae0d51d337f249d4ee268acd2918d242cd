@@ -1,0 +1,115 @@
+// The last one: Rusta in his white tiger costume, and in a tuxedo.
+
+let DARK = rgb(0.2, 0.13, 0.24);
+
+fn draw(g, on, time) {
+    let fur = rgb(0.97, 0.96, 1.0);
+    let stripe = rgb(0.2, 0.19, 0.27);
+    let pink = rgb(1.0, 0.65, 0.72);
+    let skin = rgb(0.48, 0.3, 0.2);
+    let suit = rgb(0.13, 0.11, 0.19);
+    let satin = rgb(0.33, 0.29, 0.45);
+    if on {
+        for i in 0..12 {
+            let ray = g.moved(0.0, -44.0).rotated(i * TAU / 12.0 + time * 0.2);
+            ray.tri([0.0, 0.0], [82.0, -11.0], [82.0, 11.0], fade([RED, GOLD, GREEN][i % 3], 0.24));
+        }
+    }
+    // The pedestal.
+    g.slab(0.0, 22.0, 78.0, 14.0, DARK);
+    g.tricolor(0.0, 22.0, 64.0, 2.6);
+    g.slab(0.0, 11.0, 60.0, 8.0, GOLD);
+    // A striped tail that waves when nobody looks.
+    let wave = (time * 1.6).sin() * 4.0;
+    let tail = [[14.0, 0.0], [28.0, -1.0], [36.0, -11.0], [35.0 + wave * 0.5, -23.0], [41.0 + wave, -32.0]];
+    for part in [[14.0, INK], [8.5, fur]] {
+        let w = part[0];
+        let c = part[1];
+        for i in 1..tail.len() {
+            let b = tail[i];
+            g.line(tail[i - 1], b, w, c);
+            g.circ(b[0], b[1], w / 2.0, c);
+        }
+    }
+    for part in [[28.0, -1.0], [36.0, -12.0], [35.0 + wave * 0.5, -23.0]] { let x = part[0]; let y = part[1]; g.circ(x, y, 3.6, stripe); }
+    g.circ(41.0 + wave, -32.0, 4.4, stripe);
+    // Trousers and paws.
+    for s in [-1.0, 1.0] {
+        g.limb([s * 8.0, -8.0], [s * 9.0, 1.0], 10.0, suit);
+        g.blob(s * 11.0, 5.0, 9.5, 5.0, fur);
+        for d in [-3.0, 1.0] { g.line([s * 12.0 + d, 3.0], [s * 12.0 + d, 6.5], 1.6, stripe); }
+    }
+    // The left paw rests on the hip, the right one waves.
+    g.limb([-14.0, -30.0], [-27.0, -20.0], 9.0, suit);
+    g.limb([-27.0, -20.0], [-18.0, -11.0], 8.0, suit);
+    g.blob(-17.0, -10.0, 5.5, 5.0, fur);
+    let hello = if on { (time * 3.2).sin() * 3.0 } else { 0.0 };
+    g.limb([14.0, -30.0], [28.0, -36.0], 9.0, suit);
+    g.limb([28.0, -36.0], [33.0 + hello * 0.6, -50.0], 8.0, suit);
+    g.line([28.5 + hello * 0.6, -50.0], [37.5 + hello * 0.6, -51.0], 4.0, WHITE);
+    let paw = g.moved(34.0 + hello, -58.0);
+    paw.blob(0.0, 0.0, 8.5, 8.0, fur);
+    paw.ell(0.0, 2.0, 3.8, 3.0, pink);
+    for part in [[-4.8, -3.0], [0.0, -5.0], [4.8, -3.0]] { let x = part[0]; let y = part[1]; paw.circ(x, y, 1.8, pink); }
+    // The tuxedo.
+    g.blob(0.0, -20.0, 19.0, 17.0, suit);
+    g.tri([-9.0, -36.0], [9.0, -36.0], [0.0, -8.0], WHITE);
+    g.tri([-9.5, -37.0], [-17.0, -27.0], [-1.0, -8.0], satin);
+    g.tri([9.5, -37.0], [17.0, -27.0], [1.0, -8.0], satin);
+    for y in [-23.0, -17.0] { g.circ(0.0, y, 1.5, INK); }
+    g.circ(0.0, -6.0, 1.8, GOLD);
+    // A flower in the buttonhole.
+    g.flower(12.5, -24.0, 5.0, INK, time * 0.4);
+    g.flower(12.5, -24.0, 3.7, RED, time * 0.4);
+    // Dreadlocks look out from under the hood.
+    for s in [-1.0, 1.0] {
+        for (x, i) in [15.0, 21.0] {
+            let end = [s * (x + 1.0) + (time * 1.3 + i).sin(), -36.0 - i * 5.0];
+            g.line([s * x * 0.85, -52.0], end, 8.5, INK);
+            g.line([s * x * 0.85, -52.0], end, 4.5, rgb(0.3, 0.17, 0.12));
+            g.circ(end[0], end[1], 3.0, [GOLD, GREEN][i]);
+        }
+    }
+    // The hood of the tiger.
+    for s in [-1.0, 1.0] {
+        g.blob(s * 19.0, -84.0, 8.5, 8.5, fur);
+        g.circ(s * 19.0, -83.0, 4.6, pink);
+    }
+    g.blob(0.0, -63.0, 28.0, 25.0, fur);
+    // Stripes: three on top, two on every cheek.
+    for part in [[-8.0, 7.0], [0.0, 10.0], [8.0, 7.0]] {
+        let x = part[0];
+        let len = part[1];
+        g.tri([x - 2.6, -87.0 + x.abs() * 0.12], [x + 2.6, -87.0 + x.abs() * 0.12], [x * 0.7, -87.0 + len], stripe);
+    }
+    for s in [-1.0, 1.0] {
+        for y in [-66.0, -57.0] {
+            g.tri([s * 27.5, y - 2.8], [s * 27.0, y + 2.8], [s * 19.5, y + 0.6], stripe);
+        }
+    }
+    // The face inside.
+    g.ell(0.0, -58.0, 19.5, 16.5, INK);
+    g.ell(0.0, -58.0, 17.5, 14.5, skin);
+    g.shades(0.0, -61.0, 7.4);
+    g.ell(0.0, -54.5, 3.0, 2.0, blend(skin, INK, 0.35));
+    g.arc(0.0, -53.0, 7.0, 0.25, PI - 0.25, 2.6, WHITE);
+    // Fangs of the hood and a snow white beard line of fluff.
+    for s in [-1.0, 1.0] {
+        g.tri([s * 7.0 - 2.4, -73.5], [s * 7.0 + 2.4, -73.5], [s * 7.0, -67.5], WHITE);
+        for part in [[0.0, -1.5], [3.5, 1.5]] {
+            let dy = part[0];
+            let up = part[1];
+            g.line([s * 18.0, -53.0 + dy], [s * 33.0, -53.0 + dy + up], 1.3, INK);
+        }
+    }
+    // The tie comes last: nothing covers a bow tie.
+    for s in [-1.0, 1.0] {
+        g.tri([0.0, -38.0], [s * 13.5, -45.0], [s * 13.5, -31.0], INK);
+        g.tri([s * 2.0, -38.0], [s * 11.0, -42.0], [s * 11.0, -34.0], if s < 0.0 { RED } else { GREEN });
+    }
+    g.blob(0.0, -38.0, 1.6, 2.0, GOLD);
+    let k = (time * 0.6).fract();
+    let r = (k * PI).sin() * 6.0;
+    g.line([-24.0 - r, -78.0], [-24.0 + r, -78.0], 2.0, WHITE);
+    g.line([-24.0, -78.0 - r], [-24.0, -78.0 + r], 2.0, WHITE);
+}

@@ -1,0 +1,154 @@
+// Cold, who never sweats, not even on a Monday.
+
+
+// Corners as [x, y, sharp].
+let HEAD = shape([
+    [-23.0, 3.1, false], [-21.6, -0.2, false], [-19.5, -2.3, true], [-21.4, -12.2, true], [-18.0, -16.0, false],
+    [-14.1, -19.3, true], [-11.3, -16.9, true], [-4.5, -23.4, true], [3.4, -25.1, false], [11.7, -25.9, true],
+    [10.0, -17.7, true], [14.5, -18.9, true], [23.2, -14.6, true], [18.2, -5.6, true], [19.7, -1.8, true],
+    [22.2, 0.2, false], [23.0, 3.1, false], [21.9, 6.1, false], [19.5, 7.4, true], [16.6, 11.4, false],
+    [12.0, 14.0, false], [0.1, 16.3, false], [-11.1, 14.2, false], [-15.7, 12.0, false], [-19.2, 7.6, true],
+    [-21.8, 6.4, false],
+]);
+let FACE = shape([
+    [-18.1, -1.0, true], [-16.7, -5.1, false], [-13.1, -8.6, false], [-5.8, -10.3, false], [0.1, -10.6, false],
+    [8.7, -8.4, false], [16.4, -5.6, true], [18.7, -1.0, true], [20.9, 0.8, false], [21.4, 3.1, false],
+    [20.6, 5.1, false], [18.5, 6.2, true], [15.3, 10.1, false], [10.0, 13.0, false], [0.1, 15.0, false],
+    [-10.4, 13.0, false], [-15.0, 10.1, false], [-18.3, 6.2, true], [-20.7, 5.1, false], [-21.5, 3.1, false],
+    [-20.5, 0.5, false],
+]);
+let ICE = [
+    shape([
+        [-20.0, -11.4, true], [-14.1, -17.7, true], [-11.9, -14.9, true], [-13.3, -7.1, true], [-18.0, -3.0, true],
+    ]),
+    shape([
+        [-9.8, -16.7, true], [-4.2, -22.1, true], [10.0, -24.4, true], [8.2, -16.8, true], [6.1, -15.7, true],
+        [0.8, -7.8, true], [-11.0, -8.0, true],
+    ]),
+    shape([
+        [7.2, -15.0, true], [14.3, -17.5, true], [21.6, -14.2, true], [16.4, -5.4, true], [8.7, -7.8, true],
+        [3.2, -8.2, true],
+    ]),
+];
+let SHINE = [
+    shape([
+        [-20.0, -11.4, true], [-14.1, -17.7, true], [-15.2, -13.4, true], [-18.3, -10.9, true],
+    ]),
+    shape([
+        [-9.8, -16.7, true], [-4.2, -22.1, true], [10.0, -24.4, true], [-0.5, -18.1, true], [-5.8, -16.6, true],
+        [-11.0, -8.0, true],
+    ]),
+    shape([
+        [7.2, -15.0, true], [14.3, -17.5, true], [21.6, -14.2, true], [13.9, -12.2, true], [9.4, -12.4, true],
+        [3.2, -8.2, true],
+    ]),
+];
+let EYES = [
+    shape([
+        [-11.7, -4.8, true], [-5.8, -4.1, false], [-0.3, -0.6, true], [-0.9, 1.5, false], [-3.2, 3.8, false],
+        [-5.8, 4.3, false], [-9.4, 2.1, false], [-11.0, -1.5, false],
+    ]),
+    shape([
+        [14.4, -4.6, true], [10.0, -3.1, false], [6.7, -0.6, true], [7.7, 1.8, false], [10.4, 3.7, false],
+        [13.0, 2.5, false], [14.7, -0.5, false],
+    ]),
+];
+let NOSE = shape([
+    [1.9, 3.5, false], [4.4, 2.1, false], [7.2, 3.5, false], [5.7, 5.1, false], [4.6, 5.7, false],
+    [3.1, 4.8, false],
+]);
+let JACKET = shape([
+    [-10.0, -11.0], [-15.0, -2.0], [-16.8, 11.5], [-14.5, 14.0], [14.5, 14.0], [16.8, 11.5], [15.0, -2.0], [10.0, -11.0],
+]);
+let LEFT = shape([
+    [-8.0, -9.0, false], [-12.3, -1.5, false], [-13.9, 10.2, true], [-5.8, 11.6, true], [-4.2, 4.0, false], [-4.8, -9.0, true],
+]);
+let RIGHT = shape([
+    [8.0, -9.0, false], [12.3, -1.5, false], [13.9, 10.2, true], [8.0, 11.4, true], [5.6, 4.0, false], [5.6, -9.0, true],
+]);
+
+fn head(g, hero) {
+    let g = g.mirrored(hero.side);
+    let sky = rgb(0.34, 0.82, 1.0);
+    let blue = if hero.party { hue(hero.time * 1.5) } else { rgb(0.1, 0.45, 1.0) };
+    g.layer("head");
+    g.outline(HEAD, INK);
+    g.layer("crystals");
+    for s in ICE { g.outline(s, sky); }
+    // The light in the ice comes and goes.
+    let glow = blend(hero.skin, WHITE, 0.5 + 0.5 * (hero.time * 1.7).sin());
+    for s in SHINE { g.outline(s, glow); }
+    g.layer("face");
+    g.outline(FACE, hero.skin);
+    g.tri([-11.9, -15.0], [-9.8, -16.7], [-13.3, -6.3], INK);
+    g.tri([6.1, -16.0], [7.9, -15.2], [0.8, -7.4], INK);
+    g.layer("eyes");
+    let roll = [(hero.aim_x.abs() - 0.6) * 0.8, hero.aim_y * 0.8];
+    for e in EYES { g.outline(e, INK); }
+    for part in [[-5.4, 3.7], [10.8, 3.0]] {
+        let x = part[0];
+        let rx = part[1];
+        g.ell(x, -0.0, rx, 3.6, blue);
+    }
+    for part in [[-3.7, 2.8, -3.0], [9.0, 2.3, 8.7]] {
+        let x = part[0];
+        let rx = part[1];
+        let glint = part[2];
+        g.ell(x + roll[0], -0.6 + roll[1], rx, 3.1, INK);
+        g.circ(glint + roll[0], -0.2 + roll[1], 1.1, WHITE);
+    }
+    g.line([-11.2, -4.4], [-0.7, -0.6], 1.7, INK);
+    g.line([14.0, -4.3], [7.2, -0.6], 1.7, INK);
+    g.layer("mouth");
+    if hero.party {
+        g.ell(2.6, 7.4, 3.4, 2.9, INK);
+        g.ell(2.6, 8.3, 2.0, 1.4, sky);
+    } else {
+        g.arc(2.6, 5.6, 3.1, 0.05, 3.0, 1.2, INK);
+    }
+    g.outline(NOSE, INK);
+    g.ell(4.5, 3.8, 1.6, 0.8, sky);
+    g.layer("snowflake");
+    let flake = g.moved(13.5, 6.4);
+    for i in 0..6 {
+        let arm = flake.rotated(i * TAU / 6.0 + PI / 2.0);
+        arm.line([0.0, 0.0], [2.2, 0.0], 0.7, sky);
+        arm.line([1.2, 0.0], [1.9, 0.8], 0.6, sky);
+        arm.line([1.2, 0.0], [1.9, -0.8], 0.6, sky);
+    }
+}
+
+/// A warm jacket, zipped up and quilted, with a fur collar on top.
+fn body(g, hero) {
+    g.outline(JACKET, INK);
+    g.rect(0.6, 0.5, 6.6, 18.0, hero.shirt);
+    g.outline(LEFT, hero.suit);
+    g.outline(RIGHT, hero.suit);
+    // Zipped up, quilted, and a fur collar on top.
+    g.rect(0.6, 1.0, 11.0, 19.0, hero.suit);
+    for part in [[1.6, 12.0], [6.4, 12.6]] {
+        let y = part[0]; let half = part[1];
+        g.line([-half, y], [half, y], 1.1, INK);
+    }
+    for x in [-10.6, -7.8, 9.0, 11.6] {
+        g.rect(x, 10.2, 2.0, 1.9, hero.shirt);
+    }
+    g.rect(0.6, 3.5, 4.2, 17.0, INK);
+    g.rect(0.6, 3.6, 1.8, 14.8, hero.shirt);
+    for part in [[1.8, INK], [0.0, blend(hero.shirt, WHITE, 0.35)]] {
+        let grow = part[0]; let color = part[1];
+        for part in [[-11.0, -5.5], [-7.4, -3.6], [-3.6, -3.6], [4.8, -3.6], [8.6, -3.6], [12.0, -5.5]] {
+            let x = part[0]; let y = part[1];
+            g.circ(x, y, 2.9 + grow, color);
+        }
+    }
+}
+
+/// Warm boots with a light band.
+fn shoe(g, hero) {
+    let g = g.mirrored(hero.side);
+    g.ell(0.3, -1.2, 7.4, 5.4, INK);
+    g.ell(0.3, -1.4, 5.4, 3.6, rgb(0.14, 0.32, 0.65));
+    g.line([-3.0, -4.6], [2.4, -4.6], 1.8, rgb(0.65, 0.85, 1.0));
+    g.line([0.8, -1.8], [3.6, -1.6], 1.2, INK);
+}

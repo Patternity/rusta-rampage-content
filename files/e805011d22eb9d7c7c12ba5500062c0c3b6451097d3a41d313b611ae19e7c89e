@@ -1,0 +1,7 @@
+fn draw(g, face, time) {
+    for s in [-1.0, 1.0] {
+        let x = s * face.side * 0.6;
+        g.tri([x - face.eye_r, face.top + face.eye_r], [x + face.eye_r, face.top + face.eye_r], [x + s * face.eye_r, face.top - face.eye_r * 1.6], INK);
+        g.tri([x - face.eye_r * 0.5, face.top + face.eye_r * 0.7], [x + face.eye_r * 0.5, face.top + face.eye_r * 0.7], [x + s * face.eye_r * 0.8, face.top - face.eye_r], CREAM);
+    }
+}

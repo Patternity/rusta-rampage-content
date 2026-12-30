@@ -1,0 +1,33 @@
+{
+  "wallpaper": [
+    { "key": "sunrise" }, { "key": "stripes" }, { "key": "bubbles" }, { "key": "zigzag" }, { "key": "night sky" }, { "key": "bricks" },
+    { "key": "sticky notes", "set": "office" }, { "key": "seaside", "set": "beach" }, { "key": "big leaves", "set": "jungle" },
+    { "key": "fir forest", "set": "winter" }, { "key": "high scores", "set": "arcade" }, { "key": "record wall", "set": "lounge" }
+  ],
+  "floor": [
+    { "key": "planks" }, { "key": "chess" }, { "key": "shaggy" }, { "key": "lawn" }, { "key": "sand" }, { "key": "cosmos" },
+    { "key": "carpet tiles", "set": "office" }, { "key": "boardwalk", "set": "beach" }, { "key": "stepping stones", "set": "jungle" },
+    { "key": "knitted", "set": "winter" }, { "key": "neon squiggles", "set": "arcade" }, { "key": "long player", "set": "lounge" }
+  ],
+  "light": [
+    { "key": "candles", "light": { "colors": ["#40140d"], "power": 0.3 } },
+    { "key": "violet", "light": { "colors": ["#380559"], "power": 0.36 } },
+    { "key": "moonlight", "light": { "colors": ["#050f4d"], "power": 0.42 } },
+    { "key": "sunset", "light": { "colors": ["#731a33"], "power": 0.26 } },
+    { "key": "daylight", "light": { "colors": ["#000000"], "power": 0, "glow": 0.45 } },
+    { "key": "energy saving", "set": "office", "light": { "colors": ["#1f332b"], "power": 0.22, "glow": 0.6 } },
+    { "key": "golden noon", "set": "beach", "light": { "colors": ["#ffb340"], "power": 0.1, "glow": 0.6 } },
+    { "key": "under the canopy", "set": "jungle", "light": { "colors": ["#0a3319", "#1a3d0d"], "power": 0.32, "every": 9 } },
+    { "key": "northern lights", "set": "winter", "light": { "colors": ["#05335c", "#0a5947", "#3b1a66"], "power": 0.36, "every": 6 } },
+    { "key": "neon", "set": "arcade", "light": { "colors": ["#590a4d", "#0a2e66", "#331a73"], "power": 0.36, "every": 2.5 } },
+    { "key": "tube amp", "set": "lounge", "light": { "colors": ["#590f05", "#661f05"], "power": 0.34, "every": 3 } }
+  ],
+  "sets": [
+    { "key": "office", "name": "The Old Office", "says": "you won. it is your meeting room now", "price": 8000 },
+    { "key": "beach", "name": "Out Of Office", "says": "the reply comes back automatically", "price": 40000 },
+    { "key": "jungle", "name": "Deep In The Leaves", "says": "nobody has ever found a desk here", "price": 40000 },
+    { "key": "winter", "name": "Snowed In", "says": "sadly nobody can come to work today", "price": 60000 },
+    { "key": "arcade", "name": "One More Coin", "says": "the high score is yours. nobody checks", "price": 90000 },
+    { "key": "lounge", "name": "Side B", "says": "the good songs were always over here", "price": 150000 }
+  ]
+}

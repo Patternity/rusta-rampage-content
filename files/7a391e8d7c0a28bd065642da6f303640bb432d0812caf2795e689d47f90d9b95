@@ -1,0 +1,7 @@
+fn draw(g, face, time) {
+    let u = face.eye_r;
+    for x in [-face.eye_x, face.eye_x] {
+        let drop = (((time * 0.7 + x) % 1.0) + 1.0) % 1.0;
+        g.ell(x, face.eye_y + u * (1.0 + drop * 2.8), u * 0.27, u * 0.45, fade(SKYBLUE, 1.0 - drop));
+    }
+}

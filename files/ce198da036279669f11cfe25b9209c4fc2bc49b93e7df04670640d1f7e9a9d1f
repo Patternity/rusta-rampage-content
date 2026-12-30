@@ -1,0 +1,40 @@
+// The last boss, framed.
+
+fn draw(g, on, time) {
+    let g = g.rotated((time * 1.1).sin() * 0.03);
+    g.line([-20.0, -36.0], [0.0, -54.0], 2.5, INK);
+    g.line([20.0, -36.0], [0.0, -54.0], 2.5, INK);
+    g.circ(0.0, -54.0, 3.5, GOLD);
+    g.slab(0.0, 0.0, 88.0, 78.0, GOLD);
+    g.slab(0.0, 0.0, 74.0, 64.0, rgb(0.35, 0.18, 0.4));
+    // A calendar page that has seen better days.
+    let p = g.moved(0.0, 1.0).rotated(-0.09);
+    p.slab(0.0, 0.0, 47.0, 50.0, CREAM);
+    p.rect(0.0, -19.0, 47.0, 12.0, RED);
+    p.text("mon", 0.0, -19.0, 8.0, CREAM);
+    for s in [-1.0, 1.0] {
+        let x = s * 10.0;
+        p.line([x - 5.0, -8.0], [x + 5.0, 2.0], 3.5, INK);
+        p.line([x + 5.0, -8.0], [x - 5.0, 2.0], 3.5, INK);
+    }
+    p.arc(0.0, 19.0, 9.0, PI + 0.4, TAU - 0.4, 3.0, INK);
+    // A plaster, applied with love.
+    let b = p.moved(15.0, 13.0).rotated(0.6);
+    b.slab(0.0, 0.0, 17.0, 6.0, rgb(1.0, 0.75, 0.6));
+    b.rect(0.0, 0.0, 5.0, 6.0, CREAM);
+    if on {
+        // Still seeing stars.
+        for i in 0..5 {
+            let turned = (time * 2.2 + i * TAU / 5.0); let s = turned.sin(); let c = turned.cos();
+            let at = p.moved(c * 27.0, -31.0 + s * 7.0).rotated(time * 2.0 + i);
+            at.flower(0.0, 0.0, 6.0, INK, 0.0);
+            at.flower(0.0, 0.0, 4.2, GOLD, 0.0);
+        }
+    }
+    // The glove that did it.
+    let f = g.moved(37.0, 27.0).rotated(-0.4 + if on { (time * 5.3).sin().max(0.0) * 0.2 } else { 0.0 });
+    f.blob(0.0, 0.0, 14.0, 12.0, RED);
+    f.blob(-9.0, 4.0, 5.5, 6.5, RED);
+    f.slab(10.0, 8.0, 14.0, 9.0, CREAM);
+    f.ell(-2.0, -5.0, 6.0, 2.5, fade(WHITE, 0.5));
+}

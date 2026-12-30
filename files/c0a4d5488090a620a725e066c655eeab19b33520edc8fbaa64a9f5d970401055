@@ -1,0 +1,11 @@
+fn draw(g, face, mood) {
+    let x = face.eye_x;
+    let r = face.eye_r;
+    let y = face.eye_y - r * 1.45;
+    let w = r * 0.8;
+    let tilt = r * -0.4;
+    let thick = max(r * 0.35, 2.5);
+    for s in [-x, x] { g.eye(s, face.eye_y, r, mood.look); }
+    g.line([-x - w, y - tilt], [-x + w, y + tilt], thick, INK);
+    g.line([x - w, y + tilt], [x + w, y - tilt], thick, INK);
+}

@@ -1,0 +1,19 @@
+// Right twice a day, and proud of both.
+let PLATE = rgb(0.9, 0.88, 0.83);
+
+fn draw(g, on, time) {
+    g.limb([-9, 18], [-13, 26], 4, rgb(0.5, 0.5, 0.55));
+    g.limb([9, 18], [13, 26], 4, rgb(0.5, 0.5, 0.55));
+    // A paper plate on a tin.
+    g.blob(0, 0, 23, 23, PLATE);
+    g.arc(0, 0, 18, 0, TAU, 1.4, fade(INK, 0.25));
+    for i in 0..4 {
+        let a = i * PI / 2;
+        g.text(["3", "6", "9", "12"][i], a.cos() * 13.5, a.sin() * 13.5, 6, INK);
+    }
+    g.line([0, 0], [-6, -5], 3, INK);
+    // The long hand tries, every second.
+    let a = -0.5 + if on { max(0.0, (time * TAU).sin()) * 0.12 } else { 0.0 };
+    g.line([0, 0], [a.cos() * 11, a.sin() * 11], 2, RED);
+    g.circ(0, 0, 2.4, INK);
+}

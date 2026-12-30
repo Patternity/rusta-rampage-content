@@ -1,0 +1,32 @@
+let NIGHT = rgb(0.16, 0.27, 0.43);
+
+fn tile(g, x, y, w, h, c) { g.rect(x + w / 2, y + h / 2, w, h, c); }
+
+fn fir(g, x, y, size, c) {
+    let t = g.moved(x, y).scaled(size);
+    t.rect(0, -4, 8, 14, blend(c, INK, 0.5));
+    for n in 0..3 {
+        let up = -8 - n * 22;
+        let half = 30 - n * 7;
+        t.tri([-half, up], [half, up], [0, up - 36], c);
+        // Snow on the tips.
+        t.tri([-half * 0.36, up - 23], [half * 0.36, up - 23], [0, up - 36], WHITE);
+    }
+}
+
+fn draw(g, w, h) {
+    tile(g, 0, 0, w, h, NIGHT);
+    tile(g, 0, 60, w, h - 60, blend(NIGHT, WHITE, 0.12));
+    let n = (w / 62).ceiling().to_int();
+    for i in 0..n { fir(g, min(i * 62 + 25.0, w - 26), h - 20, 0.8 + i * 7 % 4 * 0.08, blend(NIGHT, rgb(0.1, 0.4, 0.4), 0.5)); }
+    for i in 0..n { if i % 2 == 0 { fir(g, min(i * 62 + 60.0, w - 34), h - 12, 1.05 + i * 5 % 3 * 0.1, rgb(0.11, 0.4, 0.36)); } }
+    tile(g, 0, h - 28, w, 28, rgb(0.9, 0.95, 1.0));
+}
+
+fn live(g, w, h, time) {
+    for i in 0..(w / 21).to_int() {
+        let k = fract(time * (0.05 + i * 7 % 5 * 0.012) + i * 0.377);
+        let x = clamp(i * 21 + 10 + sin(time * 0.8 + i) * 8, 4.0, w - 4);
+        g.circ(x, 4 + k * (h - 26), 2 + i % 3 * 0.8, fade(WHITE, 0.85));
+    }
+}

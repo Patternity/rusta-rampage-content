@@ -1,0 +1,56 @@
+// The desk of somebody who will be done in five minutes.
+
+let WOOD = rgb(0.55, 0.33, 0.18);
+let GREY = rgb(0.72, 0.7, 0.78);
+let DARK = rgb(0.2, 0.13, 0.24);
+
+// Lines of code: how far they are moved in, how long they are, their color.
+let CODE = [
+    [0, 16, 0], [4, 22, 1], [4, 12, 2], [8, 26, 3], [8, 17, 1], [4, 6, 2], [0, 3, 0], [0, 0, 0],
+    [0, 20, 2], [4, 14, 3], [8, 21, 0], [12, 15, 1], [8, 9, 3], [0, 3, 2], [0, 0, 0],
+];
+
+fn draw(g, on, time) {
+    // Legs and drawers.
+    for x in [-46, 46] { g.limb([x, 6], [x, 26], 5, WOOD); }
+    g.slab(31, 13, 26, 20, WOOD);
+    for y in [8, 17] { g.rect(31, y, 21, 7, blend(WOOD, INK, 0.25)); g.circ(31, y, 1.6, GOLD); }
+    // The screen.
+    g.rect(-6, -12, 12, 14, INK);
+    g.slab(-6, -38, 62, 42, DARK);
+    g.rect(-6, -38, 56, 36, if on { rgb(0.1, 0.09, 0.2) } else { rgb(0.13, 0.11, 0.17) });
+    if on {
+        let colors = [SKYBLUE, GREEN, GOLD, RED];
+        let scroll = (time * 0.7).to_int();
+        for i in 0..7 {
+            let line = CODE[(i + scroll) % CODE.len()];
+            if line[1] > 0 { g.line([-31 + line[0], -53 + i * 5], [-31 + line[0] + line[1], -53 + i * 5], 2.2, colors[line[2]]); }
+        }
+        if time % 1.0 < 0.5 { g.rect(15, -23, 2.5, 4, CREAM); }
+    } else {
+        g.line([-26, -30], [-14, -50], 3, fade(WHITE, 0.12));
+    }
+    // Notes on the rim: they are all urgent.
+    g.rect(24, -52, 9, 9, GOLD);
+    g.rect(27, -41, 8, 8, rgb(1.0, 0.55, 0.65));
+    // The machine with its small lamps.
+    g.slab(42, -20, 15, 32, GREY);
+    for y in [-30, -26] { g.rect(42, y, 10, 2, INK); }
+    g.circ(42, -12, 2.6, if on { GREEN } else { INK });
+    // The top of the desk, and what lies on it.
+    g.slab(0, 1, 112, 9, WOOD);
+    g.line([-52, -1], [52, -1], 1.6, blend(WOOD, CREAM, 0.35));
+    g.slab(-10, -5, 40, 5, CREAM);
+    for i in 0..9 { g.rect(-26 + i * 4, -5, 2.4, 2, INK); }
+    g.blob(18, -4, 3.4, 2.4, GREY);
+    // Cold coffee.
+    g.arc(-52, -9, 4, 1.5, 4.8, 3, INK);
+    g.slab(-45, -8, 9, 10, RED);
+    g.tricolor(-45, -7, 9, 1.8);
+    if on {
+        for i in 0..2 {
+            let k = (time * 0.5 + i * 0.5).fract();
+            g.circ(-45 + (time * 2 + i * 3).sin() * 2, -18 - k * 14, 2 + k * 2, fade(CREAM, 0.4 * (1.0 - k)));
+        }
+    }
+}

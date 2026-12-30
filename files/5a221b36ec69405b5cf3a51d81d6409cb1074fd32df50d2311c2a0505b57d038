@@ -1,0 +1,12 @@
+fn draw(g, mood) {
+    let color = mood.color;
+    let time = mood.time;
+    let dark = blend(mood.color, INK, 0.45);
+    g.line([0.0, 20.0], [0.0, 32.0], 14.0, INK);
+    g.slab(0.0, 34.0, 30.0, 4.0, dark);
+    g.slab(0.0, -2.0, 62.0, 46.0, dark);
+    g.rect(0.0, -2.0, 53.0, 37.0, color);
+    for i in 0..5 {
+        g.rect(0.0, -17.0 + (i * 8.0 + time * 9.0) % 36.0, 53.0, 1.5, fade(WHITE, 0.25));
+    }
+}

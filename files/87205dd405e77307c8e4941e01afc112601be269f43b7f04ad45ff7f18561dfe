@@ -1,0 +1,25 @@
+fn shirt(g, hero) {
+    let suit = hero.suit;
+    let belly = hero.shirt;
+    g.ell(0.0, 0.0, 15.5, 14.0, INK);
+    g.ell(0.0, 0.0, 12.5, 11.0, suit);
+    g.ell(0.0, 1.5, 8.5, 8.0, belly);
+}
+
+fn back(g, hero) {
+    let suit = hero.suit;
+    g.tri([-9.0, -15.0], [10.0, -15.0], [-5.0, -37.0], INK);
+    g.tri([-6.0, -15.0], [7.0, -15.0], [-3.5, -32.0], suit);
+    g.circ(0.0, -2.0, 18.0 + 2.5, INK);
+    g.circ(0.0, -2.0, 18.0, suit);
+}
+
+fn hat(g, hero) {
+    let suit = hero.suit;
+    g.ell(0.0, -12.0, 15.0, 6.5, suit);
+    for i in 0..6 {
+        let x = -11.0 + i * 4.4;
+        let y = -7.5 + (x * 0.12).powi(2) * -1.2;
+        g.tri([x - 2.2, y], [x + 2.2, y], [x, y + 4.5], WHITE);
+    }
+}

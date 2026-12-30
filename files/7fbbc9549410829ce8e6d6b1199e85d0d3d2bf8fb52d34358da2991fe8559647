@@ -1,0 +1,55 @@
+// Little pixel friends from a machine that never says game over.
+let BASE = rgb(0.09, 0.05, 0.2);
+let FRIENDS = [
+    ["..#..#..", "...##...", ".######.", "##.##.##", "########", "#.####.#", "#.#..#.#", "..#..#.."],
+    [".##..##.", "########", "########", "########", ".######.", "..####..", "...##...", "........"],
+    ["...##...", "..####..", ".######.", "##.##.##", "########", "..#..#..", ".#.##.#.", "#.#..#.#"],
+    ["..####..", ".######.", "###..###", "##....##", "##....##", "###..###", ".######.", "..####.."]
+];
+
+fn tile(g, x, y, w, h, c) { g.rect(x + w / 2, y + h / 2, w, h, c); }
+
+fn draw(g, w, h) {
+    tile(g, 0, 0, w, h, BASE);
+    // A grid that runs away to the horizon.
+    let line = fade(rgb(0.9, 0.25, 0.75), 0.4);
+    for n in 0..5 { tile(g, 0, 92 + n * n * 3, w, 2, line); }
+    let mid = w / 2;
+    for i in -14..15 {
+        let far = mid + i * w / 44;
+        let near = mid + i * w / 18;
+        if near > 4 && near < w - 4 { g.line([far, 92], [near, h - 14], 2, line); }
+    }
+    for i in 0..(w / 112).ceiling().to_int() {
+        let x = i * 112 + 34;
+        if x + 48 > w { break; }
+        let c = blend(hue(i * 0.21 + 0.45), WHITE, 0.15);
+        let y = 24 + i % 2 * 12;
+        let row = 0;
+        for bits in FRIENDS[i % 4] {
+            // Neighbors become one block, so that there are fewer of them.
+            let from = -1;
+            for n in 0..9 {
+                let on = n < 8 && bits[n] == '#';
+                if on && from < 0 { from = n; }
+                if !on && from >= 0 {
+                    tile(g, x + from * 6, y + row * 6, (n - from) * 6, 6.3, c);
+                    from = -1;
+                }
+            }
+            row += 1;
+        }
+    }
+}
+
+fn live(g, w, h, time) {
+    // Coins between them, turning.
+    for i in 0..(w / 112).to_int() {
+        let x = i * 112 + 4;
+        if x < 12 { continue; }
+        let turn = abs(cos(time * 2 + i * 0.7));
+        g.ell(x, 48, 2 + 7 * turn, 9, INK);
+        g.ell(x, 48, 1 + 6 * turn, 7.5, GOLD);
+        g.ell(x, 48, 3 * turn, 4.5, blend(GOLD, INK, 0.25));
+    }
+}

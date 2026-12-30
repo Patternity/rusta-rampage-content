@@ -1,0 +1,3 @@
+fn draw(g, time) {
+    g.smiley(0.0, 0.0, 17.0, hue(time * 0.5));
+}

@@ -1,0 +1,21 @@
+let WOOD = rgb(0.55, 0.33, 0.18);
+
+fn draw(g, on, time, colors) {
+    let a = colors[0];
+    let b = colors[1];
+    let c = colors[2];
+    let g = g.rotated(0.18 + if on { (time * 5.0).sin() * 0.03 } else { 0.0 });
+    g.line([0.0, 0.0], [0.0, -58.0], 12.0, INK);
+    g.line([0.0, 0.0], [0.0, -58.0], 7.0, WOOD);
+    g.slab(0.0, -62.0, 13.0, 13.0, b);
+    for it0 in [[4.0, INK], [0.0, a]] {
+        let grow = it0[0];
+        let col = it0[1];
+        g.circ(0.0, 11.0, 20.0 + grow, col);
+        g.circ(0.0, -11.0, 15.0 + grow, col);
+    }
+    g.circ(0.0, -3.0, 7.5, INK);
+    g.flower(9.0, 18.0, 6.0, c, time * 0.2);
+    g.slab(0.0, 17.0, 14.0, 2.0, WOOD);
+    for x in [-2.0, 0.0, 2.0] { g.line([x, 17.0], [x, -60.0], 0.9, CREAM); }
+}

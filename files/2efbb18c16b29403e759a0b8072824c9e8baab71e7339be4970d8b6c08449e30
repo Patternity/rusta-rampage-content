@@ -1,0 +1,14 @@
+fn draw(g, mood) {
+    let color = mood.color;
+    let time = mood.time;
+    for it0 in [[4.0, INK], [0.0, color]] {
+        let grow = it0[0];
+        let c = it0[1];
+        g.circ(0.0, -6.0, 25.0 + grow, c);
+        g.rect(0.0, 8.0, 50.0 + grow * 2.0, 28.0, c);
+        for i in 0..4 {
+            let x = i * 12.6 - 19.0;
+            g.circ(x, 23.0 + (time * 6.0 + i * 1.6).sin() * 3.0, 6.5 + grow, c);
+        }
+    }
+}

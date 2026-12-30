@@ -1,0 +1,28 @@
+let WATER = rgb(0.1, 0.45, 0.7);
+let RIPPLE = fade(rgb(0.5, 0.85, 1.0), 0.7);
+let PAD = rgb(0.2, 0.68, 0.32);
+let LILY = rgb(1.0, 0.6, 0.8);
+let KOI = rgb(1.0, 0.55, 0.2);
+
+fn live(g, block) {
+    let luck = block.luck;
+    for n in 0..3 {
+        let x = noise(luck, n) * 60.0 - 30.0 + sin(block.time * 0.9 + n * 2.0 + luck) * 8.0;
+        let y = n * 30.0 - 30.0;
+        g.line([x - 14.0, y], [x + 14.0, y], 3.5, RIPPLE);
+    }
+    if luck % 2 == 0 {
+        let x = noise(luck, 4) * 40.0 - 20.0;
+        let y = noise(luck, 5) * 40.0 - 20.0;
+        g.circ(x, y, 15.0, INK);
+        g.circ(x, y, 12.5, PAD);
+        g.tri([x, y], [x + 15.0, y - 6.0], [x + 15.0, y + 6.0], WATER);
+        g.flower(x - 4.0, y - 3.0, 6.0, LILY, 0.0);
+    } else {
+        // A koi on its rounds.
+        let fish = g.rotated(block.time * 0.8 + luck).moved(0.0, 24.0);
+        fish.ell(0.0, 0.0, 11.0, 5.0, KOI);
+        fish.tri([-8.0, 0.0], [-17.0, -6.0], [-17.0, 6.0], KOI);
+        fish.circ(3.0, 0.0, 2.5, WHITE);
+    }
+}

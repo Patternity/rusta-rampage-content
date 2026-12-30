@@ -1,0 +1,11 @@
+fn draw(g, on, time, colors) {
+    let a = colors[0];
+    let float = (time * 1.4).sin() * 5.0 - 40.0;
+    for i in 0..12 {
+        let ray = g.moved(0.0, float).rotated(i * TAU / 12.0 + time * 0.3);
+        let len = 42.0 + 6.0 * (time * 3.0 + i * 1.7).sin();
+        ray.tri([22.0, -7.0], [22.0, 7.0], [len, 0.0], if i % 2 == 0 { GOLD } else { a });
+    }
+    g.blob(0.0, float, 25.0, 25.0, if on { GOLD } else { blend(GOLD, INK, 0.3) });
+    g.face(0.0, float - 3.0, 10.0, !on);
+}

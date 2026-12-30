@@ -1,0 +1,10 @@
+fn draw(g, shot) {
+    let r = shot.r;
+    for i in 0..3 {
+        let k = i / 3.0;
+        g.circ(-i * r * 1.1, 0.0, r * (1.0 - k * 0.8), fade(shot.color, 1.0 - k * 0.85));
+    }
+    g.circ(0.0, 0.0, r + 2.0, INK);
+    g.circ(0.0, 0.0, r, shot.color);
+    g.circ(-r * 0.3, -r * 0.3, r * 0.3, WHITE);
+}

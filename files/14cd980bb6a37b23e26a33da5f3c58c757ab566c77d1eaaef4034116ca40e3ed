@@ -1,0 +1,19 @@
+// A bulb and a bottle.
+let GLASS = rgb(0.35, 0.55, 0.42);
+
+fn draw(g, on, time) {
+    g.arc(18, 22, 16, 0.4, 3.0, 3, INK);
+    g.slab(0, 13, 19, 27, GLASS);
+    g.slab(0, -5, 8, 10, GLASS);
+    g.rect(-5, 13, 3, 20, fade(WHITE, 0.35));
+    g.slab(0, 15, 17, 8, CREAM);
+    g.slab(0, -13, 9, 6, rgb(0.6, 0.6, 0.65));
+    // It flickers, but only when somebody looks.
+    let flicker = (time * 0.7).fract() > 0.04;
+    let lit = on && flicker;
+    if lit { g.circ(0, -26, 21, fade(GOLD, 0.25)); }
+    g.blob(0, -26, 11, 12, if lit { rgb(1.0, 0.93, 0.6) } else { rgb(0.7, 0.7, 0.72) });
+    g.line([-3, -17], [-3, -26], 1.4, INK);
+    g.line([3, -17], [3, -26], 1.4, INK);
+    g.line([-3, -26], [3, -26], 1.8, if lit { RED } else { INK });
+}

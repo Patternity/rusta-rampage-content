@@ -1,0 +1,22 @@
+fn draw(g, on, time, colors) {
+    let a = colors[0];
+    let y = -36.0 + (time * 1.1).sin() * 6.0;
+    g.ell(0.0, 24.0, 24.0, 6.0, fade(INK, 0.3));
+    for it0 in [[4.0, INK], [0.0, blend(WHITE, a, 0.22)]] {
+        let grow = it0[0];
+        let col = it0[1];
+        for it179 in [[-22.0, 4.0, 14.0], [0.0, -6.0, 20.0], [22.0, 3.0, 15.0], [0.0, 8.0, 16.0]] {
+            let x = it179[0];
+            let dy = it179[1];
+            let r = it179[2];
+            g.circ(x, y + dy, r + grow, col);
+        }
+    }
+    g.face(0.0, y, 8.0, !on);
+    for i in 0..5 {
+        let k = (time * 0.9 + i * 0.37).fract();
+        if on {
+            g.line([-20.0 + i * 10.0, y + 24.0 + k * 30.0], [-20.0 + i * 10.0, y + 30.0 + k * 30.0], 3.0, fade(hue(i * 0.2), 1.0 - k));
+        }
+    }
+}

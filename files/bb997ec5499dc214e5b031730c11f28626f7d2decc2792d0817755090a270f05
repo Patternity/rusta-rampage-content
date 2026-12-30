@@ -1,0 +1,11 @@
+fn draw(g, face, mood) {
+    let x = face.eye_x;
+    let r = face.eye_r;
+    let y = face.eye_y - r * 1.2;
+    let w = r * 0.95;
+    let tilt = r * if mood.furious { 0.55 } else { 0.38 };
+    let thick = max(r * 0.42, 3.0);
+    for s in [-x, x] { g.eye(s, face.eye_y, r, mood.look); }
+    g.line([-x - w, y - tilt], [-x + w, y + tilt], thick, INK);
+    g.line([x - w, y + tilt], [x + w, y - tilt], thick, INK);
+}

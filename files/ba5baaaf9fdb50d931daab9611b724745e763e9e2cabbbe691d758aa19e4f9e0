@@ -1,0 +1,29 @@
+let BROWN = rgb(0.5, 0.29, 0.15);
+
+fn draw(g, time) {
+    // Hangs from a fir twig: wide scales on top, a narrow tip below.
+    let twig = rgb(0.1, 0.55, 0.3);
+    g.line([-20.0, -19.0], [20.0, -23.0], 5.0, INK);
+    g.line([-19.0, -19.0], [19.0, -23.0], 2.5, BROWN);
+    for i in 0..8 {
+        let x = -18.0 + i * 5.0;
+        g.line([x, -19.5 - i * 0.4], [x - 5.0, -27.0], 2.0, twig);
+        g.line([x, -19.5 - i * 0.4], [x - 6.0, -13.0], 2.0, twig);
+    }
+    let rows = [[-13.0, 10.0], [-6.0, 14.0], [1.0, 13.0], [8.0, 10.0], [15.0, 6.0]];
+    for it286 in rows {
+        let y = it286[0];
+        let half = it286[1];
+        g.ell(0.0, y, half + 3.0, 8.0, INK);
+    }
+    for it638 in [[15.0, 6.0], [8.0, 10.0], [1.0, 13.0], [-6.0, 14.0], [-13.0, 10.0]] {
+        let y = it638[0];
+        let half = it638[1];
+        g.ell(0.0, y, half, 5.5, rgb(0.36, 0.2, 0.11));
+        for n in -1..=1 {
+            let x = n * half * 0.62;
+            g.ell(x, y + 1.5, half * 0.36, 4.0, rgb(0.6, 0.37, 0.2));
+            g.ell(x, y + 4.0, half * 0.26, 1.5, rgb(0.85, 0.65, 0.42));
+        }
+    }
+}

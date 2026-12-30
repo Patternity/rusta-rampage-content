@@ -1,0 +1,87 @@
+{
+  "slots": [
+    { "name": "costume", "options": [
+      { "key": "none" },
+      { "key": "panda", "price": 2000000, "art": "costume_panda", "suit": "#332e38", "shirt": "#f7f7f2" },
+      { "key": "frog", "price": 2000000, "art": "costume_frog", "suit": "#59c74d", "shirt": "#e6f299" },
+      { "key": "shark", "price": 3500000, "art": "costume_shark", "suit": "#6b8fb8", "shirt": "#f2f7ff" },
+      { "key": "robot", "price": 5000000, "art": "costume_robot", "suit": "#9eadc2", "shirt": "#404d66", "helmet": true },
+      { "key": "dragon", "price": 8000000, "art": "costume_dragon", "suit": "#bf334d", "shirt": "#ffbf59" },
+      { "key": "astronaut", "price": 12000000, "art": "costume_astronaut", "suit": "#f2f2fa", "shirt": "#ff8026", "helmet": true }
+    ] },
+    { "name": "skin", "options": [
+      { "key": "brown", "color": "#855233" },
+      { "key": "tan", "color": "#cc946b" },
+      { "key": "light", "color": "#f5c7a6" },
+      { "key": "dark", "color": "#543324" },
+      { "key": "martian", "price": 800000, "color": "#80d959" },
+      { "key": "blueberry", "price": 800000, "color": "#599eff" },
+      { "key": "golden", "price": 4000000, "color": "#ffc740" }
+    ] },
+    { "name": "hair", "options": [
+      { "key": "dreads", "strands": 5 },
+      { "key": "short dreads", "strands": 3 },
+      { "key": "bald", "strands": 0, "bald": true },
+      { "key": "afro", "price": 300000, "strands": 0, "art": "hair_afro" },
+      { "key": "mohawk", "price": 600000, "strands": 0, "art": "hair_mohawk" }
+    ] },
+    { "name": "hair color", "options": [
+      { "key": "dark", "color": "#45261a" },
+      { "key": "ginger", "color": "#b85c21" },
+      { "key": "blond", "color": "#edc466" },
+      { "key": "grey", "color": "#b8b8c2" },
+      { "key": "pink", "price": 300000, "color": "#ff73bf" },
+      { "key": "sky", "price": 300000, "color": "#59bfff" },
+      { "key": "chill", "price": 2500000, "color": "hues 0.25" }
+    ] },
+    { "name": "hat", "options": [
+      { "key": "beanie", "art": "hat_beanie", "hair": "hidden" },
+      { "key": "none", "hair": "free" },
+      { "key": "cap", "price": 200000, "art": "hat_cap", "hair": "flat" },
+      { "key": "headphones", "price": 500000, "art": "hat_headphones", "hair": "free" },
+      { "key": "party hat", "price": 500000, "art": "hat_party_hat", "hair": "flat" },
+      { "key": "propeller", "price": 1200000, "art": "hat_propeller", "hair": "flat" },
+      { "key": "wizard hat", "price": 2000000, "art": "hat_wizard_hat", "hair": "flat" },
+      { "key": "crown", "price": 6000000, "art": "hat_crown", "hair": "flat" }
+    ] },
+    { "name": "colors", "options": [
+      { "key": "roots", "colors": ["#33d15c", "#ffd12e", "#f2383d"] },
+      { "key": "candy", "colors": ["#338cff", "#fff5db", "#ff73bf"] },
+      { "key": "sunset", "colors": ["#8c33a6", "#ff7359", "#ffd12e"] },
+      { "key": "ocean", "colors": ["#1a4db3", "#26b3cc", "#fff5db"] },
+      { "key": "night", "price": 400000, "colors": ["#29244d", "#7359bf", "#ccccf2"] },
+      { "key": "mint", "price": 400000, "colors": ["#1a8c73", "#8cf2bf", "#fffae6"] },
+      { "key": "gold", "price": 3000000, "colors": ["#bf801a", "#ffd12e", "#fff299"] },
+      { "key": "chill", "price": 3000000, "colors": ["hues 0.2", "hues 0.2 0.33", "hues 0.2 0.66"] }
+    ] },
+    { "name": "shirt", "options": [
+      { "key": "tie-dye", "art": "shirt_tie_dye" },
+      { "key": "stripes", "art": "shirt_stripes" },
+      { "key": "hoodie", "price": 200000, "art": "shirt_hoodie" },
+      { "key": "flowers", "price": 400000, "art": "shirt_flowers" },
+      { "key": "smiley", "price": 600000, "art": "shirt_smiley" },
+      { "key": "suit", "price": 1500000, "art": "shirt_suit" }
+    ] },
+    { "name": "shades", "options": [
+      { "key": "round", "art": "shades_round" },
+      { "key": "none", "art": "shades_none" },
+      { "key": "visor", "price": 300000, "art": "shades_visor" },
+      { "key": "hearts", "price": 600000, "art": "shades_hearts" },
+      { "key": "stars", "price": 600000, "art": "shades_stars" },
+      { "key": "monocle", "price": 1200000, "art": "shades_monocle" }
+    ] },
+    { "name": "beard", "options": [
+      { "key": "goatee", "art": "beard_goatee" },
+      { "key": "none" },
+      { "key": "moustache", "price": 150000, "art": "beard_moustache" },
+      { "key": "wizard beard", "price": 500000, "art": "beard_wizard_beard" }
+    ] },
+    { "name": "pants", "options": [
+      { "key": "jeans", "color": "#5973bf" },
+      { "key": "black", "color": "#332e3d" },
+      { "key": "red", "price": 150000, "color": "#f2383d" },
+      { "key": "camo", "price": 300000, "color": "#6b8047" },
+      { "key": "gold", "price": 2000000, "color": "#ffd12e" }
+    ] }
+  ]
+}

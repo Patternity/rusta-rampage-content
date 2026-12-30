@@ -1,0 +1,3 @@
+fn draw(g, face, mood) {
+    g.ell(0.0, face.mouth_y, face.mouth_w * 0.75, face.mouth_w * 0.5 * mood.loud, INK);
+}

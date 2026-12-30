@@ -1,0 +1,18 @@
+let WOOD = rgb(0.6, 0.4, 0.26);
+
+fn draw(g, shot) {
+    let r = shot.r;
+    for i in 0..6 {
+        let y = sin(shot.time * 40.0 + i * 2.0) * r * 0.25 * i * 0.5;
+        let c = if i % 2 == 0 { GOLD } else { hue(shot.hue + i * 0.1) };
+        g.circ(-r * (2.0 + i * 1.1), y, r * (0.55 - i * 0.07), fade(c, 0.9));
+    }
+    // The stick, the tube and the hat.
+    g.line([-r * 3.2, r * 0.3], [0.0, r * 0.3], 2.0, WOOD);
+    g.rect(-r * 0.5, 0.0, r * 2.6, r * 1.5, INK);
+    for i in 0..4 {
+        g.rect(-r * 1.35 + i * r * 0.56, 0.0, r * 0.56, r, if i % 2 == 0 { hue(shot.hue) } else { WHITE });
+    }
+    g.tri([r * 0.7, -r * 0.95], [r * 0.7, r * 0.95], [r * 2.2, 0.0], INK);
+    g.tri([r * 0.8, -r * 0.6], [r * 0.8, r * 0.6], [r * 1.8, 0.0], RED);
+}

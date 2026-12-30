@@ -1,0 +1,5 @@
+fn beard(g, hero) {
+    let side = hero.side;
+    let hair = hero.hair;
+    g.ell(side * 2.0, 9.5, 6.0, 4.5, hair);
+}

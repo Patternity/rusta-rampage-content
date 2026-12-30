@@ -1,0 +1,35 @@
+fn shirt(g, hero) {
+    let time = hero.time;
+    let suit = hero.suit;
+    let belly = hero.shirt;
+    g.ell(0.0, 0.0, 15.5, 14.0, INK);
+    g.ell(0.0, 0.0, 12.5, 11.0, suit);
+    g.rect(0.0, 0.5, 15.0, 11.0, belly);
+    for i in 0..3 {
+        let on = (time * 3.0 + i * 1.3).sin() > 0.0;
+        g.circ(-4.5 + i * 4.5, -1.5, 1.7, if on { [RED, GOLD, GREEN][i] } else { INK });
+    }
+    g.rect(0.0, 3.5, 11.0, 2.0, SKYBLUE);
+}
+
+fn back(g, hero) {
+    let time = hero.time;
+    let suit = hero.suit;
+    let belly = hero.shirt;
+    g.line([0.0, -18.0], [0.0, -31.0], 4.0, INK);
+    let on = (time * 6.0).sin() > 0.0;
+    g.circ(0.0, -32.0, 5.0, INK);
+    g.circ(0.0, -32.0, 3.2, if on { RED } else { GOLD });
+    g.rect(0.0, -3.0, 45.0, 13.0, INK);
+    g.rect(0.0, -3.0, 40.0, 8.0, belly);
+    g.rect(0.0, -3.0, 38.0, 37.0, INK);
+    g.rect(0.0, -3.0, 33.0, 32.0, suit);
+}
+
+fn hat(g, hero) {
+    let suit = hero.suit;
+    g.rect(0.0, -13.5, 31.0, 9.0, suit);
+    for s in [-1.0, 1.0] {
+        g.circ(s * 12.5, -14.5, 2.0, INK);
+    }
+}

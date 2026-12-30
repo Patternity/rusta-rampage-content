@@ -1,0 +1,17 @@
+// Printed at work, on the last drops of ink.
+
+fn draw(g, on, time) {
+    let g = g.rotated(-0.04);
+    g.slab(0, 0, 46, 60, rgb(0.93, 0.92, 0.88));
+    for s in [-1, 1] {
+        let t = g.moved(s * 20, -28).rotated(s * 0.7);
+        t.rect(0, 0, 16, 7, fade(rgb(0.95, 0.88, 0.6), 0.85));
+    }
+    // A sun over the sea, in grey.
+    let ink = rgb(0.45, 0.45, 0.48);
+    g.circ(0, -8, 10, ink);
+    for i in 0..4 { g.rect(0, 4 + i * 3.5, 32, 1.6, fade(ink, 0.9 - i * 0.2)); }
+    for i in 0..5 { g.rect(0, -16 + i * 4, 21, 0.9, rgb(0.93, 0.92, 0.88)); }
+    g.text("vibes", 0, 22, 7, ink);
+    g.line([10, -29], [14, -18], 1, fade(INK, 0.3));
+}

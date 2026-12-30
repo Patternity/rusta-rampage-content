@@ -1,0 +1,14 @@
+fn tip(a, r) { [cos(a) * r, sin(a) * r] }
+
+fn draw(g, mood) {
+    let color = mood.color;
+    for it0 in [[38.0, INK], [31.0, color]] {
+        let r = it0[0];
+        let c = it0[1];
+        for i in 0..5 {
+            let a = i * TAU / 5.0 - PI / 2.0;
+            g.tri(tip(a, r), tip(a + 0.75, r * 0.62), tip(a - 0.75, r * 0.62), c);
+        }
+        g.circ(0.0, 0.0, r * 0.64, c);
+    }
+}

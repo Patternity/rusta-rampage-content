@@ -1,0 +1,20 @@
+fn draw(g, on, time, colors) {
+    let a = colors[0];
+    for it0 in [[-16.0, 0.62], [15.0, 0.5], [0.0, 1.0]] {
+        let x = it0[0];
+        let s = it0[1];
+        let y = 24.0 - 38.0 * s;
+        let glow = if on { 0.35 + 0.15 * (time * 2.0 + x).sin() } else { 0.0 };
+        g.line([x, 24.0], [x, y], 17.0 * s + 6.0, INK);
+        g.line([x, 24.0], [x, y], 17.0 * s, CREAM);
+        g.blob(x, y - 6.0 * s, 29.0 * s, 17.0 * s, blend(a, WHITE, glow));
+        for it66 in [[-15.0, 0.0], [0.0, -8.0], [14.0, 1.0]] {
+            let dx = it66[0];
+            let dy = it66[1];
+            g.ell(x + dx * s, y - 6.0 * s + dy * s, 5.0 * s, 4.0 * s, CREAM);
+        }
+        if s == 1.0 {
+            g.face(0.0, y + 21.0, 5.5, !on);
+        }
+    }
+}

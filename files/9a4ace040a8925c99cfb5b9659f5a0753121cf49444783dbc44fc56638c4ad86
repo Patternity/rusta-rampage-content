@@ -1,0 +1,3 @@
+fn draw(g, face, mood) {
+    for s in [-face.eye_x, face.eye_x] { g.eye(s, face.eye_y, face.eye_r, mood.look); }
+}

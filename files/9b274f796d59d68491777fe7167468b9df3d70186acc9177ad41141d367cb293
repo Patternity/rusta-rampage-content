@@ -1,0 +1,17 @@
+fn draw(g, on, time, colors, own) {
+    let a = colors[0];
+    let breath = (time * 2.0).sin() * 2.0;
+    g.blob(0.0, 10.0, 27.0 + breath, 17.0, a);
+    for i in 0..5 {
+        g.arc(0.0, 14.0, 23.0 - i * 3.6, PI + 0.3, TAU - 0.3, 3.4, rasta(own.hues[0] + i * 0.25 + time * 0.1));
+    }
+    for s in [-1.0, 1.0] {
+        g.blob(s * 14.0, -6.0, 9.0, 9.0, a);
+        g.eye(s * 14.0, -7.0, 5.5, [(time * 0.6).sin(), 0.2]);
+        g.blob(s * 20.0, 24.0, 10.0, 4.0, a);
+    }
+    g.arc(0.0, 7.0, 13.0, 0.4, PI - 0.4, 3.0, INK);
+    if on {
+        g.blob(0.0, 22.0, 10.0 + breath * 2.0, 8.0 + breath, CREAM);
+    }
+}

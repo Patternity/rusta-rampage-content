@@ -1,0 +1,32 @@
+// The carpet every arcade had, and nobody knows from where.
+let BASE = rgb(0.1, 0.07, 0.2);
+let BRIGHT = [rgb(0.95, 0.25, 0.65), rgb(0.2, 0.8, 0.9), rgb(0.98, 0.8, 0.2), rgb(0.45, 0.9, 0.4), rgb(0.6, 0.35, 0.95)];
+
+fn tile(g, x, y, w, h, c) { g.rect(x + w / 2, y + h / 2, w, h, c); }
+
+// Places all over the floor that look like chance and never change.
+fn places(w, h, step) { (w / step).to_int() * (h / step).to_int() }
+
+fn place(i, w, step) {
+    let nx = (w / step).to_int();
+    [(i % nx + 0.15 + (i * 37 % 23) / 23.0 * 0.7) * step, (i / nx + 0.15 + (i * 61 % 19) / 19.0 * 0.7) * step]
+}
+
+fn draw(g, w, h) {
+    tile(g, 0, 0, w, h, BASE);
+    for i in 0..places(w - 20, h - 20, 70) {
+        let p = place(i, w - 20, 70);
+        let s = g.moved(p[0] + 10, p[1] + 10).rotated(i * 2.4);
+        let c = blend(BRIGHT[i * 3 % 5], BASE, 0.22);
+        switch i % 5 {
+            0 => {
+                let y = [0, -8, 8, -8, 8, 0];
+                for n in 0..5 { s.line([n * 9 - 22, y[n]], [n * 9 - 13, y[n + 1]], 4, c); }
+            }
+            1 => { s.arc(-7, 0, 8, PI, TAU, 4, c); s.arc(9, 0, 8, 0, PI, 4, c); }
+            2 => { s.line([-11, 9], [11, 9], 3.5, c); s.line([11, 9], [0, -11], 3.5, c); s.line([0, -11], [-11, 9], 3.5, c); }
+            3 => { s.circ(0, 0, 11, c); s.circ(4, -3, 9, BASE); }
+            _ => { for n in 0..4 { s.circ(n * 9 - 13, n % 2 * 9 - 4, 2.6, c); } }
+        }
+    }
+}

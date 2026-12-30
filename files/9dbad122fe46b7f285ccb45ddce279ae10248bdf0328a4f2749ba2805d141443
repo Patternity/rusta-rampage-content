@@ -1,0 +1,10 @@
+// Outlined circles that merge into one silhouette.
+fn puffs(g, list, ink, color) {
+    for c in list { g.circ(c[0], c[1], c[2] + ink, INK); }
+    for c in list { g.circ(c[0], c[1], c[2], color); }
+}
+
+fn draw(g, mood) {
+    let color = mood.color;
+    puffs(g, [[-13.0, 4.0, 14.0], [13.0, 4.0, 14.0], [0.0, -7.0, 18.0], [0.0, 8.0, 16.0]], 4.0, color);
+}

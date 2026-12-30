@@ -1,0 +1,67 @@
+// A window to the sea: evening while it is switched on, night otherwise.
+
+let LEAF = rgb(0.14, 0.62, 0.3);
+let WOOD = rgb(0.55, 0.33, 0.18);
+let SEA = rgb(0.15, 0.62, 0.72);
+
+fn draw(g, on, time) {
+    let sky = if on {
+        [rgb(0.98, 0.45, 0.45), rgb(1.0, 0.8, 0.4)]
+    } else {
+        [rgb(0.1, 0.1, 0.32), rgb(0.3, 0.2, 0.5)]
+    };
+    let high = sky[0];
+    let low = sky[1];
+    g.slab(0.0, 0.0, 104.0, 82.0, WOOD);
+    for i in 0..8 { g.rect(0.0, -33.0 + i * 5.0, 92.0, 5.4, blend(high, low, i / 7.0)); }
+    if on {
+        g.circ(8.0, 0.0, 15.0, fade(CREAM, 0.35));
+        g.circ(8.0, 0.0, 11.5, GOLD);
+    } else {
+        g.circ(20.0, -18.0, 8.0, CREAM);
+        g.circ(23.5, -20.0, 7.0, blend(high, low, 0.4));
+        for i in 0..7 {
+            let twinkle = 1.0 + (time * 2.0 + i * 1.9).sin() * 0.7;
+            g.circ(-40.0 + (i * 29 % 80), -30.0 + (i * 13 % 24), twinkle, WHITE);
+        }
+    }
+    let sea = if on { SEA } else { rgb(0.12, 0.25, 0.45) };
+    g.rect(0.0, 14.0, 92.0, 22.0, sea);
+    for i in 0..9 {
+        let y = 6.0 + (i % 3) * 6.0;
+        let x = -40.0 + (i * 23.0 + time * (4.0 + (i % 3) * 3.0)) % 80.0;
+        g.line([x - 4.0, y], [x + 4.0, y], 1.8, fade(if on && (x - 8.0).abs() < 14.0 { GOLD } else { WHITE }, 0.6));
+    }
+    // A small boat goes somewhere without hurry.
+    let x = 34.0 - (time * 2.2) % 76.0;
+    let boat = g.moved(x, 5.0 + (time * 1.4).sin());
+    boat.tri([-6.0, 0.0], [6.0, 0.0], [0.0, 5.0], INK);
+    boat.tri([0.0, -1.0], [0.0, -13.0], [7.0, -1.0], CREAM);
+    // The beach, with a palm and somebody's towel.
+    g.ell(-22.0, 32.0, 24.0, 8.0, rgb(0.95, 0.82, 0.55));
+    g.rect(0.0, 30.0, 92.0, 11.0, rgb(0.95, 0.82, 0.55));
+    let sway = (time * 1.1).sin() * 2.0;
+    g.line([-30.0, 29.0], [-25.0 + sway, -7.0], 5.0, INK);
+    for i in 0..5 {
+        let leaf = g.moved(-25.0 + sway, -8.0).rotated(-PI + (i + 0.4) * PI / 4.4 + 0.1);
+        leaf.ell(8.0, 0.0, 10.0, 3.2, if on { LEAF } else { INK });
+    }
+    g.tricolor(18.0, 30.0, 17.0, 2.3);
+    // The frame in front and a cactus on the sill.
+    g.rect(0.0, 0.0, 4.5, 74.0, WOOD);
+    g.rect(0.0, -6.0, 92.0, 4.0, WOOD);
+    for part in [[-1.0, RED], [1.0, GREEN]] {
+        let s = part[0];
+        let c = part[1];
+        for i in 0..3 {
+            let x = s * (49.0 - i * 5.0);
+            g.line([x, -40.0], [x + s * (3.0 + (time * 1.7 + i).sin() * 1.5), 34.0], 6.0, blend(c, INK, i * 0.14));
+        }
+    }
+    g.line([-58.0, -43.0], [58.0, -43.0], 7.0, INK);
+    g.line([-57.0, -43.0], [57.0, -43.0], 3.5, GOLD);
+    g.slab(0.0, 42.0, 114.0, 7.0, WOOD);
+    g.rect(31.0, 34.0, 12.0, 10.0, INK);
+    g.rect(31.0, 34.0, 9.0, 7.0, RED);
+    g.limb([31.0, 26.0], [31.0, 18.0], 6.0, LEAF);
+}

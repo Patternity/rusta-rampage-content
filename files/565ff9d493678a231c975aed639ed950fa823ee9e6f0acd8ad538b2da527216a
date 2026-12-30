@@ -1,0 +1,13 @@
+fn tile(g, x, y, w, h, c) { g.rect(x + w / 2, y + h / 2, w, h, c); }
+
+fn draw(g, w, h) {
+    let base = rgb(0.45, 0.25, 0.55);
+    tile(g, 0, 0, w, h, base);
+    for i in 0..(w / 46).to_int() {
+        let r = 9.0 + i * 7 % 5 * 3;
+        let x = i * 46 + 23;
+        let y = 26 + i * 53 % 90;
+        g.circ(x, y, r, blend(base, hue(i * 0.13), 0.5));
+        g.circ(x, y, r * 0.55, blend(base, hue(i * 0.13 + 0.3), 0.4));
+    }
+}

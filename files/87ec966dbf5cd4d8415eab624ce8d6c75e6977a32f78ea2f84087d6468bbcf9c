@@ -1,0 +1,22 @@
+let DARK = rgb(0.2, 0.13, 0.24);
+
+fn draw(g, on, time, colors) {
+    let a = colors[0];
+    let b = colors[1];
+    g.cloth(0.0, 21.0, 58.0, 12.0);
+    for it0 in [[4.0, INK], [0.0, blend(CREAM, a, 0.15)]] {
+        let grow = it0[0];
+        let col = it0[1];
+        g.ell(0.0, -15.0, 27.0 + grow, 24.0 + grow, col);
+        g.rect(0.0, 6.0, 28.0 + grow * 2.0, 14.0 + grow, col);
+    }
+    for s in [-1.0, 1.0] {
+        g.circ(s * 11.0, -13.0, 8.0, INK);
+        g.circ(s * 11.0 + (time * 0.8).sin() * 2.0, -13.0, 3.0, if on { RED } else { DARK });
+    }
+    g.tri([-4.0, 0.0], [4.0, 0.0], [0.0, -6.0], INK);
+    for x in [-7.0, 0.0, 7.0] { g.line([x, 5.0], [x, 12.0], 2.0, INK); }
+    // A tie, even now.
+    g.tri([-5.0, 14.0], [5.0, 14.0], [0.0, 20.0], b);
+    g.tri([-7.0, 36.0], [7.0, 36.0], [0.0, 17.0], b);
+}

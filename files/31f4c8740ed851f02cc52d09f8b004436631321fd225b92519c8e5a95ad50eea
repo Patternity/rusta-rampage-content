@@ -1,0 +1,16 @@
+// It was a towel.
+let TOWEL = rgb(0.6, 0.66, 0.7);
+
+fn draw(g, on, time) {
+    g.slab(0, 0, 84, 44, TOWEL);
+    for x in [-32, -25, 25, 32] { g.rect(x, 0, 3, 44, blend(TOWEL, CREAM, 0.5)); }
+    for i in 0..8 {
+        let y = -19 + i * 5.5;
+        for s in [-1, 1] { g.line([s * 43, y], [s * 48, y], 2, CREAM); }
+    }
+    // One corner has other plans.
+    g.tri([42, 22], [24, 22], [42, 8], INK);
+    g.tri([24, 21], [42, 8], [28, 10], blend(TOWEL, CREAM, 0.35));
+    g.ell(-8, 5, 9, 6, fade(rgb(0.4, 0.3, 0.25), 0.25));
+    g.ell(-5, 3, 5, 3, fade(rgb(0.4, 0.3, 0.25), 0.2));
+}

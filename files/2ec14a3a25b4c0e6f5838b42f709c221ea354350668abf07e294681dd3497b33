@@ -1,0 +1,18 @@
+fn tile(g, x, y, w, h, c) { g.rect(x + w / 2, y + h / 2, w, h, c); }
+
+// Places all over the floor that look like chance and never change.
+fn places(w, h, step) { (w / step).to_int() * (h / step).to_int() }
+
+fn place(i, w, step) {
+    let nx = (w / step).to_int();
+    [(i % nx + 0.15 + (i * 37 % 23) / 23.0 * 0.7) * step, (i / nx + 0.15 + (i * 61 % 19) / 19.0 * 0.7) * step]
+}
+
+fn draw(g, w, h) {
+    let base = rgb(0.5, 0.22, 0.4);
+    tile(g, 0, 0, w, h, base);
+    for i in 0..places(w, h, 38) {
+        let p = place(i, w, 38);
+        g.line([p[0], p[1]], [p[0] + 5, p[1] - 11], 5, blend(base, hue(0.85 + i % 5 * 0.04), 0.35));
+    }
+}

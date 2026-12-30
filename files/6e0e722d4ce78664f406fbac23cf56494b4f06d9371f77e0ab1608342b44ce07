@@ -1,0 +1,13 @@
+fn draw(g, face, time) {
+    let u = face.eye_r;
+    let y = face.top + u * 0.3;
+    for it0 in [[u * 0.22, INK], [0.0, GOLD]] {
+        let grow = it0[0];
+        let c = it0[1];
+        g.rect(0.0, y - u * 0.3, u * 2.6 + grow * 2.0, u * 0.7 + grow * 2.0, c);
+        for x in [-1.0, 0.0, 1.0] {
+            let x = x * u;
+            g.tri([x - u * 0.42 - grow, y - u * 0.5], [x + u * 0.42 + grow, y - u * 0.5], [x, y - u * 1.5 - grow * 1.8], c);
+        }
+    }
+}

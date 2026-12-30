@@ -1,0 +1,13 @@
+fn draw(g, time) {
+    for it0 in [[3.0, INK], [0.0, RED]] {
+        let grow = it0[0];
+        let color = it0[1];
+        for i in 0..9 {
+            let k = i / 8.0;
+            g.circ(-9.0 + k * k * 24.0, -10.0 + k * 26.0, 9.0 - k * 7.0 + grow, color);
+        }
+    }
+    g.line([-10.0, -17.0], [-15.0, -24.0], 4.5, GREEN);
+    g.ell(-9.5, -17.0, 8.0, 3.5, GREEN);
+    g.line([-12.0, -9.0], [-7.0, 1.0], 2.5, fade(WHITE, 0.8));
+}

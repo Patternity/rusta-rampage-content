@@ -1,0 +1,20 @@
+let BASE = rgb(0.12, 0.1, 0.32);
+
+fn tile(g, x, y, w, h, c) { g.rect(x + w / 2, y + h / 2, w, h, c); }
+
+fn draw(g, w, h) {
+    tile(g, 0, 0, w, h, BASE);
+    g.circ(w * 0.8, 50, 26, CREAM);
+    g.circ(w * 0.8 + 11, 44, 22, BASE);
+}
+
+fn live(g, w, h, time) {
+    for i in 0..(w / 23).to_int() {
+        let x = i * 23 + 10;
+        // Not in front of the moon.
+        if abs(x - w * 0.8) < 30 { continue; }
+        let y = 12 + i * 71 % 120;
+        let glow = 0.4 + 0.6 * abs(sin(time * 1.5 + i * 1.9));
+        if i % 6 == 0 { g.flower(x, y, 6, fade(GOLD, glow), time * 0.2); } else { g.circ(x, y, 1.8, fade(CREAM, glow)); }
+    }
+}

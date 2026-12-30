@@ -1,0 +1,39 @@
+// Somebody's grandmother took this very seriously.
+let WOOL = rgb(0.6, 0.17, 0.2);
+let SNOW = rgb(0.93, 0.93, 0.95);
+
+fn tile(g, x, y, w, h, c) { g.rect(x + w / 2, y + h / 2, w, h, c); }
+
+fn star(g, x, y) {
+    let s = g.moved(x, y);
+    for n in 0..4 {
+        let r = s.rotated(n * PI / 4);
+        r.rect(0, 0, 7, if n % 2 == 0 { 54 } else { 42 }, SNOW);
+        for e in [-1, 1] { r.rect(0, e * 15, 17, 6, SNOW); }
+    }
+    s.rotated(PI / 4).rect(0, 0, 11, 11, WOOL);
+}
+
+fn draw(g, w, h) {
+    tile(g, 0, 0, w, h, WOOL);
+    let dark = blend(WOOL, INK, 0.16);
+    for row in 0..(h / 15).ceiling().to_int() { if row % 2 == 0 { tile(g, 0, row * 15, w, min(15.0, h - row * 15), dark); } }
+    let y = 0.0;
+    // The same margin on both sides.
+    let stars = (w / 112).to_int();
+    let left = (w - stars * 112) / 2;
+    let teeth = (w / 24).to_int();
+    let edge = (w - teeth * 24) / 2;
+    while y + 24 < h {
+        // A border of small triangles, then a row of stars.
+        tile(g, 0, y, w, 5, SNOW);
+        for i in 0..teeth { let x = edge + i * 24; g.tri([x + 3, y + 22], [x + 21, y + 22], [x + 12, y + 9], SNOW); }
+        if y + 100 < h {
+            for i in 0..stars {
+                star(g, left + i * 112 + 56, y + 68);
+                if i > 0 { g.circ(left + i * 112, y + 68, 6, GOLD); }
+            }
+        }
+        y += 116;
+    }
+}

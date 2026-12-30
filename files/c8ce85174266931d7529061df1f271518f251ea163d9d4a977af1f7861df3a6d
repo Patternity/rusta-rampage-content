@@ -1,0 +1,9 @@
+fn draw(g, face, time) {
+    let u = face.eye_r;
+    let y = face.mouth_y + u * 1.2 + (time * 4.0 - 1.0).sin() * u * 0.6;
+    let x = -face.side - u * 1.4;
+    g.rect(x, y, u * 2.4, u * 1.8, INK);
+    g.rect(x, y, u * 2.05, u * 1.45, rgb(0.6, 0.4, 0.26));
+    g.rect(x, y - u * 1.0, u * 0.9, u * 0.25, INK);
+    g.rect(x, y - u * 0.1, u * 0.4, u * 0.35, GOLD);
+}

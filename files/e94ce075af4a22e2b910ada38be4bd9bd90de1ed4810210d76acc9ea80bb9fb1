@@ -1,0 +1,15 @@
+{
+  "hero": { "health": 5, "dash_time": 0.17, "dash_cooldown": 0.8, "combo_time": 2.6, "revive_time": 2.2, "swap_time": 0.8 },
+  "enemies": { "health_per_wave": 0.16, "growth_wave": 6, "health_growth": 0.1, "boss_growth": 0.2, "endless_boss_growth": 0.25, "friend_health": 0.25, "friend_boss_health": 0.7, "friend_crowd": 0.3, "fury_wave": 4, "fury_step": 0.1, "max_fury": 0.6, "fury_health": 1.7, "shot_speed_per_wave": 0.016 },
+  "drops": { "gun_every": 18, "gun_life": 18.0, "snack": 0.09, "crate": 0.12 },
+  "base_dps": 64.5,
+  "course": {
+    "combo_step": 8, "fury_score": 2, "wave_score": 100,
+    "charge": 0.035, "boss_charge": 0.5, "smile_charge": 0.3, "vibes_radius": 470, "vibes_boss_part": 0.09, "vibes_boss_least": 300,
+    "mango_chance": 0.6, "smile_chance": 0.2, "keepsake_life": 45, "cupcake_life": 25, "present_life": 11,
+    "second_grade": 15, "third_grade": 35, "top_boss_health": 3000,
+    "boss_discount": 10, "most_discount": 40, "victory_discount": 50, "fee": 10,
+    "sweetie_chance": 0.2, "sweetie_hearts": 12, "cupcake_heal": 2, "mercy": 1.25,
+    "crowd": 12, "crowd_per_wave": 2.5, "most_crowd": 46, "pause": 0.62, "pause_per_wave": 0.045, "least_pause": 0.08
+  }
+}

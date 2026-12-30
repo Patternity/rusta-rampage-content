@@ -1,0 +1,15 @@
+// A bag. There may be beans in it.
+let BAG = rgb(0.25, 0.26, 0.31);
+
+fn draw(g, on, time) {
+    let puff = if on { (time * 1.2).sin() * 0.6 } else { 0.0 };
+    g.blob(0, 9, 30 + puff, 18 - puff, BAG);
+    g.blob(-2, -6, 17, 12, BAG);
+    g.ell(0, 5, 26, 14, BAG);
+    // The knot on top.
+    g.limb([-3, -18], [-9, -27], 4, BAG);
+    g.limb([-3, -18], [4, -27], 4, BAG);
+    g.slab(-3, -17, 9, 4, RED);
+    for i in 0..3 { g.arc(-16 + i * 4, 6, 9 + i * 6, 3.5, 4.4, 1.8, fade(WHITE, 0.28)); }
+    g.line([10, 0], [17, 11], 1.6, fade(WHITE, 0.2));
+}

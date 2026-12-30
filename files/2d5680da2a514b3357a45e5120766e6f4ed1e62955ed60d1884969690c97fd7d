@@ -1,0 +1,7 @@
+let COFFEE = rgb(0.45, 0.24, 0.1);
+
+fn draw(g, shot) {
+    g.circ(0.0, 0.0, shot.r + 3.0, CREAM);
+    g.circ(0.0, 0.0, shot.r, COFFEE);
+    g.circ(-2.5, -2.5, shot.r * 0.3, CREAM);
+}

@@ -1,0 +1,17 @@
+// Five lamps, three of which believe in themselves.
+
+fn draw(g, on, time) {
+    g.arc(0, -52, 60, 0.62, 2.52, 3, INK);
+    for s in [-1, 1] { g.circ(s * 49, -17, 3.5, rgb(0.6, 0.6, 0.65)); }
+    for i in 0..5 {
+        let a = 0.75 + i * 0.41;
+        let x = a.cos() * 60;
+        let y = a.sin() * 60 - 52;
+        let works = i % 2 == 0;
+        let lit = on && works && ((time * 0.8).to_int() + i / 2) % 3 != 0;
+        g.slab(x, y + 4, 5, 5, rgb(0.3, 0.3, 0.35));
+        if lit { g.circ(x, y + 13, 13, fade(GOLD, 0.25)); }
+        g.blob(x, y + 13, 5, 6.5, if lit { GOLD } else { rgb(0.55, 0.52, 0.5) });
+        if !works { g.line([x - 2, y + 11], [x + 2, y + 15], 1.2, INK); }
+    }
+}

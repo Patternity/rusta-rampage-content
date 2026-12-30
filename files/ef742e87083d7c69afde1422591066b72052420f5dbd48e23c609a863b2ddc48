@@ -1,0 +1,9 @@
+fn draw(g, gun) {
+    for drum in [[14.0, 7.0], [25.0, 8.5], [37.0, 10.0]] {
+        let x = drum[0] - gun.kick;
+        let r = drum[1];
+        g.circ(x, 0.0, r + 2.5, INK);
+        g.circ(x, 0.0, r, gun.tint);
+        g.circ(x, 0.0, r * 0.6, gun.color);
+    }
+}

@@ -1,0 +1,16 @@
+let LEAF = rgb(0.14, 0.62, 0.3);
+
+fn draw(g, on, time, colors) {
+    for i in 0..10 {
+        let ray = g.moved(0.0, -26.0).rotated(i * TAU / 10.0 + time * 0.2);
+        ray.tri([0.0, 0.0], [50.0, -7.0], [50.0, 7.0], fade(GOLD, 0.25));
+    }
+    g.cloth(0.0, 18.0, 44.0, 18.0);
+    g.slab(0.0, 7.0, 34.0, 5.0, GOLD);
+    let m = g.moved(0.0, -22.0 + (time * 1.5).sin() * 3.0).rotated(0.4);
+    m.ell(0.0, 0.0, 24.0, 19.0, INK);
+    m.ell(0.0, 0.0, 20.5, 15.5, GOLD);
+    m.ell(5.0, 4.0, 13.0, 8.0, rgb(1.0, 0.55, 0.2));
+    m.ell(-7.0, -6.0, 6.0, 3.5, fade(WHITE, 0.7));
+    m.ell(-3.0, -20.0, 10.0, 4.5, LEAF);
+}

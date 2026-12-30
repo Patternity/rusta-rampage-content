@@ -1,0 +1,23 @@
+let CARVED = rgb(0.3, 0.25, 0.42);
+let MOSS = rgb(0.35, 0.6, 0.3);
+
+fn draw(g, luck) {
+    for n in 0..4 {
+        let shade = 0.55 + noise(luck, n) * 0.18;
+        g.ell(n % 2 * 44.0 - 22.0, n / 2 * 44.0 - 22.0, 25.0, 23.0, rgb(shade, shade * 0.95, shade * 1.15));
+    }
+    // An old carving.
+    switch luck % 3 {
+        0 => {
+            g.arc(0.0, 0.0, 22.0, 0.0, TAU, 4.0, CARVED);
+            g.arc(0.0, 2.0, 11.0, 0.4, 2.74, 4.0, CARVED);
+            g.circ(-8.0, -6.0, 3.0, CARVED);
+            g.circ(8.0, -6.0, 3.0, CARVED);
+        }
+        1 => {
+            for n in 0..3 { g.arc(0.0, 0.0, 8.0 + n * 8.0, n * 1.0, n + 4.8, 4.0, CARVED); }
+        }
+        _ => g.flower(0.0, 0.0, 17.0, CARVED, 0.0)
+    }
+    g.ell(-34.0, 38.0, 14.0, 7.0, MOSS);
+}

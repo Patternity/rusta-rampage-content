@@ -1,0 +1,11 @@
+fn top(g, hero) {
+    let hair = hero.hair;
+    for it0 in [[2.0, INK], [0.0, hair]] {
+        let grow = it0[0];
+        let color = it0[1];
+        for i in 0..5 {
+            let x = -9.0 + i * 4.5;
+            g.tri([x - 3.5 - grow, -13.0], [x + 3.5 + grow, -13.0], [x * 1.2, -30.0 + x.abs() * 0.5 - grow * 1.5], color);
+        }
+    }
+}

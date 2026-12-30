@@ -1,0 +1,19 @@
+fn draw(g, mood) {
+    let color = mood.color;
+    let time = mood.time;
+    for s in [-1.0, 1.0] {
+        g.line([s * 34.0, 78.0], [s * 36.0, 100.0], 16.0, INK);
+        let wave = (time * 4.0 + s).sin() * 12.0;
+        g.line([s * 80.0, 10.0], [s * 108.0, 26.0 + wave], 14.0, INK);
+    }
+    g.slab(6.0, 10.0, 160.0, 158.0, rgb(0.75, 0.72, 0.66));
+    g.slab(0.0, 4.0, 160.0, 158.0, color);
+    g.rect(0.0, -56.0, 160.0, 38.0, RED);
+    let title = if mood.title == "" { "today" } else { mood.title };
+    g.banner(title, 0.0, -55.0, 20.0, 140.0, WHITE);
+    for i in 0..5 {
+        let x = i * 32.0 - 64.0;
+        g.line([x, -84.0], [x, -70.0], 9.0, INK);
+        g.line([x, -84.0], [x, -70.0], 4.0, rgb(0.6, 0.6, 0.68));
+    }
+}

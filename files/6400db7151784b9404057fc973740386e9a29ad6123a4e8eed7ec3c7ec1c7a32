@@ -1,0 +1,10 @@
+fn draw(g, gun) {
+    let kick = gun.kick;
+    g.barrel(7.0, 0.0, 16.0, 10.0, gun);
+    g.layer("rattle");
+    g.ell(32.0 - kick, 0.0, 14.5, 13.0, INK);
+    g.ell(32.0 - kick, 0.0, 11.5, 10.0, gun.color);
+    for at in [[29.0, -4.0], [35.0, -2.0], [30.0, 4.0], [37.0, 4.0]] {
+        g.circ(at[0] - kick, at[1], 1.8, INK);
+    }
+}

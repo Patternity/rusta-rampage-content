@@ -1,0 +1,9 @@
+fn shades(g, hero) {
+    let side = hero.side;
+    g.line([-12.0, -1.5], [12.0, -1.5], 2.5, INK);
+    for x in [-5.8, 6.8] {
+        g.heart(x + side * 1.5, -0.5, 6.8, INK);
+        g.heart(x + side * 1.5, -0.5, 4.8, rgb(1.0, 0.3, 0.55));
+        g.circ(x + side * 1.5 - 1.5, -2.0, 1.1, WHITE);
+    }
+}

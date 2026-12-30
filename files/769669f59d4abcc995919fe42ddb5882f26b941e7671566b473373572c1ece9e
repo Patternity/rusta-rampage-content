@@ -1,0 +1,18 @@
+let DARK = rgb(0.2, 0.13, 0.24);
+
+fn draw(g, on, time, colors) {
+    let a = colors[0];
+    let b = colors[1];
+    let c = colors[2];
+    let bump = if on { (1.0 - (time * 1.333).fract()).powi(2) * 4.0 } else { 0.0 };
+    g.slab(0.0, -20.0, 56.0, 92.0, blend(a, INK, 0.5));
+    g.rect(0.0, -62.0, 56.0, 5.0, b);
+    for it0 in [[4.0, 19.0], [-40.0, 12.0]] {
+        let y = it0[0];
+        let r = it0[1];
+        g.circ(0.0, y, r + 3.0, INK);
+        g.circ(0.0, y, r, c);
+        g.circ(0.0, y, r * 0.72 + bump, DARK);
+        g.circ(0.0, y, r * 0.3 + bump * 0.6, GOLD);
+    }
+}

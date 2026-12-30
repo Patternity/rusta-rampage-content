@@ -1,0 +1,14 @@
+fn draw(g, time) {
+    let bob = (time * 3.0).sin();
+    let g = g.moved(0.0, bob);
+    for it0 in [[3.0, INK], [0.0, GOLD]] {
+        let grow = it0[0];
+        let color = it0[1];
+        g.ell(-2.0, 8.0, 17.0 + grow, 11.0 + grow, color);
+        g.circ(6.0, -7.0, 10.0 + grow, color);
+        g.tri([-22.0 - grow, -2.0 - grow], [-8.0, 2.0], [-14.0, 13.0 + grow], color);
+    }
+    g.tri([14.0, -9.0], [24.0, -5.0], [14.0, -2.0], rgb(1.0, 0.45, 0.1));
+    g.circ(9.0, -9.0, 2.4, INK);
+    g.ell(-4.0, 8.0, 8.0, 5.0, rgb(1.0, 0.65, 0.1));
+}

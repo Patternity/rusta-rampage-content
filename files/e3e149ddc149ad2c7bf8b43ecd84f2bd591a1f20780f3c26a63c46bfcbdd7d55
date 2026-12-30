@@ -1,0 +1,17 @@
+let BOX = rgb(0.34, 0.24, 0.42);
+
+fn draw(g, luck) {
+    g.rect(0.0, 0.0, 88.0, 88.0, BOX);
+    g.circ(0.0, 10.0, 33.0, INK);
+}
+
+fn live(g, block) {
+    let pulse = powi(1.0 - fract(block.beat), 2);
+    g.circ(0.0, 10.0, 25.0 + pulse * 5.0, hue(block.luck * 0.13));
+    g.circ(0.0, 10.0, 16.0 + pulse * 4.0, INK);
+    g.circ(0.0, 10.0, 7.0 + pulse * 4.0, GOLD);
+    for x in [-30.0, 30.0] {
+        g.circ(x, -32.0, 9.0, INK);
+        g.circ(x, -32.0, 5.0 + pulse * 2.0, GOLD);
+    }
+}

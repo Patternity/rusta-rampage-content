@@ -1,0 +1,13 @@
+fn tile(g, x, y, w, h, c) { g.rect(x + w / 2, y + h / 2, w, h, c); }
+
+fn draw(g, w, h) {
+    let base = rgb(0.8, 0.55, 0.25);
+    tile(g, 0, 0, w, h, base);
+    for i in 0..(w / 40).ceiling().to_int() {
+        let up = if i % 2 == 0 { 12 } else { -12 };
+        for row in 0..4 {
+            let y = 20 + row * 34;
+            g.line([i * 40, y + up], [min(i * 40 + 40.0, w), y - up], 9, blend(base, hue(row * 0.2 + 0.9), 0.5));
+        }
+    }
+}

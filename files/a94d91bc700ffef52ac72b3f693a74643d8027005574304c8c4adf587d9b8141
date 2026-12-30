@@ -1,0 +1,12 @@
+fn tile(g, x, y, w, h, c) { g.rect(x + w / 2, y + h / 2, w, h, c); }
+
+fn draw(g, w, h) {
+    tile(g, 0, 0, w, h, rgb(0.85, 0.78, 0.66));
+    for i in 0..(w / 60).ceiling().to_int() {
+        for j in 0..(h / 60).ceiling().to_int() {
+            if (i + j) % 2 == 0 {
+                tile(g, i * 60, j * 60, min(60.0, w - i * 60), min(60.0, h - j * 60), rgb(0.35, 0.2, 0.42));
+            }
+        }
+    }
+}

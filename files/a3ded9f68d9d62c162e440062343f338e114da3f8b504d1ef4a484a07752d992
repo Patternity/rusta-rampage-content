@@ -1,0 +1,21 @@
+let GREY = rgb(0.72, 0.7, 0.78);
+
+fn draw(g, on, time, colors, own) {
+    g.line([0, -100], [0, -62], 3, INK);
+    g.circ(0, -40, 27, INK);
+    g.circ(0, -40, 24, GREY);
+    for row in 0..5 {
+        for col in 0..7 {
+            let v = (row - 2.0) * 9.0;
+            let turn = ((col + time * if on { 1.2 } else { 0.0 }) % 7.0) / 7.0 * PI;
+            let x = -cos(turn) * sqrt(max(23.0 * 23.0 - v * v, 0.0)) * 0.92;
+            g.rect(x, -40.0 + v, 6.0 * sin(turn) + 0.5, 7, hue(own.hues[0] + (row * 3 + col) * 0.13 + time * 0.1));
+        }
+    }
+    if on {
+        for i in 0..8 {
+            let turn = time * 0.6 + i * TAU / 8.0;
+            g.ell(cos(turn) * 110.0, 20.0 + sin(turn) * 48.0, 8, 5, fade(hue(i / 8.0 + time * 0.2), 0.5));
+        }
+    }
+}

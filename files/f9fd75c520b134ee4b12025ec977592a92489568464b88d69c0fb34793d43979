@@ -1,0 +1,52 @@
+// A shark in a bath tub. The duck is in charge.
+
+fn draw(g, on, time) {
+    let bob = (time * 1.6).sin() * 2.5;
+    let skin = rgb(0.4, 0.58, 0.75);
+    // Tail and body behind the edge of the tub.
+    g.tri([34.0, 0.0], [68.0, -42.0 + bob], [56.0, 2.0], INK);
+    g.tri([38.0, -2.0], [63.0, -34.0 + bob], [54.0, 0.0], skin);
+    let s = g.moved(-12.0, -22.0 + bob);
+    s.tri([-2.0, -20.0], [30.0, -16.0], [24.0, -48.0], INK);
+    s.tri([4.0, -20.0], [26.0, -17.0], [22.0, -41.0], skin);
+    s.blob(0.0, 0.0, 36.0, 24.0, skin);
+    s.ell(-6.0, 9.0, 27.0, 13.0, CREAM);
+    s.arc(-10.0, 0.0, 17.0, 0.25, PI - 0.25, 3.0, INK);
+    for i in 0..5 {
+        let x = -22.0 + i * 6.0;
+        let y = 9.0 + (1.0 - ((x + 10.0) / 15.0).powi(2)) * 6.5;
+        s.tri([x - 3.0, y], [x + 3.0, y], [x, y + 6.0], WHITE);
+    }
+    s.eye(-20.0, -8.0, 5.5, [(time * 0.6).sin(), 0.4]);
+    s.eye(4.0, -9.0, 5.5, [(time * 0.6).sin(), 0.4]);
+    // A tiny shower cap.
+    s.ell(-6.0, -21.0, 21.0, 9.0, INK);
+    s.ell(-6.0, -21.0, 18.0, 6.5, rgb(1.0, 0.55, 0.75));
+    for x in [-16.0, -6.0, 4.0] { s.circ(x, -21.0, 2.2, WHITE); }
+    // The tub.
+    for x in [-40.0, 40.0] {
+        g.blob(x, 27.0, 6.0, 5.0, GOLD);
+    }
+    g.ell(0.0, 8.0, 63.0, 21.0, INK);
+    g.ell(0.0, 8.0, 59.0, 17.5, CREAM);
+    g.slab(0.0, -5.0, 128.0, 9.0, WHITE);
+    g.tricolor(0.0, 9.0, 84.0, 3.2);
+    for i in 0..9 {
+        let x = -52.0 + i * 13.0;
+        let r = 7.0 + (time * 2.0 + i * 1.7).sin() * 1.5;
+        g.circ(x, -11.0, r + 1.5, fade(INK, 0.35));
+        g.circ(x, -11.0, r, fade(WHITE, 0.95));
+    }
+    // The rubber duck is the one in charge.
+    let d = g.moved(38.0, -19.0 + (time * 1.6 + 1.0).sin() * 2.0);
+    d.blob(0.0, 0.0, 10.0, 7.0, GOLD);
+    d.blob(-6.0, -10.0, 6.0, 6.0, GOLD);
+    d.tri([-11.0, -11.0], [-11.0, -7.0], [-18.0, -9.0], RED);
+    d.circ(-7.0, -11.5, 1.6, INK);
+    if on {
+        for i in 0..5 {
+            let k = (time * 0.35 + i * 0.2).fract();
+            g.arc(-48.0 + i * 24.0, -18.0 - k * 52.0, 3.0 + i % 3.0 * 1.6, 0.0, TAU, 1.8, fade(SKYBLUE, 1.0 - k));
+        }
+    }
+}

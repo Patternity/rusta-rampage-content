@@ -1,0 +1,11 @@
+fn draw(g, on, time, colors) {
+    let b = colors[1];
+    let c = colors[2];
+    g.cloth(0.0, 0.0, 58.0, 74.0);
+    g.slab(0.0, 0.0, 40.0, 52.0, CREAM);
+    g.slab(0.0, 2.0, 22.0, 29.0, b);
+    g.slab(0.0, 2.0, 9.0, 13.0, c);
+    g.text("better", 0.0, -20.0, 5.0, INK);
+    g.rect(-25.0, -36.0, 16.0, 6.0, fade(GOLD, 0.8));
+    g.rect(25.0, -36.0, 16.0, 6.0, fade(GOLD, 0.8));
+}

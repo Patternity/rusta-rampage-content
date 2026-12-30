@@ -1,0 +1,100 @@
+// Dizi: tousled hair around a mask like a mirror.
+
+/// Radius of the mask.
+let R = 14.6;
+
+// Corners as [x, y, sharp].
+let HAIR = shape([
+    [-18.5, 6.0, true], [-22.3, -0.6, false], [-22.0, -4.2, true], [-24.4, -2.1, true], [-25.2, -7.0, false], [-23.5, -12.2, false],
+    [-18.0, -16.3, true], [-18.4, -19.2, false], [-16.8, -22.0, true], [-15.2, -20.7, false], [-11.8, -20.4, true],
+    [-6.8, -25.3, false], [0.0, -27.0, false], [7.2, -25.0, false], [11.5, -20.7, true], [11.3, -25.6, true],
+    [15.2, -22.7, false], [16.3, -19.8, false], [15.5, -16.8, true], [19.7, -13.4, false], [20.4, -7.0, true], [18.0, -8.6, true],
+    [18.1, -5.6, false], [16.8, -2.2, true], [14.9, -1.4, true], [13.4, -5.6, false], [11.0, -8.8, false], [8.0, -11.0, true],
+    [4.0, -5.4, false], [-1.7, -2.9, false], [-6.7, -2.9, true], [-3.2, -7.7, true], [-8.1, -5.1, false], [-12.6, -4.9, true],
+    [-14.4, -1.5, false], [-14.8, 2.0, true], [-17.8, 2.6, true],
+]);
+let TOP = shape([
+    [-22.6, -6.2, true], [-20.6, -10.4, false], [-16.4, -13.3, false], [-12.6, -13.7, false], [-8.6, -15.0, true],
+    [-12.6, -15.4, false], [-15.5, -18.4, true], [-10.0, -18.4, true], [-6.4, -22.7, false], [0.0, -24.6, false],
+    [4.7, -23.8, false], [7.7, -21.5, true], [0.5, -20.1, true], [6.0, -20.0, false], [9.8, -17.9, false], [10.6, -15.0, false],
+    [9.8, -12.8, true], [6.9, -13.8, true], [4.7, -9.2, false], [-1.7, -5.5, true], [-0.2, -10.2, false], [0.0, -14.7, true],
+    [-3.0, -9.8, false], [-7.5, -7.7, false], [-13.4, -7.7, true], [-16.6, -3.6, false], [-17.5, 0.3, true], [-19.1, -4.5, false],
+    [-17.7, -9.0, true],
+]);
+let SIDE = shape([
+    [12.5, -14.7, true], [15.2, -14.4, false], [17.3, -11.5, true], [14.8, -11.2, true], [15.9, -9.0, false], [15.4, -6.7, true],
+    [14.0, -9.6, false], [11.6, -11.8, true],
+]);
+let JACKET = shape([
+    [-10.0, -11.0], [-15.0, -2.0], [-16.8, 11.5], [-14.5, 14.0], [14.5, 14.0], [16.8, 11.5], [15.0, -2.0], [10.0, -11.0],
+]);
+let LEFT = shape([
+    [-8.0, -9.0, false], [-12.3, -1.5, false], [-13.9, 10.2, true], [-5.8, 11.6, true], [-4.2, 4.0, false], [-4.8, -9.0, true],
+]);
+let RIGHT = shape([
+    [8.0, -9.0, false], [12.3, -1.5, false], [13.9, 10.2, true], [8.0, 11.4, true], [5.6, 4.0, false], [5.6, -9.0, true],
+]);
+
+/// The light on the mask wanders with the look, and dances when the hero does.
+fn head(g, hero) {
+    g.layer("mask");
+    g.circ(0.0, 0.0, 17.2, INK);
+    g.circ(0.0, 0.0, R, rgb(0.6, 0.65, 0.74));
+    g.ell(-0.7, -0.7, R - 0.9, R - 0.9, rgb(0.96, 0.97, 1.0));
+    // Streaks of light across the mirror, cut off at its edge.
+    let light = g.rotated(-0.82);
+    let drift = hero.aim_x * 2.2 + hero.aim_y * 1.4 + (hero.time * 0.9).sin() * 0.7;
+    let glare = if hero.party { hue(hero.time * 1.5) } else { rgb(0.79, 0.76, 1.0) };
+    streak(light, 6.4 + drift, R, rgb(0.87, 0.89, 0.96));
+    streak(light, 1.2 + drift, 6.4 + drift, glare);
+    streak(light, -R, -11.0 + drift * 0.6, rgb(0.83, 0.85, 0.92));
+    g.arc(0.0, 0.0, R - 0.7, 0.1, 1.5, 1.5, rgb(0.6, 0.65, 0.74));
+
+    g.layer("hair");
+    let hair = hero.hair;
+    g.outline(HAIR, INK);
+    g.outline(TOP, hair);
+    g.outline(SIDE, hair);
+}
+
+/// Half as wide as the mirror is at this height.
+fn half(y) {
+    max((R - 0.1).powi(2) - y * y, 0.0).sqrt()
+}
+
+/// Light between two heights, cut off at the edge of the mirror.
+fn streak(light, from, to, color) {
+    for i in 0..6 {
+        let a = (from + (to - from) * i / 6.0).clamp(-R, R);
+        let b = (from + (to - from) * (i + 1) / 6.0).clamp(-R, R);
+        light.tri([-half(a), a], [half(a), a], [half(b), b], color);
+        light.tri([-half(a), a], [half(b), b], [-half(b), b], color);
+    }
+}
+
+/// A blazer with lapels and a pocket.
+fn body(g, hero) {
+    g.outline(JACKET, INK);
+    g.rect(0.6, 0.5, 6.6, 18.0, hero.shirt);
+    g.outline(LEFT, hero.suit);
+    g.outline(RIGHT, hero.suit);
+    let lapel = blend(hero.suit, INK, 0.75);
+    for part in [[-1.0, 0.0], [1.0, 1.0]] {
+        let s = part[0];
+        let x = part[1];
+        g.line([x + s * 9.0, -3.5], [x + s * 7.4, -0.4], 1.3, lapel);
+        g.line([x + s * 7.4, -0.4], [x + s * 9.2, 0.6], 1.3, lapel);
+        g.line([x + s * 9.2, 0.6], [x + s * 5.0, 5.6], 1.3, lapel);
+    }
+    g.line([-11.8, 6.8], [-8.2, 5.6], 1.3, lapel);
+}
+
+/// Sneakers with a white sole and laces.
+fn shoe(g, hero) {
+    let g = g.mirrored(hero.side);
+    g.ell(0.3, -1.2, 7.4, 5.4, INK);
+    g.ell(0.3, -1.6, 5.2, 3.3, rgb(0.2, 0.19, 0.24));
+    g.line([-3.8, 1.2], [4.6, 1.2], 2.0, CREAM);
+    g.line([1.0, -3.6], [3.2, -3.0], 1.1, CREAM);
+    g.line([1.6, -1.6], [4.0, -1.0], 1.1, CREAM);
+}

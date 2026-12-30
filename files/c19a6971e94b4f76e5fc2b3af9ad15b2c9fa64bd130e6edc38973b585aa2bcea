@@ -1,0 +1,6 @@
+fn beard(g, hero) {
+    let side = hero.side;
+    let hair = hero.hair;
+    g.tri([-13.0, 4.0], [13.0, 4.0], [side * 3.0, 31.0], INK);
+    g.tri([-10.5, 5.0], [10.5, 5.0], [side * 3.0, 27.0], hair);
+}

@@ -1,0 +1,22 @@
+fn shirt(g, hero) {
+    let suit = hero.suit;
+    let belly = hero.shirt;
+    g.ell(0.0, 0.0, 15.5, 14.0, INK);
+    g.ell(0.0, 0.0, 12.5, 11.0, suit);
+    g.rect(0.0, 1.0, 13.0, 8.0, rgb(0.7, 0.74, 0.8));
+    g.circ(-3.5, 1.0, 2.0, RED);
+    g.circ(1.0, 1.0, 2.0, SKYBLUE);
+    g.line([-10.0, -5.5], [10.0, -5.5], 2.5, belly);
+}
+
+fn back(g, hero) {
+    let suit = hero.suit;
+    g.circ(0.0, -2.0, 21.0 + 2.5, INK);
+    g.circ(0.0, -2.0, 21.0, suit);
+}
+
+fn hat(g, hero) {
+    g.circ(0.0, -1.0, 17.5, fade(rgb(0.45, 0.8, 1.0), 0.22));
+    g.arc(0.0, -1.0, 18.0, 0.0, TAU, 2.5, INK);
+    g.arc(0.0, -1.0, 13.0, 3.5, 4.5, 3.0, fade(WHITE, 0.85));
+}

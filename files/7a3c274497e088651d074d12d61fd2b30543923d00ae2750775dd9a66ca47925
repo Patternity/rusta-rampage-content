@@ -1,0 +1,44 @@
+let BASE = rgb(0.06, 0.25, 0.2);
+let LEAF = shape([[0, 6, true], [-13, -14], [-15, -40], [0, -74, true], [15, -40], [13, -14]]);
+
+fn tile(g, x, y, w, h, c) { g.rect(x + w / 2, y + h / 2, w, h, c); }
+
+fn leaf(g, x, y, turn, size, c) {
+    let l = g.moved(x, y).rotated(turn).scaled(size);
+    l.outline(LEAF, c);
+    let rib = blend(c, BASE, 0.45);
+    l.line([0, 4], [0, -64], 2.5, rib);
+    for n in 0..4 {
+        for s in [-1, 1] { l.line([0, -8 - n * 13], [s * (10 - n), -19 - n * 13], 2, rib); }
+    }
+}
+
+fn draw(g, w, h) {
+    tile(g, 0, 0, w, h, BASE);
+    for i in 0..(w / 92).ceiling().to_int() {
+        let x = clamp(i * 92 + 40.0, 85.0, w - 85);
+        for n in 0..5 {
+            let c = blend(rgb(0.16, 0.5, 0.27), [GREEN, GOLD, SKYBLUE][(i + n) % 3], 0.08 + n * 0.05);
+            leaf(g, x, h - 14, (n - 2) * 0.52 + i % 2 * 0.1, 1.05 + (i * 5 + n * 3) % 4 * 0.11, c);
+        }
+        if i % 3 == 1 {
+            g.flower(x + 6, 40, 12, blend(RED, GOLD, 0.25), i);
+            g.circ(x + 6, 40, 4, GOLD);
+        }
+    }
+}
+
+fn live(g, w, h, time) {
+    // Whoever lives in there blinks now and then.
+    for i in 0..(w / 430).ceiling().to_int() {
+        let x = i * 430 + 130;
+        if x > w - 40 || fract(time * 0.13 + i * 0.37) > 0.6 { continue; }
+        let shut = fract(time * 0.31 + i * 0.2) > 0.95;
+        for s in [-1, 1] {
+            if shut { g.line([x + s * 9 - 5, 66], [x + s * 9 + 5, 66], 2, GOLD); } else {
+                g.circ(x + s * 9, 66, 6, GOLD);
+                g.circ(x + s * 9 + sin(time * 0.7) * 2, 66, 2.6, INK);
+            }
+        }
+    }
+}

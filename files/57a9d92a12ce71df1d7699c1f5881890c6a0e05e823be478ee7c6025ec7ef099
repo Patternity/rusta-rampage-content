@@ -1,0 +1,27 @@
+fn ears(g, x, y, r, color) {
+    for s in [-1, 1] {
+        g.circ(s * x, y, r + 2.5, INK);
+        g.circ(s * x, y, r, color);
+    }
+}
+
+fn shirt(g, hero) {
+    let suit = hero.suit;
+    let belly = hero.shirt;
+    g.ell(0.0, 0.0, 15.5, 14.0, INK);
+    g.ell(0.0, 0.0, 12.5, 11.0, suit);
+    g.ell(0.0, 1.5, 8.5, 8.0, belly);
+}
+
+fn back(g, hero) {
+    let suit = hero.suit;
+    let belly = hero.shirt;
+    ears(g, 13.0, -17.0, 5.5, suit);
+    g.circ(0.0, -2.0, 18.0 + 2.5, INK);
+    g.circ(0.0, -2.0, 18.0, belly);
+}
+
+fn hat(g, hero) {
+    let belly = hero.shirt;
+    g.ell(0.0, -13.0, 14.0, 5.0, belly);
+}

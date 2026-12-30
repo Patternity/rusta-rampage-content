@@ -1,0 +1,30 @@
+// Somebody had a plan. The line on the chart knows how it went.
+
+fn tile(g, x, y, w, h, c) { g.rect(x + w / 2, y + h / 2, w, h, c); }
+
+fn draw(g, w, h) {
+    let base = rgb(0.66, 0.65, 0.6);
+    tile(g, 0, 0, w, h, base);
+    tile(g, 0, h - 46, w, 30, blend(base, INK, 0.12));
+    for i in 0..(w / 300).ceiling().to_int() {
+        let left = i * 300;
+        if left + 280 > w { break; }
+        // A chart that only goes down.
+        let g2 = g.moved(left + 75, 58);
+        g2.slab(0, 0, 100, 66, rgb(0.95, 0.94, 0.9));
+        g2.line([-40, 24], [40, 24], 2, blend(base, INK, 0.5));
+        g2.line([-40, 24], [-40, -24], 2, blend(base, INK, 0.5));
+        let y = [-20, -9, -13, 4, 1, 17];
+        for n in 0..5 { g2.line([-34 + n * 14, y[n]], [-20 + n * 14, y[n + 1]], 4, RED); }
+        // And everything they wanted to do about it.
+        for n in 0..8 {
+            let x = left + 160 + n % 4 * 32;
+            let turn = (n * 5 % 7 - 3) * 0.05;
+            let note = g.moved(x, 38 + n / 4 * 34).rotated(turn);
+            let c = blend([GOLD, GREEN, SKYBLUE, RED, CREAM][(n * 3 + i) % 5], WHITE, 0.35);
+            note.rect(1.5, 2, 25, 25, fade(INK, 0.3));
+            note.rect(0, 0, 25, 25, c);
+            for l in 0..3 { note.line([-7, -5 + l * 5], [7 - (n + l) % 3 * 4, -5 + l * 5], 1.6, fade(INK, 0.55)); }
+        }
+    }
+}

@@ -1,0 +1,9 @@
+fn tile(g, x, y, w, h, c) { g.rect(x + w / 2, y + h / 2, w, h, c); }
+
+fn draw(g, w, h) {
+    let base = rgb(0.25, 0.5, 0.42);
+    tile(g, 0, 0, w, h, base);
+    for i in 0..(w / 44).ceiling().to_int() {
+        tile(g, i * 44, 0, min(22.0, w - i * 44), h, blend(base, [RED, GOLD, GREEN][i % 3], 0.4));
+    }
+}

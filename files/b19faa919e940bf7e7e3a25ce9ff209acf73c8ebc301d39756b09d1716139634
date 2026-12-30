@@ -1,0 +1,12 @@
+let DARK = rgb(0.2, 0.13, 0.24);
+
+fn draw(g, on, time, colors, own) {
+    let a = colors[0];
+    let b = colors[1];
+    g.slab(0.0, 0.0, 112.0, 42.0, DARK);
+    let words = ["yes", "maybe", "why not", "inhale", "more", "almost"][(own.luck >> 2) % 6];
+    let flicker = if (time * 13.0).sin() > 0.97 { 0.3 } else { 1.0 };
+    let col = if on { fade(b, flicker) } else { rgb(0.35, 0.3, 0.4) };
+    g.text(words, 0.0, 0.0, 14.0, col);
+    g.line([-46.0, 15.0], [46.0, 15.0], 2.5, if on { a } else { col });
+}

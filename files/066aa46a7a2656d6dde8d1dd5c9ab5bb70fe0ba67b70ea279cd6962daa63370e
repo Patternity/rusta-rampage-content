@@ -1,0 +1,12 @@
+fn shirt(g, hero) {
+    let rim = hero.colors[0];
+    let middle = hero.colors[1];
+    let top = hero.colors[2];
+    g.ell(0.0, 0.0, 15.5, 14.0, INK);
+    g.ell(0.0, 0.0, 12.5, 11.0, top);
+    for (it0, i) in [[-6.0, -3.0], [5.0, -5.0], [0.0, 3.0], [8.0, 4.0], [-7.0, 6.0]] {
+        let x = it0[0];
+        let y = it0[1];
+        g.flower(x, y, 3.6, if i % 2 == 0 { rim } else { middle }, i);
+    }
+}

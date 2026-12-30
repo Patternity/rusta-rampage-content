@@ -1,0 +1,13 @@
+fn draw(g, time) {
+    for it0 in [[16.0, INK], [10.0, RED]] {
+        let w = it0[0];
+        let color = it0[1];
+        g.arc(0.0, -3.0, 13.0, PI, TAU, w, color);
+        for x in [-13.0, 13.0] {
+            g.line([x, -4.0], [x, 14.0], w, color);
+        }
+    }
+    for x in [-13.0, 13.0] {
+        g.rect(x, 12.0, 10.0, 7.0, WHITE);
+    }
+}

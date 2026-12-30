@@ -1,0 +1,9 @@
+fn draw(g, shot) {
+    let g = g.rotated(shot.time * 18.0);
+    let r = shot.r;
+    let c = hue(shot.hue);
+    g.circ(0.0, 0.0, r + 2.0, c);
+    g.circ(0.0, 0.0, r, INK);
+    g.arc(0.0, 0.0, r * 0.7, 0.0, 1.2, 1.5, WHITE);
+    g.circ(0.0, 0.0, r * 0.38, c);
+}

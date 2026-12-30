@@ -1,0 +1,18 @@
+let WOOD = rgb(0.55, 0.33, 0.18);
+let LEAF = rgb(0.14, 0.62, 0.3);
+
+fn draw(g, on, time, colors, own) {
+    g.slab(0.0, 21.0, 11.0, 13.0, WOOD);
+    for i in 0..4 {
+        let y = 14.0 - i * 21.0;
+        let w = 42.0 - i * 8.0;
+        g.tri([-w - 6.0, y + 4.0], [w + 6.0, y + 4.0], [0.0, y - 39.0], INK);
+        g.tri([-w, y], [w, y], [0.0, y - 32.0], if i % 2 == 0 { LEAF } else { blend(LEAF, INK, 0.2) });
+        for j in 0..3 {
+            let lit = ((time * 1.5).to_int() + i + j) % 2 == 0;
+            let col = hue(own.hues[0] + (i * 3 + j) * 0.17);
+            g.circ((j - 1.0) * w * 0.6, y - 5.0 + (j % 2) * 3.0, 4.0, if lit { col } else { blend(col, INK, 0.4) });
+        }
+    }
+    g.flower(0.0, -84.0, 10.0, GOLD, time);
+}

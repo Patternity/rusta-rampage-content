@@ -1,0 +1,6 @@
+fn draw(g, mood) {
+    let color = mood.color;
+    g.circ(0.0, 0.0, 17.0, INK);
+    g.circ(0.0, 0.0, 14.0, color);
+    g.ell(-5.0, -8.0, 4.0, 2.5, fade(WHITE, 0.5));
+}

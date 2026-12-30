@@ -1,0 +1,31 @@
+let PAPER = rgb(0.98, 0.95, 0.88);
+
+fn draw(g, mood) {
+    let color = mood.color;
+    let time = mood.time;
+    let dark = blend(mood.color, INK, 0.45);
+    for s in [-1.0, 1.0] {
+        let stride = (time * 11.0 + s).sin() * 8.0;
+        g.line([s * 30.0, 58.0], [s * 36.0 + stride, 86.0], 13.0, INK);
+        g.circ(s * 44.0, -64.0, 25.0, INK);
+        g.circ(s * 44.0, -64.0, 20.0, GOLD);
+    }
+    g.circ(0.0, 0.0, 79.0, INK);
+    g.circ(0.0, 0.0, 73.0, color);
+    g.circ(0.0, 0.0, 60.0, PAPER);
+    for h in 1..13 {
+        let turn_s = (h * TAU / 12.0 - PI / 2.0);
+        let s = sin(turn_s);
+        let c = cos(turn_s);
+        g.text(`${h}`, c * 50.0, s * 50.0, 9.0, dark);
+    }
+    if !mood.beams {
+        let a = time * (2.0 + 7.0 * mood.rage);
+        for it451 in [[a, 40.0, 4.0], [a / 12.0, 26.0, 6.0]] {
+            let angle = it451[0];
+            let len = it451[1];
+            let w = it451[2];
+            g.line([0.0, 4.0], [angle.cos() * len, 4.0 + angle.sin() * len], w, fade(INK, 0.4));
+        }
+    }
+}

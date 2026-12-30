@@ -1,0 +1,47 @@
+// A racing sloth.
+
+let LEAF = rgb(0.14, 0.62, 0.3);
+let WOOD = rgb(0.55, 0.33, 0.18);
+let GREY = rgb(0.72, 0.7, 0.78);
+
+fn draw(g, on, time) {
+    let fur = rgb(0.6, 0.45, 0.33); let face = rgb(0.93, 0.82, 0.65);
+    g.slab(0.0, 24.0, 50.0, 9.0, GREY);
+    g.limb([32.0, 24.0], [36.0, -66.0], 9.0, WOOD);
+    g.limb([-42.0, -62.0], [40.0, -64.0], 9.0, WOOD);
+    for part in [[-44.0, -64.0, 2.6], [-34.0, -68.0, -1.9], [46.0, -66.0, -0.5], [38.0, -72.0, -1.3]] {
+        let x = part[0];
+        let y = part[1];
+        let a = part[2];
+        let leaf = g.moved(x, y).rotated(a + (time * 1.3 + x).sin() * 0.08);
+        leaf.ell(9.0, 0.0, 12.0, 6.0, INK);
+        leaf.ell(9.0, 0.0, 9.5, 3.8, LEAF);
+    }
+    // It hangs around, swinging about once a minute. Well, a little faster.
+    let g = g.moved(-4.0, -60.0).rotated((time * 0.9).sin() * 0.09).moved(0.0, 60.0);
+    for x in [-22.0, 20.0] {
+        g.limb([x, -62.0], [x * 0.7, -26.0], 9.0, fur);
+        for i in 0..3 { g.line([x - 4.0 + i * 4.0, -70.0], [x - 4.0 + i * 4.0, -63.0], 2.4, CREAM); }
+    }
+    g.blob(0.0, -20.0, 29.0, 18.0, fur);
+    g.ell(0.0, -23.0, 19.0, 9.0, blend(fur, CREAM, 0.35));
+    let head = g.moved(-24.0, -12.0).rotated((time * 0.45).sin() * 0.12);
+    head.blob(0.0, 0.0, 17.0, 15.0, fur);
+    head.ell(0.0, 1.0, 13.0, 11.0, face);
+    for s in [-1.0, 1.0] {
+        head.ell(s * 6.0, -0.5, 5.0, 3.6, rgb(0.4, 0.27, 0.2));
+        let blink = if (time * 0.4).sin() > 0.3 || !on { 0.6 } else { 2.2 };
+        head.ell(s * 5.5, -0.5, 2.2, blink, INK);
+    }
+    head.ell(0.0, 4.0, 3.2, 2.2, INK);
+    head.arc(0.0, 4.0, 6.0, 0.3, PI - 0.3, 2.0, INK);
+    // Racing number and a stopwatch that gave up counting.
+    g.slab(9.0, -17.0, 18.0, 16.0, CREAM);
+    g.text("1", 9.0, -17.0, 9.0, RED);
+    let w = g.moved(10.0, 4.0 + (time * 0.9).cos() * 1.5);
+    w.line([0.0, -14.0], [0.0, -6.0], 2.0, INK);
+    w.circ(0.0, 5.0, 10.0, INK);
+    w.circ(0.0, 5.0, 7.5, CREAM);
+    let a = time * if on { 0.25 } else { 0.0 } - PI / 2.0;
+    w.line([0.0, 5.0], [a.cos() * 5.5, 5.0 + a.sin() * 5.5], 2.0, RED);
+}

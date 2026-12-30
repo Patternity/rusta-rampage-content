@@ -1,0 +1,4 @@
+fn draw(g, face, mood) {
+    let w = face.mouth_w;
+    g.line([-w * 0.8, face.mouth_y], [w * 0.8, face.mouth_y], max(w * 0.24, 2.5), INK);
+}

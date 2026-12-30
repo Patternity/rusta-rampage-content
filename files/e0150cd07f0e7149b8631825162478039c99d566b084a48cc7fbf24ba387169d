@@ -1,0 +1,13 @@
+let PAPER = rgb(0.98, 0.95, 0.88);
+
+fn draw(g, mood) {
+    let color = mood.color;
+    for s in [-1.0, 1.0] {
+        g.line([s * 12.0, 16.0], [s * 18.0, 27.0], 6.0, INK);
+        g.circ(s * 15.0, -21.0, 11.5, INK);
+        g.circ(s * 15.0, -21.0, 8.5, GOLD);
+    }
+    g.circ(0.0, 0.0, 27.0, INK);
+    g.circ(0.0, 0.0, 23.5, color);
+    g.circ(0.0, 0.0, 18.5, PAPER);
+}

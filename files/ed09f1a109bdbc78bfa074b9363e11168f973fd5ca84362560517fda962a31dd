@@ -1,0 +1,20 @@
+let WOOD = rgb(0.55, 0.33, 0.18);
+let LEAF = rgb(0.14, 0.62, 0.3);
+
+fn draw(g, on, time, colors) {
+    let c = colors[2];
+    g.pot(8.0);
+    let sway = (time * 1.2).sin() * 4.0;
+    g.line([0.0, 2.0], [sway, -46.0], 13.0, INK);
+    g.line([0.0, 2.0], [sway, -46.0], 8.0, WOOD);
+    for it0 in [[4.0, INK], [0.0, LEAF]] {
+        let grow = it0[0];
+        let col = it0[1];
+        for i in 0..5 {
+            // Five leaves, like fingers.
+            let leaf = g.moved(sway, -48.0).rotated(-PI + (i + 0.5) * PI / 5.0 + sway * 0.01);
+            leaf.ell(20.0, 0.0, 22.0 + grow, 6.5 + grow, col);
+        }
+    }
+    g.circ(sway, -45.0, 7.0, c);
+}

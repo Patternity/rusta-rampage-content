@@ -1,0 +1,10 @@
+fn corner(k, n, r) { [cos(k * TAU / n) * r, sin(k * TAU / n) * r] }
+
+fn draw(g, on, time, colors, own) {
+    // From five to eight corners.
+    let n = 5 + own.luck % 4;
+    for (r, i) in [66, 58, 47, 35, 23, 11] {
+        let p = g.rotated(i * 0.35);
+        for k in 0..n { p.tri([0, 0], corner(k, n, r), corner(k + 1, n, r), if i == 0 { INK } else { colors[i % 3] }); }
+    }
+}

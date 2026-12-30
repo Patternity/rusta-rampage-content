@@ -1,0 +1,17 @@
+let STEEL = rgb(0.68, 0.75, 0.8);
+
+fn draw(g, time) {
+    // A plain plumber's elbow with two flanges.
+    for it0 in [[17.0, INK], [11.0, STEEL]] {
+        let w = it0[0];
+        let color = it0[1];
+        g.line([-16.0, -8.0], [6.0, -8.0], w, color);
+        g.line([8.0, -6.0], [8.0, 16.0], w, color);
+        g.circ(8.0, -8.0, w / 2.0, color);
+    }
+    g.rect(-16.0, -8.0, 8.0, 23.0, INK);
+    g.rect(-16.0, -8.0, 4.0, 19.0, GOLD);
+    g.rect(8.0, 16.0, 23.0, 8.0, INK);
+    g.rect(8.0, 16.0, 19.0, 4.0, GOLD);
+    g.line([-10.0, -10.5], [6.0, -10.5], 2.0, WHITE);
+}

@@ -1,0 +1,7 @@
+fn over(g, hero) {
+    let side = hero.side;
+    let hair = hero.hair;
+    for s in [-1.0, 1.0] {
+        g.line([side * 3.0, 3.6], [side * 3.0 + s * 8.0, 5.2], 4.2, hair);
+    }
+}

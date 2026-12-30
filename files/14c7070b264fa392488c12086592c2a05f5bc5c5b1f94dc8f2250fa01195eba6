@@ -1,0 +1,25 @@
+// Six barrels around an axis, the far ones first.
+fn draw(g, gun) {
+    let kick = gun.kick * 0.4;
+    g.rect(31.0 - kick, 0.0, 37.0, 19.0, INK);
+    let barrels = [];
+    for i in 0..6 {
+        let angle = gun.turn + i * TAU / 6.0;
+        barrels.push([i, sin(angle), cos(angle)]);
+    }
+    barrels.sort(|a, b| if a[2] < b[2] { -1 } else if a[2] > b[2] { 1 } else { 0 });
+    for barrel in barrels {
+        let i = barrel[0];
+        let y = barrel[1] * 6.5;
+        let c = if gun.moves { rasta(i / 6.0) } else { blend(gun.tint, WHITE, i % 2 * 0.45) };
+        g.line([16.0 - kick, y], [47.0 - kick, y], 4.6, blend(c, INK, 0.35 - barrel[2] * 0.35));
+    }
+    g.layer("rings and drum");
+    for x in [27.0, 42.0] {
+        g.rect(x - kick, 0.0, 4.5, 20.0, INK);
+        g.rect(x - kick, 0.0, 2.2, 17.0, gun.color);
+    }
+    g.circ(11.0 - kick, 1.0, 10.5, INK);
+    g.circ(11.0 - kick, 1.0, 7.8, gun.color);
+    g.circ(11.0 - kick, 1.0, 3.6, gun.tint);
+}

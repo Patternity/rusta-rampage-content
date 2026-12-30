@@ -1,0 +1,9 @@
+// A ring seen slightly from the side.
+fn draw(g, shot) {
+    let r = shot.r;
+    let c = fade(blend(WHITE, hue(shot.hue), 0.25), 0.4);
+    for i in 0..10 {
+        let turn = i * TAU / 10.0 + shot.time * 2.0;
+        g.circ(cos(turn) * r * 0.55, sin(turn) * r, r * 0.3 + 2.0, c);
+    }
+}

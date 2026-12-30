@@ -1,0 +1,23 @@
+// Cut out of a box. Behaves better than a real one.
+let BOX = rgb(0.78, 0.6, 0.4);
+
+fn draw(g, on, time) {
+    let g = g.rotated(if on { (time * 1.1).sin() * 0.03 } else { 0.0 });
+    g.limb([15, 18], [27, 0], 4, BOX);
+    g.slab(0, 13, 31, 26, BOX);
+    for s in [-1, 1] {
+        g.tri([s * 20, -7], [s * 3, -18], [s * 18, -34], INK);
+        g.tri([s * 16, -11], [s * 7, -17], [s * 15, -27], BOX);
+    }
+    g.slab(0, -8, 33, 23, BOX);
+    // The waves of the cardboard.
+    for i in 0..5 { g.line([-12, 6 + i * 4], [12, 6 + i * 4], 0.9, fade(INK, 0.2)); }
+    // A face by marker. Somebody did their best.
+    g.circ(-7, -10, 2.6, INK);
+    g.circ(8, -11, 3.4, INK);
+    g.tri([-2, -5], [3, -5], [0.5, -2], INK);
+    g.arc(-2.5, -2, 3, 0.2, 2.8, 1.5, INK);
+    g.arc(3.5, -2, 3, 0.2, 2.8, 1.5, INK);
+    for s in [-1, 1] { for y in [-6, -2] { g.line([s * 9, y], [s * 15, y - 1], 1.2, INK); } }
+    g.rect(0, 24, 27, 5, rgb(0.74, 0.76, 0.78));
+}

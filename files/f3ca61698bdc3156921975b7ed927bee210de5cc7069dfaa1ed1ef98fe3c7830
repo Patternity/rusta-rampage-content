@@ -1,0 +1,25 @@
+let DARK = rgb(0.2, 0.13, 0.24);
+
+fn draw(g, on, time, colors) {
+    let a = colors[0];
+    let b = colors[1];
+    let c = colors[2];
+    if on {
+        for i in 0..26 {
+            let r = 22.0 + (i * 37 % 80);
+            let ang = i * 2.4 + time * 0.08;
+            let turn_s = ang;
+            let s = sin(turn_s);
+            let co = cos(turn_s);
+            g.circ(co * r, -32.0 + s * r * 0.6, 1.5 + (time * 2.0 + i).sin().abs() * 2.0, blend(WHITE, hue(i * 0.1), 0.4));
+        }
+        g.ell(18.0, -44.0, 9.0, 9.0, b);
+        g.arc(18.0, -44.0, 15.0, 0.2, 2.9, 2.5, c);
+    }
+    for x in [-16.0, 16.0] {
+        g.line([0.0, 4.0], [x, 26.0], 7.0, INK);
+    }
+    g.blob(0.0, 0.0, 19.0, 17.0, blend(a, INK, 0.35));
+    g.circ(0.0, -4.0, 9.0, INK);
+    g.circ(0.0, -4.0, 6.0, if on { WHITE } else { DARK });
+}

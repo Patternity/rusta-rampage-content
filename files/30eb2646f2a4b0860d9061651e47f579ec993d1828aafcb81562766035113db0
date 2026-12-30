@@ -1,0 +1,5 @@
+fn draw(g, mood) {
+    let color = mood.color;
+    g.slab(0.0, 0.0, 38.0, 27.0, color);
+    g.rect(0.0, -10.0, 38.0, 7.0, RED);
+}

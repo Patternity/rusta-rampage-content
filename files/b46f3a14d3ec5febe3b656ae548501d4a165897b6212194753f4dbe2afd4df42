@@ -1,0 +1,18 @@
+let GREY = rgb(0.72, 0.7, 0.78);
+
+fn draw(g, on, time, colors) {
+    let a = colors[0];
+    let stone = blend(GREY, a, 0.25);
+    g.cloth(0.0, 21.0, 66.0, 14.0);
+    for it0 in [[6.0, INK], [0.0, stone]] {
+        let grow = it0[0];
+        let col = it0[1];
+        g.line([-20.0, 7.0], [18.0, 7.0], 13.0 + grow, col);
+        g.line([0.0, 4.0], [0.0, -14.0], 21.0 + grow, col);
+        g.line([-9.0, -13.0], [-22.0, 1.0], 7.0 + grow, col);
+        g.line([9.0, -13.0], [22.0, 1.0], 7.0 + grow, col);
+        g.circ(0.0, -33.0, 13.0 + grow / 2.0, col);
+    }
+    g.face(0.0, -34.0, 5.0, true);
+    g.arc(0.0, -56.0, 9.0, 0.0, TAU, 3.0, GOLD);
+}

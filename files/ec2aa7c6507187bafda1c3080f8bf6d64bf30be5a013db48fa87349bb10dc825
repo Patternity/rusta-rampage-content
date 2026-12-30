@@ -1,0 +1,18 @@
+fn draw(g, on, time, colors) {
+    g.cloth(0, -14, 128, 36);
+    for s in [-1, 1] { g.rect(s * 128 * 0.4, 28, 8, 9, INK); }
+    g.cloth(0, 13, 134, 20);
+    for s in [-1, 1] {
+        g.blob(s * 69, 6, 10, 19, colors[0]);
+        g.circ(s * 69, -4, 5, colors[1]);
+    }
+    for i in 0..5 {
+        g.circ((i - 2) * 128 * 0.2, -36, 6, INK);
+        g.circ((i - 2) * 128 * 0.2, -36, 3.5, GOLD);
+    }
+    g.moved(-34, -3).rotated(0.4).slab(0, 0, 22, 17, colors[2]);
+    g.moved(36, -3).rotated(-0.3).slab(0, 0, 22, 17, GOLD);
+    let z = (time * 0.4).fract();
+    g.text("z", 20.0 + z * 20.0, -44.0 - z * 22.0, 8.0 + z * 8.0, fade(CREAM, 1.0 - z));
+    if on { g.heart(0, -46 + sin(time * 2.0) * 3.0, 7, RED); }
+}

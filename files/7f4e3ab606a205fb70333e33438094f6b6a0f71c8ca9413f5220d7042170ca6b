@@ -1,0 +1,6 @@
+fn draw(g, gun) {
+    for y in [-6.0, 6.0] {
+        g.barrel(9.0, y, 26.0, 6.0, gun);
+        g.bell(33.0, y, 0.6, gun);
+    }
+}

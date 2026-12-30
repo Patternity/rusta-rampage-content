@@ -1,0 +1,27 @@
+// Chosen by a committee. One tile was replaced after the party.
+
+fn tile(g, x, y, w, h, c) { g.rect(x + w / 2, y + h / 2, w, h, c); }
+
+fn draw(g, w, h) {
+    let base = rgb(0.36, 0.38, 0.44);
+    tile(g, 0, 0, w, h, base);
+    for i in 0..(w / 75).ceiling().to_int() {
+        for j in 0..(h / 75).ceiling().to_int() {
+            let x = i * 75;
+            let y = j * 75;
+            let wide = min(75.0, w - x);
+            let tall = min(75.0, h - y);
+            let c = blend(base, if (i + j) % 2 == 0 { INK } else { CREAM }, 0.08);
+            if i == 3 && j == 4 { c = blend(base, GREEN, 0.4); }
+            tile(g, x, y, wide, tall, c);
+            // Fibres run the other way on every second one.
+            for n in 1..4 {
+                if (i + j) % 2 == 0 {
+                    if n * 19 < tall { tile(g, x + 6, y + n * 19 - 1, max(wide - 12, 0.0), 1.6, fade(INK, 0.16)); }
+                } else if n * 19 < wide {
+                    tile(g, x + n * 19 - 1, y + 6, 1.6, max(tall - 12, 0.0), fade(INK, 0.16));
+                }
+            }
+        }
+    }
+}

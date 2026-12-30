@@ -1,0 +1,30 @@
+let NEEDLES = rgb(0.08, 0.45, 0.27);
+let TRUNK = rgb(0.45, 0.28, 0.16);
+
+fn draw(g, luck) {
+    for n in 0..6 { g.circ(noise(luck, n) * 84.0 - 42.0, noise(luck, n + 6) * 84.0 - 42.0, 3.5, WHITE); }
+    g.ell(4.0, 40.0, 34.0, 8.0, fade(INK, 0.25));
+    g.rect(0.0, 34.0, 16.0, 18.0, INK);
+    g.rect(0.0, 34.0, 10.0, 16.0, TRUNK);
+}
+
+fn live(g, block) {
+    let time = block.time;
+    // Shrinks as it gets hurt and grows again.
+    let tree = g.moved(0.0, 30.0).scaled(0.6 + 0.4 * block.health);
+    let wind = sin(time * 1.2 + block.luck);
+    for part in [[5.0, INK], [0.0, NEEDLES]] {
+        let grow = part[0];
+        for tier in [[0.0, 42.0, 46.0], [-24.0, 33.0, 42.0], [-46.0, 23.0, 38.0]] {
+            let y = tier[0];
+            let half = tier[1] + grow;
+            tree.tri([-half, y + grow], [half, y + grow], [wind * (2.0 - y * 0.04), y - tier[2] - grow * 1.6], part[1]);
+        }
+    }
+    for n in 0..7 {
+        let y = -6.0 - n * 9.5;
+        let glow = 0.55 + 0.45 * sin(time * 4.0 + n * 1.9);
+        tree.circ(sin(n * 2.4 + block.luck) * (30.0 + y * 0.35), y, 4.0, blend(INK, hue(n * 0.17), glow));
+    }
+    tree.flower(sin(time * 0.8) * 2.0, -86.0, 7.0 + cos(time * 0.8), GOLD, time * 0.4);
+}

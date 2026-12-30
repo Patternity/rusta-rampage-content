@@ -1,0 +1,31 @@
+// Every sixth blade is a flower, and only these move: the others are drawn once.
+let BLADE = rgb(0.32, 0.65, 0.28);
+
+fn tile(g, x, y, w, h, c) { g.rect(x + w / 2, y + h / 2, w, h, c); }
+
+// Places all over the floor that look like chance and never change.
+fn places(w, h, step) { (w / step).to_int() * (h / step).to_int() }
+
+fn place(i, w, step) {
+    let nx = (w / step).to_int();
+    [(i % nx + 0.15 + (i * 37 % 23) / 23.0 * 0.7) * step, (i / nx + 0.15 + (i * 61 % 19) / 19.0 * 0.7) * step]
+}
+
+fn draw(g, w, h) {
+    tile(g, 0, 0, w, h, rgb(0.2, 0.45, 0.2));
+    for i in 0..places(w, h, 46) {
+        let p = place(i, w, 46);
+        if i % 6 != 0 { g.line([p[0], p[1]], [p[0] + (i * 13 % 7 - 3) * 0.8, p[1] - 11], 3, BLADE); }
+    }
+}
+
+fn live(g, w, h, time) {
+    let i = 0;
+    while i < places(w, h, 46) {
+        let p = place(i, w, 46);
+        let sway = sin(time * 1.6 + p[0] * 0.02) * 2.5;
+        g.line([p[0], p[1]], [p[0] + sway, p[1] - 11], 3, BLADE);
+        g.flower(p[0] + sway, p[1] - 13, 5, hue(i * 0.07), 0);
+        i += 6;
+    }
+}

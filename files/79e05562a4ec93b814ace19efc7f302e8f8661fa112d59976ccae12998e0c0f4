@@ -1,0 +1,10 @@
+fn draw(g, time) {
+    let g = g.rotated(0.25);
+    g.rect(0.0, 0.0, 35.0, 35.0, INK);
+    g.rect(0.0, 0.0, 30.0, 30.0, CREAM);
+    for it0 in [[-8.0, -8.0], [8.0, -8.0], [0.0, 0.0], [-8.0, 8.0], [8.0, 8.0]] {
+        let x = it0[0];
+        let y = it0[1];
+        g.circ(x, y, 3.4, if x == 0.0 { RED } else { INK });
+    }
+}

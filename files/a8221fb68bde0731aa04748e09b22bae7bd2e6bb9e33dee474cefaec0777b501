@@ -1,0 +1,37 @@
+{
+  "charms": [
+    { "key": "pipe", "name": "water pipe", "about": "shots go through one more", "does": { "pierce": 1 } },
+    { "key": "duck", "name": "rubber duck", "about": "shots bounce once more", "does": { "bounce": 1 } },
+    { "key": "bell", "name": "bicycle bell", "about": "fires {rate}% faster", "does": { "rate": 1.15 } },
+    { "key": "pepper", "name": "chili pepper", "about": "{damage}% more damage", "does": { "damage": 1.15 } },
+    { "key": "dice", "name": "lucky dice", "about": "some shots hit {lucky} times harder", "does": { "lucky": { "chance": 0.1, "damage": 2.5 } } },
+    { "key": "magnet", "name": "fridge magnet", "about": "shots bend towards bad vibes", "does": { "homing": 2.56 } }
+  ],
+  "relics": [
+    { "key": "cap", "name": "jester cap", "about": "shrugs off a hit every {guard} seconds", "says": "Just kidding!", "does": { "guard": 20 } },
+    { "key": "thermos", "name": "thermos", "about": "snacks last {snack_time}% longer", "does": { "snack_time": 1.5 } },
+    { "key": "slippers", "name": "slippers", "about": "{feet}% faster feet", "does": { "feet": 1.12 } },
+    { "key": "spring", "name": "spring", "about": "dash is ready much sooner", "does": { "dash_wait": 0.6 } },
+    { "key": "clover", "name": "clover", "about": "snacks drop more often", "does": { "snack_luck": 1.6666666 } },
+    { "key": "battery", "name": "battery", "about": "good vibes charge {charge}% faster", "does": { "charge": 1.4 } }
+  ],
+  "snacks": [
+    { "key": "cone", "name": "pine cone", "uses": [6, 10, 14], "does": { "blast": { "radius": [110, 130, 150], "damage": [20, 28, 36] } } },
+    { "key": "chips", "name": "chips", "seconds": [9, 10, 11], "does": { "damage": [1.25, 1.45, 1.65] } },
+    { "key": "chocolate", "name": "chocolate", "uses": [1, 2, 3], "says": "Sweet!", "does": { "guard": 1 } },
+    { "key": "soda", "name": "soda", "seconds": [7, 8, 9], "does": { "rate": [1.25, 1.45, 1.65] } },
+    { "key": "juice", "name": "juice", "seconds": [10, 12, 14], "does": { "feet": [1.118, 1.204, 1.285], "dash_wait": [0.8, 0.69, 0.606] } },
+    { "key": "popsicle", "name": "popsicle", "seconds": [4, 5, 6.5], "does": { "chill": 0.4 } }
+  ],
+  "records": [
+    { "key": "triple", "name": "More Riddim", "label": "RIDDIM", "about": "+1 chill bolt", "levels": 4, "does": { "bolts": [1, 2, 3, 4], "volley": [1.72, 2.219, 2.544, 2.735] } },
+    { "key": "skank", "name": "Fast Skank", "label": "SKANK", "about": "+{rate}% fire rate", "levels": 5, "does": { "rate": [1.22, 1.488, 1.816, 2.215, 2.703] } },
+    { "key": "bass", "name": "Heavy Bass", "label": "BASS", "about": "+{damage}% damage, fat bolts", "levels": 5, "does": { "damage": [1.3, 1.6, 1.9, 2.2, 2.5], "fat": [1.4, 2.8, 4.2, 5.6, 7] } },
+    { "key": "pierce", "name": "Dub Pierce", "label": "PIERCE", "about": "bolts pass through +1", "levels": 3, "does": { "pierce": [1, 2, 3] } },
+    { "key": "echo", "name": "Echo Chamber", "label": "ECHO", "about": "bolts bounce to a new target", "levels": 2, "does": { "bounce": [1, 2] } },
+    { "key": "homing", "name": "Homing Harmony", "label": "HOMING", "about": "bolts feel the vibe", "levels": 3, "does": { "homing": [3.2, 6.4, 9.6] } },
+    { "key": "breeze", "name": "Island Breeze", "label": "BREEZE", "about": "faster feet and dash", "levels": 3, "does": { "stride": [28, 56, 84], "dash_wait": [0.8, 0.64, 0.512], "dash_speed": [90, 180, 270] } },
+    { "key": "mango", "name": "Extra Mango", "label": "MANGO", "about": "+{hearts} heart and heal {heal}", "levels": 4, "does": { "hearts": 1, "heal": 2 } },
+    { "key": "flower", "name": "Flower Power", "label": "FLOWER", "about": "bad vibes explode in petals", "levels": 3, "does": { "blast": { "radius": [98, 126, 154], "damage": [18, 27, 36] } } }
+  ]
+}

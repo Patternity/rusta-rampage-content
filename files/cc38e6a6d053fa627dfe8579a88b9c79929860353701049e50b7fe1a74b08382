@@ -1,0 +1,7 @@
+fn draw(g, mood) {
+    let color = mood.color;
+    let dark = blend(mood.color, INK, 0.45);
+    g.slab(0.0, 4.0, 74.0, 62.0, color);
+    g.rect(0.0, -20.0, 74.0, 16.0, dark);
+    g.text("SYNC", 0.0, -20.0, 9.0, WHITE);
+}

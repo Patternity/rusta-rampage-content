@@ -1,0 +1,23 @@
+fn head(g, hero) {
+    g.circ(0.0, 0.0, 16.5, INK);
+    g.circ(0.0, 0.0, 14.0, hero.skin);
+}
+
+fn mouth(g, hero) {
+    let grin = if hero.party { 5.5 } else { 3.2 };
+    g.ell(hero.side * 3.0, 6.5, 6.0, grin, INK);
+    g.ell(hero.side * 3.0, 5.6, 4.8, grin * 0.5, WHITE);
+}
+
+fn shoe(g, hero) {
+    g.ell(0.0, 0.0, 6.0, 3.2, INK);
+}
+
+// All that is left of a fallen hero until a friend helps.
+fn fallen(g, hero) {
+    g.ell(0.0, 0.0, 22.0, 15.0, INK);
+    g.ell(0.0, 0.0, 19.0, 12.0, hero.colors[0]);
+    g.ell(0.0, -3.0, 15.0, 9.0, hero.colors[1]);
+    g.ell(0.0, -6.0, 10.0, 5.5, hero.colors[2]);
+    g.line([-15.0, 9.0], [15.0, 9.0], 7.0, INK);
+}

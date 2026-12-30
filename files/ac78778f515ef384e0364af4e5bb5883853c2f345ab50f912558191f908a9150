@@ -1,0 +1,31 @@
+let MOSS = rgb(0.14, 0.33, 0.2);
+
+fn tile(g, x, y, w, h, c) { g.rect(x + w / 2, y + h / 2, w, h, c); }
+
+// Places all over the floor that look like chance and never change.
+fn places(w, h, step) { (w / step).to_int() * (h / step).to_int() }
+
+fn place(i, w, step) {
+    let nx = (w / step).to_int();
+    [(i % nx + 0.15 + (i * 37 % 23) / 23.0 * 0.7) * step, (i / nx + 0.15 + (i * 61 % 19) / 19.0 * 0.7) * step]
+}
+
+fn draw(g, w, h) {
+    tile(g, 0, 0, w, h, MOSS);
+    for i in 0..places(w, h, 44) {
+        let p = place(i, w, 44);
+        g.ell(p[0], p[1], 9, 5, blend(MOSS, [GREEN, GOLD, INK][i % 3], 0.16));
+    }
+    for i in 0..places(w - 30, h - 20, 118) {
+        let p = place(i, w - 30, 118);
+        let x = p[0] + 20;
+        let y = p[1] + 14;
+        let a = 29.0 + i * 7 % 4 * 4;
+        let stone = blend(rgb(0.48, 0.52, 0.5), MOSS, i % 3 * 0.1);
+        g.ell(x, y + 5, a, a * 0.66, fade(INK, 0.4));
+        g.ell(x, y, a, a * 0.66, stone);
+        g.ell(x - a * 0.2, y - a * 0.17, a * 0.55, a * 0.24, blend(stone, WHITE, 0.16));
+        // Three leaves of fern next to it.
+        for n in 0..3 { g.line([x + a, y + 8], [x + a - 9 + n * 10, y - 9 - n % 2 * 5], 4, blend(MOSS, GREEN, 0.5)); }
+    }
+}

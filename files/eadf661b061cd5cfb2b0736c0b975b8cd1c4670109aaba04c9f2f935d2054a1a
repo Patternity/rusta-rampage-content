@@ -1,0 +1,11 @@
+fn hat(g, hero) {
+    let rim = hero.colors[0];
+    let middle = hero.colors[1];
+    let top = hero.colors[2];
+    g.ell(0.0, -13.0, 19.5, 13.5, INK);
+    g.ell(0.0, -13.0, 17.0, 11.0, rim);
+    g.ell(0.0, -15.5, 14.0, 8.5, middle);
+    g.ell(0.0, -18.0, 9.5, 5.5, top);
+    g.line([-13.5, -6.5], [13.5, -6.5], 7.0, INK);
+    g.line([-13.0, -6.5], [13.0, -6.5], 4.0, rgb(0.2, 0.1, 0.12));
+}

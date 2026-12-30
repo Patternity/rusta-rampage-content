@@ -1,0 +1,11 @@
+// A toothy, displeased mouth.
+fn draw(g, face, mood) {
+    let y = face.mouth_y;
+    let w = face.mouth_w;
+    let h = w * 0.34 * mood.loud;
+    g.ell(0.0, y, w, h, INK);
+    for i in 0..4 {
+        let x = (i + 0.5) / 4.0 * 2.0 - 1.0;
+        g.rect(x * w * 0.72, y - h * 0.28, w * 0.3, h * 0.55, WHITE);
+    }
+}

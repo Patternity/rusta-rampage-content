@@ -1,0 +1,28 @@
+let WOOD = rgb(0.55, 0.33, 0.18);
+let LEAF = rgb(0.14, 0.62, 0.3);
+
+fn draw(g, on, time, colors) {
+    let a = colors[0];
+    let b = colors[1];
+    g.cloth(0.0, 18.0, 62.0, 13.0);
+    for it0 in [[12.0, INK], [7.0, WOOD]] {
+        let w = it0[0];
+        let col = it0[1];
+        g.line([0.0, 11.0], [-11.0, -8.0], w, col);
+        g.line([-11.0, -8.0], [9.0, -28.0], w, col);
+        g.line([-9.0, -10.0], [-27.0, -20.0], w * 0.7, col);
+    }
+    for it98 in [[4.0, INK], [0.0, blend(LEAF, a, 0.3)]] {
+        let grow = it98[0];
+        let col = it98[1];
+        for it403 in [[-30.0, -25.0, 15.0], [14.0, -37.0, 21.0], [-3.0, -46.0, 17.0], [29.0, -28.0, 12.0]] {
+            let x = it403[0];
+            let y = it403[1];
+            let r = it403[2];
+            g.ell(x + (time + y).sin(), y, r + grow, r * 0.6 + grow, col);
+        }
+    }
+    for it559 in [[-32.0, -27.0], [10.0, -41.0], [27.0, -30.0]] {
+        let x = it559[0];
+        let y = it559[1]; g.flower(x, y, 4.0, b, 0.0); }
+}

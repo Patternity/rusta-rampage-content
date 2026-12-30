@@ -1,0 +1,13 @@
+fn hat(g, hero) {
+    let time = hero.time;
+    let rim = hero.colors[0];
+    let middle = hero.colors[1];
+    let top = hero.colors[2];
+    g.tri([-15.0, -9.0], [15.0, -9.0], [7.0, -46.0], INK);
+    g.tri([-11.5, -10.0], [11.5, -10.0], [6.0, -40.0], rim);
+    g.ell(0.0, -8.5, 24.0, 6.5, INK);
+    g.ell(0.0, -8.5, 21.5, 4.2, rim);
+    g.line([-11.0, -11.5], [11.5, -11.5], 3.6, middle);
+    g.flower(1.0, -20.0, 3.6, top, time);
+    g.flower(5.5, -30.0, 2.6, top, -time);
+}

@@ -1,0 +1,16 @@
+let WOOD = rgb(0.55, 0.33, 0.18);
+
+fn draw(g, on, time, colors) {
+    let b = colors[1];
+    let c = colors[2];
+    for x in [-24.0, 24.0] {
+        g.line([x, 0.0], [x * 1.15, 26.0], 9.0, INK);
+        g.line([x, 0.0], [x * 1.15, 25.0], 5.0, WOOD);
+    }
+    g.cloth(0.0, -4.0, 70.0, 15.0);
+    g.blob(-14.0, -20.0, 8.0, 9.0, c);
+    g.arc(-4.0, -20.0, 4.5, -1.4, 1.4, 3.0, INK);
+    let puff = (time * 0.7).fract();
+    g.circ(-14.0 + (time * 2.0).sin() * 3.0, -34.0 - puff * 14.0, 3.0 + puff * 4.0, fade(WHITE, 0.5 * (1.0 - puff)));
+    g.slab(16.0, -15.0, 22.0, 5.0, b);
+}

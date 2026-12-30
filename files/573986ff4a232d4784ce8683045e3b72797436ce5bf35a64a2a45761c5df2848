@@ -1,0 +1,7 @@
+fn shirt(g, hero) {
+    let rim = hero.colors[0];
+    let middle = hero.colors[1];
+    g.ell(0.0, 0.0, 15.5, 14.0, INK);
+    g.ell(0.0, 0.0, 12.5, 11.0, rim);
+    g.smiley(0.0, 1.0, 7.5, middle);
+}

@@ -1,0 +1,17 @@
+// A box that was promoted to a table.
+let BOX = rgb(0.76, 0.58, 0.38);
+
+fn draw(g, on, time) {
+    g.slab(0, 9, 54, 34, BOX);
+    g.rect(0, 9, 9, 34, rgb(0.86, 0.74, 0.55));
+    // Its flaps stand out a little.
+    g.limb([-27, -8], [-37, -3], 4, BOX);
+    g.limb([27, -8], [36, -4], 4, BOX);
+    g.slab(0, -9, 60, 5, blend(BOX, CREAM, 0.2));
+    for y in [14, 18] { g.line([10, y], [21, y], 1.4, fade(INK, 0.6)); }
+    g.line([-20, 11], [-20, 1], 2, INK);
+    g.tri([-24, 4], [-16, 4], [-20, -2], INK);
+    // A paper cup.
+    g.slab(12, -17, 9, 12, CREAM);
+    g.rect(12, -16, 9, 3, RED);
+}

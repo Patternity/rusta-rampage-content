@@ -1,0 +1,15 @@
+fn draw(g, on, time, colors) {
+    let a = colors[0];
+    for s in [-1.0, 1.0] {
+        g.line([s * 14.0, 14.0], [s * 21.0, 26.0], 8.0, INK);
+        g.blob(s * 15.0, -30.0, 11.0, 8.0, GOLD);
+    }
+    g.blob(0.0, -4.0, 27.0, 27.0, a);
+    g.circ(0.0, -4.0, 21.0, CREAM);
+    // Both hands hang down for good.
+    g.line([0.0, -4.0], [-3.0, 12.0], 4.0, INK);
+    g.line([0.0, -4.0], [4.0, 7.0], 4.0, INK);
+    g.face(0.0, -11.0, 7.0, true);
+    let z = (time * 0.5).fract();
+    g.text("z", 25.0 + z * 12.0, -32.0 - z * 18.0, 7.0 + z * 6.0, fade(CREAM, 1.0 - z));
+}

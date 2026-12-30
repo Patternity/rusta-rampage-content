@@ -1,0 +1,12 @@
+let SMALL = [[-1.65, -0.95, 0.62], [1.62, -1.05, 0.68], [-1.85, 0.75, 0.5], [1.88, 0.6, 0.45], [-0.75, -2.0, 0.5], [0.7, -2.1, 0.45]];
+
+fn draw(g, face, mood) {
+    let r = face.eye_r;
+    g.eye(0.0, face.eye_y, r * 1.55, mood.look);
+    // A panel of concerned smaller ones.
+    for i in 0..6 {
+        let eye = SMALL[i];
+        let twitch = floor(mood.time * 2.0 + i * 1.9) * 2.4;
+        g.eye(eye[0] * face.eye_x, face.eye_y + eye[1] * r, eye[2] * r, [cos(twitch), sin(twitch)]);
+    }
+}

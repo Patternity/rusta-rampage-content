@@ -1,0 +1,11 @@
+fn draw(g, on, time, colors) {
+    g.cloth(0, -14, 88, 36);
+    for s in [-1, 1] { g.rect(s * 88 * 0.4, 28, 8, 9, INK); }
+    g.cloth(0, 13, 94, 20);
+    for s in [-1, 1] {
+        g.blob(s * 49, 6, 10, 19, colors[0]);
+        g.circ(s * 49, -4, 5, colors[1]);
+    }
+    g.moved(-88 * 0.27, -4).rotated(0.3).slab(0, 0, 17, 15, colors[2]);
+    if on { g.heart(0, -46 + sin(time * 2.0) * 3.0, 7, RED); }
+}

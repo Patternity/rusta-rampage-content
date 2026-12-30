@@ -1,0 +1,45 @@
+// A bus that somebody lives in.
+
+let GREY = rgb(0.72, 0.7, 0.78);
+let SEA = rgb(0.15, 0.62, 0.72);
+let TIRE = rgb(0.16, 0.13, 0.2);
+
+fn draw(g, on, time) {
+    let rock = if on { (time * 5.3).sin() * 1.2 } else { 0.0 };
+    for x in [-36.0, 36.0] {
+        g.blob(x, 22.0, 11.0, 11.0, TIRE);
+        g.circ(x, 22.0, 6.0, CREAM);
+        g.flower(x, 22.0, 5.0, GOLD, 0.3);
+    }
+    let g = g.moved(0.0, rock);
+    // A surfboard on the roof.
+    g.ell(-4.0, -52.0, 47.0, 7.5, INK);
+    g.ell(-4.0, -52.0, 43.0, 4.5, SEA);
+    g.line([-44.0, -52.0], [36.0, -52.0], 1.8, CREAM);
+    for x in [-24.0, 18.0] { g.line([x, -48.0], [x, -40.0], 4.0, INK); }
+    g.slab(0.0, -12.0, 122.0, 62.0, CREAM);
+    // The famous smile: the lower half has another color.
+    g.rect(0.0, 5.0, 122.0, 28.0, RED);
+    g.tricolor(0.0, -10.0, 122.0, 2.6);
+    let lit = if on { rgb(1.0, 0.87, 0.5) } else { rgb(0.35, 0.5, 0.65) };
+    for x in [-44.0, -17.0, 10.0] {
+        g.slab(x, -26.0, 21.0, 18.0, lit);
+        // Curtains, because somebody lives here.
+        g.tri([x - 10.0, -35.0], [x - 1.0, -35.0], [x - 10.0, -20.0], GREEN);
+        g.tri([x + 10.0, -35.0], [x + 1.0, -35.0], [x + 10.0, -20.0], GOLD);
+    }
+    g.slab(43.0, -24.0, 27.0, 22.0, rgb(0.6, 0.85, 0.95));
+    g.line([35.0, -20.0], [43.0, -32.0], 2.5, fade(WHITE, 0.8));
+    g.line([27.0, -10.0], [27.0, 17.0], 2.0, fade(INK, 0.6));
+    g.rect(20.0, -1.0, 8.0, 3.0, INK);
+    g.blob(57.0, 6.0, 5.5, 5.5, if on { WHITE } else { GREY });
+    g.flower(-30.0, 7.0, 10.0, INK, 0.0);
+    g.flower(-30.0, 7.0, 8.0, GOLD, 0.0);
+    g.smiley(-2.0, 7.0, 8.0, GOLD);
+    if on {
+        for i in 0..3 {
+            let k = (time * 0.5 + i / 3.0).fract();
+            g.heart(-68.0 - k * 14.0, 12.0 - k * 34.0, 3.0 + k * 4.0, fade(rasta(i * 0.25), 1.0 - k));
+        }
+    }
+}

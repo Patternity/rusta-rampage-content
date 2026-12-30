@@ -1,0 +1,21 @@
+fn hat(g, hero) {
+    let time = hero.time;
+    let rim = hero.colors[0];
+    let middle = hero.colors[1];
+    let top = hero.colors[2];
+    for it0 in [[2.6, INK], [0.0, GOLD]] {
+        let grow = it0[0];
+        let color = it0[1];
+        g.rect(0.0, -12.0, 26.0 + grow * 2.0, 8.0 + grow * 2.0, color);
+        for x in [-9.0, 0.0, 9.0] {
+            g.tri([x - 5.0 - grow, -15.0], [x + 5.0 + grow, -15.0], [x * 1.15, -27.0 - grow * 1.6], color);
+        }
+    }
+    for it214 in [[-9.0, rim], [0.0, middle], [9.0, top]] {
+        let x = it214[0];
+        let color = it214[1];
+        g.circ(x, -12.0, 2.4, color);
+    }
+    let glint = (time * 2.0).sin().max(0.0);
+    g.circ(-4.5, -16.0, 1.8 * glint, WHITE);
+}

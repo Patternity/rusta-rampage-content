@@ -1,0 +1,17 @@
+fn tile(g, x, y, w, h, c) { g.rect(x + w / 2, y + h / 2, w, h, c); }
+
+fn draw(g, w, h) {
+    let base = rgb(0.48, 0.3, 0.18);
+    let gap = blend(base, INK, 0.45);
+    for row in 0..(h / 36).ceiling().to_int() {
+        let y = row * 36;
+        let tall = min(36.0, h - y);
+        tile(g, 0, y, w, tall, blend(base, INK, row * 5 % 4 * 0.05));
+        tile(g, 0, y, w, 2.5, gap);
+        let x = 60 + row * 97 % 170;
+        while x < w {
+            tile(g, x, y, 2.5, tall, gap);
+            x += 230;
+        }
+    }
+}

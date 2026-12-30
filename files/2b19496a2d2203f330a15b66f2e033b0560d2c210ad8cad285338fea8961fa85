@@ -1,0 +1,40 @@
+// The topping tells what it is good for; a snack on top is drawn by the game.
+fn draw(g, kind, time) {
+    let frosting = if kind == "heal" { rgb(1.0, 0.63, 0.79) } else if kind == "heart" { rgb(1.0, 0.86, 0.45) } else { rgb(0.6, 0.93, 0.82) };
+    g.layer("cup");
+    for it0 in [[2.4, INK], [0.0, rgb(1.0, 0.77, 0.45)]] {
+        let grow = it0[0];
+        let color = it0[1];
+        g.tri([-13.0 - grow, 2.0], [13.0 + grow, 2.0], [9.0 + grow, 17.0 + grow], color);
+        g.tri([-13.0 - grow, 2.0], [9.0 + grow, 17.0 + grow], [-9.0 - grow, 17.0 + grow], color);
+    }
+    for x in [-6.0, 0.0, 6.0] { g.line([x, 4.0], [x * 0.75, 16.0], 1.5, INK); }
+    g.layer("frosting");
+    for it525 in [[2.4, INK], [0.0, frosting]] {
+        let grow = it525[0];
+        let color = it525[1];
+        for it648 in [[-10.0, 0.0, 6.5], [10.0, 0.0, 6.5], [0.0, 0.5, 7.0], [-5.5, -6.0, 6.5], [5.5, -6.0, 6.5]] {
+            let x = it648[0];
+            let y = it648[1];
+            let r = it648[2];
+            g.circ(x, y, r + grow, color);
+        }
+    }
+    g.layer("topping");
+    if kind == "heal" {
+        for it806 in [[2.0, INK], [0.0, RED]] {
+            let grow = it806[0];
+            let color = it806[1];
+            g.ell(0.0, -15.0, 6.5 + grow, 5.5 + grow, color);
+            g.tri([-6.3 - grow, -14.0], [6.3 + grow, -14.0], [0.0, -5.5 + grow], color);
+        }
+        for it1016 in [[-2.6, -15.0], [2.4, -15.5], [0.0, -11.5]] {
+            let x = it1016[0];
+            let y = it1016[1]; g.circ(x, y, 0.9, CREAM); }
+        for a in [-0.5, 0.0, 0.5] { g.moved(0.0, -20.0).rotated(a).ell(0.0, -1.5, 1.8, 3.6, GREEN); }
+    } else if kind == "heart" {
+        let beat = 1.0 + 0.1 * (time * 6.0).sin();
+        g.heart(0.0, -16.0, 9.5 * beat, INK);
+        g.heart(0.0, -16.0, 7.0 * beat, RED);
+    }
+}

@@ -1,0 +1,7 @@
+let DANGER = rgb(1.0, 0.3, 0.45);
+
+fn draw(g, shot) {
+    g.circ(0.0, 0.0, shot.r + 3.0, INK);
+    g.circ(0.0, 0.0, shot.r, DANGER);
+    g.circ(0.0, 0.0, shot.r * 0.5, WHITE);
+}

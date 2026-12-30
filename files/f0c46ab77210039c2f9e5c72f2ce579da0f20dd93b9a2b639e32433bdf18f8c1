@@ -1,0 +1,14 @@
+fn back(g, hero) {
+    let hair = hero.hair;
+    let puffs = [[0.0, -10.0, 20.0], [-15.0, -4.0, 12.0], [15.0, -4.0, 12.0], [-10.0, 6.0, 9.0], [10.0, 6.0, 9.0]];
+    for it0 in [[2.5, INK], [0.0, hair]] {
+        let grow = it0[0];
+        let color = it0[1];
+        for it158 in puffs {
+            let x = it158[0];
+            let y = it158[1];
+            let r = it158[2];
+            g.circ(x, y, r + grow, color);
+        }
+    }
+}

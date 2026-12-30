@@ -1,0 +1,20 @@
+let WOOD = rgb(0.55, 0.33, 0.18);
+let GREY = rgb(0.72, 0.7, 0.78);
+
+fn draw(g, on, time, colors) {
+    for x in [-28, 28] { g.line([x, 8], [x, 27], 7, INK); }
+    g.cloth(0, 3, 78, 18);
+    g.slab(0, -17, 78, 24, WOOD);
+    // The record lies flat.
+    let r = g.moved(-10, -19).stretched(1, 0.45);
+    r.circ(0, 0, 26, INK);
+    r.circ(0, 0, 9, colors[0]);
+    let turn = if on { time * 3.5 } else { 0.5 };
+    r.line([cos(turn) * 13.0, sin(turn) * 13.0], [cos(turn) * 22.0, sin(turn) * 22.0], 3, GREY);
+    g.line([31, -25], [if on { 7 } else { 25 }, -14], 3.5, GREY);
+    // A golden horn, because every sunday deserves one.
+    g.tri([22, -28], [4, -66], [52, -58], INK);
+    g.tri([22, -33], [10, -62], [46, -56], GOLD);
+    g.ell(28, -60, 23, 7, INK);
+    g.ell(28, -60, 18, 4.5, colors[1]);
+}

@@ -1,0 +1,4 @@
+fn draw(g, face, mood) {
+    let w = face.mouth_w;
+    g.arc(0.0, face.mouth_y + w * 0.75, w, PI + 0.55, TAU - 0.55, max(w * 0.24, 2.5), INK);
+}

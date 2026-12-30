@@ -1,0 +1,19 @@
+// A sofa. It has been moved seven times.
+let CLOTH = rgb(0.66, 0.62, 0.55);
+let TAPE = rgb(0.74, 0.76, 0.78);
+
+fn draw(g, on, time) {
+    for x in [-34, 34] { g.limb([x, 16], [x, 26], 5, rgb(0.45, 0.33, 0.24)); }
+    // Two bricks do the work of the leg in the middle.
+    for y in [19, 25] { g.slab(0, y, 13, 5, rgb(0.72, 0.36, 0.28)); }
+    g.slab(0, -9, 78, 26, CLOTH);
+    g.slab(-19, 8, 38, 13, blend(CLOTH, CREAM, 0.25));
+    g.slab(20, 9.5, 38, 11, blend(CLOTH, CREAM, 0.15));
+    for s in [-1, 1] { g.slab(s * 42, 4, 11, 24, CLOTH); }
+    // Tape holds what the seam gave up.
+    let t = g.moved(16, -9).rotated(-0.3);
+    t.rect(0, 0, 24, 6, TAPE);
+    t.line([-10, -1.5], [10, -1.5], 1, fade(WHITE, 0.5));
+    g.line([-28, -14], [-22, -5], 1.6, fade(INK, 0.5));
+    g.ell(-14, 6, 6, 2.5, fade(rgb(0.45, 0.3, 0.2), 0.4));
+}

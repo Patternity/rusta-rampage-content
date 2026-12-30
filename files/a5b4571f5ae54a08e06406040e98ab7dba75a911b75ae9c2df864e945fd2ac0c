@@ -1,0 +1,7 @@
+fn draw(g, face, time) {
+    let u = face.eye_r;
+    let y = face.chin;
+    g.tri([-u * 0.45, y], [u * 0.45, y], [0.0, y + u * 0.7], INK);
+    g.tri([0.0, y + u * 0.2], [-u * 0.65, y + u * 2.1], [u * 0.65, y + u * 2.1], INK);
+    g.tri([0.0, y + u * 0.45], [-u * 0.42, y + u * 1.95], [u * 0.42, y + u * 1.95], rgb(0.25, 0.36, 0.75));
+}

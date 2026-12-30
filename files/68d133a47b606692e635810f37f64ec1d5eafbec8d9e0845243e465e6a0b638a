@@ -1,0 +1,8 @@
+fn draw(g, face, time) {
+    let u = face.eye_r;
+    let x = face.side;
+    let y = face.top;
+    g.circ(x, y, u * 1.8, INK);
+    g.circ(x, y, u * 1.4, RED);
+    g.text("!", x, y, u * 1.7, WHITE);
+}

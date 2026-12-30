@@ -1,0 +1,6 @@
+fn draw(g, gun) {
+    g.arc(17.0 - gun.kick, 5.0, 8.0, 0.0, TAU, 8.0, INK);
+    g.arc(17.0 - gun.kick, 5.0, 8.0, 0.0, TAU, 4.0, GOLD);
+    g.barrel(7.0, -2.0, 22.0, 11.0, gun);
+    g.bell(27.0, -2.0, 1.6, gun);
+}

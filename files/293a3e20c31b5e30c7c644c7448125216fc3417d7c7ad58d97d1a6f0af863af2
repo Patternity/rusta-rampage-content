@@ -1,0 +1,10 @@
+fn draw(g, time) {
+    for it0 in [[-9.0, -3.0], [10.0, 3.0]] {
+        let x = it0[0];
+        let y = it0[1];
+        g.ell(x, y, 10.5, 20.0, INK);
+        g.ell(x, y, 7.5, 17.0, rgb(0.95, 0.75, 0.55));
+        g.ell(x, y - 6.0, 9.0, 9.0, rgb(1.0, 0.43, 0.76));
+        g.flower(x, y - 6.0, 4.5, WHITE, time * 0.3);
+    }
+}

@@ -1,0 +1,62 @@
+// A drummer with enough arms.
+
+let WOOD = rgb(0.55, 0.33, 0.18);
+
+fn draw(g, on, time) {
+    let skin = rgb(0.95, 0.45, 0.6);
+    // Arms behind the drums.
+    for part in [[0, -1.0], [1, 1.0]] {
+        let i = part[0];
+        let s = part[1];
+        let tip = [s * 47.0, -40.0 + beat(i, on, time) * 9.0];
+        g.limb([s * 13.0, -26.0], [s * 33.0, -22.0], 8.0, skin);
+        g.limb([s * 33.0, -22.0], tip, 7.0, skin);
+        g.line(tip, [tip[0] + s * 10.0, tip[1] - 13.0], 5.0, INK);
+        g.line(tip, [tip[0] + s * 10.0, tip[1] - 13.0], 2.2, WOOD);
+    }
+    let hop = beat(2, on, time).max(0.0) * 2.0;
+    g.blob(0.0, -44.0 - hop, 25.0, 25.0, skin);
+    for part in [[-15.0, -58.0], [13.0, -61.0], [17.0, -50.0]] { let x = part[0]; let y = part[1]; g.circ(x, y - hop, 3.0, blend(skin, WHITE, 0.4)); }
+    g.eye(-9.0, -40.0 - hop, 6.0, [beat(3, on, time) * 0.4, 0.5]);
+    g.eye(9.0, -40.0 - hop, 6.0, [beat(3, on, time) * 0.4, 0.5]);
+    g.arc(0.0, -32.0 - hop, 7.0, 0.2, PI - 0.2, 3.0, INK);
+    // A sweat band for the serious part.
+    g.line([-21.0, -56.0 - hop], [21.0, -56.0 - hop], 8.0, INK);
+    for (c, i) in [RED, GOLD, GREEN] {
+        g.rect(0.0, -58.0 + i * 2.0 - hop, 40.0, 2.0, c);
+    }
+    // Cymbals.
+    for part in [[-1.0, 0], [1.0, 1]] {
+        let s = part[0];
+        let i = part[1];
+        g.line([s * 45.0, 27.0], [s * 45.0, -10.0], 3.0, INK);
+        let c = g.moved(s * 45.0, -12.0).rotated(beat(i, on, time) * 0.12);
+        c.ell(0.0, 0.0, 18.0, 5.5, INK);
+        c.ell(0.0, 0.0, 15.0, 3.0, GOLD);
+    }
+    // The big drum and two small ones.
+    for part in [[-22.0, GREEN], [22.0, GOLD]] {
+        let x = part[0];
+        let c = part[1];
+        g.rect(x, -6.0, 31.0, 21.0, INK);
+        g.rect(x, -5.0, 25.0, 15.0, c);
+        g.blob(x, -14.0, 12.5, 4.0, CREAM);
+    }
+    let kick = if on { (1.0 - (time * 1.333).fract()).powi(3) * 2.5 } else { 0.0 };
+    g.blob(0.0, 9.0, 23.0 + kick, 21.0 + kick, RED);
+    g.circ(0.0, 9.0, 17.5 + kick, CREAM);
+    g.smiley(0.0, 9.0, 10.0 + kick, GOLD);
+    // Two more arms play the small drums.
+    for part in [[2, -1.0], [3, 1.0]] {
+        let i = part[0];
+        let s = part[1];
+        let y = -17.0 - beat(i, on, time).max(0.0) * 10.0;
+        g.limb([s * 9.0, -24.0], [s * 21.0, y], 6.0, skin);
+        g.circ(s * 21.0, y, 5.0, CREAM);
+    }
+}
+
+/// How far an arm is lifted.
+fn beat(i, on, time) {
+    if on { (time * 10.5 + i * 1.7).sin() } else { 0.4 }
+}

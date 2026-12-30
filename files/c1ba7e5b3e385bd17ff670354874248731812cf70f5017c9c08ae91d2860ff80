@@ -1,0 +1,46 @@
+// A rocket with a napping pilot.
+
+let DARK = rgb(0.2, 0.13, 0.24);
+let GREY = rgb(0.72, 0.7, 0.78);
+
+fn draw(g, on, time) {
+    let float = if on { (time * 1.5).sin() * 3.0 - 6.0 } else { 0.0 };
+    // A snail has parked in front of the launch pad.
+    g.slab(0.0, 24.0, 76.0, 8.0, GREY);
+    for i in 0..6 { g.rect(-31.0 + i * 12.5, 24.0, 6.0, 8.0, if i % 2 == 0 { GOLD } else { INK }); }
+    let r = g.moved(0.0, float).rotated((time * 0.8).sin() * 0.03);
+    if on {
+        for i in 0..5 {
+            let k = (time * 0.8 + i / 5.0).fract();
+            r.circ((i * 2.4).sin() * 8.0, 20.0 + k * 13.0, 5.0 + k * 6.0, fade(if i % 2 == 0 { GOLD } else { CREAM }, 0.8 * (1.0 - k)));
+        }
+    }
+    for s in [-1.0, 1.0] {
+        r.tri([s * 12.0, -14.0], [s * 36.0, 20.0], [s * 10.0, 14.0], INK);
+        r.tri([s * 14.0, -6.0], [s * 30.0, 15.0], [s * 13.0, 10.0], GREEN);
+    }
+    r.ell(0.0, -30.0, 23.5, 52.0, INK);
+    r.ell(0.0, -30.0, 20.0, 48.5, CREAM);
+    // The tip is painted red.
+    for i in 0..7 {
+        let y = -76.0 + i * 3.4;
+        let w = 20.0 * (1.0 - ((y + 30.0) / 48.5).powi(2)).max(0.0).sqrt();
+        r.rect(0.0, y, w * 2.0, 4.0, RED);
+    }
+    r.tricolor(0.0, 1.0, 34.0, 4.0);
+    r.slab(0.0, 17.0, 22.0, 6.0, GREY);
+    r.blob(0.0, -34.0, 11.0, 11.0, if on { rgb(0.6, 0.9, 1.0) } else { DARK });
+    // The pilot naps.
+    r.arc(-4.0, -35.0, 2.6, 0.2, PI - 0.2, 2.0, INK);
+    r.arc(4.0, -35.0, 2.6, 0.2, PI - 0.2, 2.0, INK);
+    r.ell(0.0, -30.0, 2.0, 1.2 + (time * 1.2).sin().abs(), INK);
+    let z = (time * 0.45).fract();
+    r.text("z", 24.0 + z * 14.0, -46.0 - z * 22.0, 7.0 + z * 6.0, fade(CREAM, 1.0 - z));
+    let s = g.moved(33.0, 13.0);
+    s.line([-10.0, 6.0], [11.0, 6.0], 8.0, INK);
+    s.line([-9.0, 6.0], [10.0, 6.0], 4.5, rgb(0.95, 0.75, 0.55));
+    s.blob(-2.0, -2.0, 8.0, 7.0, rgb(0.85, 0.45, 0.6));
+    s.arc(-2.0, -2.0, 4.0, 0.0, 4.5, 2.0, INK);
+    for x in [9.0, 13.0] { s.line([10.0, 4.0], [x + 1.0, -6.0], 2.0, INK);
+        s.circ(x + 1.0, -7.0, 2.2, INK); }
+}

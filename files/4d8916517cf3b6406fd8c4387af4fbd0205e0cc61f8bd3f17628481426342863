@@ -1,0 +1,34 @@
+let BASE = rgb(0.77, 0.63, 0.47);
+
+fn tile(g, x, y, w, h, c) { g.rect(x + w / 2, y + h / 2, w, h, c); }
+
+fn draw(g, w, h) {
+    let gap = blend(BASE, INK, 0.42);
+    for i in 0..(w / 48).ceiling().to_int() {
+        let x = i * 48;
+        let wide = min(48.0, w - x);
+        tile(g, x, 0, wide, h, blend(BASE, [WHITE, INK, CREAM, BASE][i * 7 % 4], 0.1));
+        tile(g, x, 0, 3, h, gap);
+        let y = 80 + i * 131 % 210;
+        while y < h {
+            tile(g, x, y, wide, 3, gap);
+            for s in [-9, 11] { if wide > 40 { g.circ(x + 13, y + s, 2, gap); g.circ(x + 37, y + s, 2, gap); } }
+            y += 290;
+        }
+    }
+    // What the tide has left here.
+    let i = 0;
+    while i * 170 < w * h / 620 {
+        let x = 40 + i * 389 % (w - 80).to_int();
+        let y = 60 + i * 251 % (h - 90).to_int();
+        let s = g.moved(x, y).rotated(i * 1.7);
+        if i % 3 == 0 {
+            for n in 0..5 { let a = n * TAU / 5; s.line([0, 0], [cos(a) * 12, sin(a) * 12], 7, blend(RED, GOLD, 0.45)); }
+            s.circ(0, 0, 2.5, CREAM);
+        } else {
+            s.arc(0, 0, 6, PI, TAU, 9, CREAM);
+            for n in -1..2 { s.line([0, 2], [n * 6, -9], 1.4, blend(CREAM, RED, 0.4)); }
+        }
+        i += 1;
+    }
+}

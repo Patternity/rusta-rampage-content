@@ -1,0 +1,11 @@
+fn draw(g, face, mood) {
+    let y = face.eye_y;
+    let r = face.eye_r;
+    let eyes = [-face.eye_x, face.eye_x];
+    for s in eyes { g.eye(s, y, r, [mood.look[0] * 0.6, 0.7]); }
+    // Heavy lids that say "five more minutes".
+    for s in eyes {
+        g.ell(s, y - r * 0.62, r * 1.18, r * 0.66, mood.color);
+        g.line([s - r * 1.1, y - r * 0.12], [s + r * 1.1, y - r * 0.12], max(r * 0.25, 2.0), INK);
+    }
+}

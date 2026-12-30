@@ -1,0 +1,9 @@
+fn draw(g, face, time) {
+    let u = face.eye_r;
+    let r = face.side + u * 0.1;
+    g.arc(0.0, face.eye_y, r, PI, TAU, u * 0.6, INK);
+    for s in [-1.0, 1.0] {
+        g.ell(s * r, face.eye_y + u * 0.3, u * 0.7, u * 1.1, INK);
+        g.ell(s * r, face.eye_y + u * 0.3, u * 0.42, u * 0.8, hue(time * 0.3));
+    }
+}

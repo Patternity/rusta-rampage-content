@@ -1,0 +1,13 @@
+fn draw(g, time) {
+    g.line([4.0, -18.0], [8.0, -29.0], 4.0, GOLD);
+    g.rect(0.0, 0.0, 31.0, 38.0, INK);
+    g.rect(0.0, 0.0, 26.0, 33.0, GREEN);
+    g.rect(0.0, -13.0, 26.0, 6.0, CREAM);
+    g.circ(0.0, 4.0, 9.0, rgb(1.0, 0.55, 0.1));
+    for i in 0..3 {
+        let turn_s = (i * PI / 3.0);
+        let s = sin(turn_s);
+        let c = cos(turn_s);
+        g.line([-c * 7.0, 4.0 - s * 7.0], [c * 7.0, 4.0 + s * 7.0], 1.5, CREAM);
+    }
+}

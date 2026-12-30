@@ -1,0 +1,969 @@
+{
+  "format": 1,
+  "content": 2,
+  "title": "first breath",
+  "schema": 2,
+  "engine_min": "0.2.0",
+  "engine_max": null,
+  "simulation": 1,
+  "gameplay_hash": "379aae1ce952945673e59068c88bbd0a2cf1de6e69f545b061fd9361aefb8c3e",
+  "assets_hash": "9e0c88b04679e94dbdcf6b5eacfc0d8db280cd3f54d04a611c20d392ab4864d5",
+  "files": {
+    "assets/drawings/blocks/brick.rhai": {
+      "size": 441,
+      "sha256": "e91c9cde8187c2986390e7a4360ece47b19343c43800e9367770121c03aac0c5"
+    },
+    "assets/drawings/blocks/crate.rhai": {
+      "size": 470,
+      "sha256": "1bef24faacdcaa2b48dced3fdc7311f641c119b086b042b4d09fb196e0aed00e"
+    },
+    "assets/drawings/blocks/fir.rhai": {
+      "size": 1220,
+      "sha256": "41a543a72db169594ca83f08483f0ba58272ffc83f2e66c3f8c279079d6c231c"
+    },
+    "assets/drawings/blocks/palm.rhai": {
+      "size": 1287,
+      "sha256": "4794bac2a2a5d7b3a6ad013fb019d03c63c949889c991241744a197ff226a716"
+    },
+    "assets/drawings/blocks/pond.rhai": {
+      "size": 1011,
+      "sha256": "c4e45169f046b6792d40c41bb5dfeb5d93c20ff67080028ab0dbc5dc804512f1"
+    },
+    "assets/drawings/blocks/rock.rhai": {
+      "size": 766,
+      "sha256": "4d5a1a46d9c2822c2e51c4543c266e29bbae69c5e7fdbab62c9d4d8763539430"
+    },
+    "assets/drawings/blocks/speaker.rhai": {
+      "size": 486,
+      "sha256": "e3e149ddc149ad2c7bf8b43ecd84f2bd591a1f20780f3c26a63c46bfcbdd7d55"
+    },
+    "assets/drawings/bodies/alarm.rhai": {
+      "size": 371,
+      "sha256": "e0150cd07f0e7149b8631825162478039c99d566b084a48cc7fbf24ba387169d"
+    },
+    "assets/drawings/bodies/blob.rhai": {
+      "size": 354,
+      "sha256": "9dbad122fe46b7f285ccb45ddce279ae10248bdf0328a4f2749ba2805d141443"
+    },
+    "assets/drawings/bodies/board.rhai": {
+      "size": 221,
+      "sha256": "cc38e6a6d053fa627dfe8579a88b9c79929860353701049e50b7fe1a74b08382"
+    },
+    "assets/drawings/bodies/calendar.rhai": {
+      "size": 735,
+      "sha256": "8d520b8cdd522b769c1ea8dd9457418baf7841e1e62f204c09782a552d6ea06e"
+    },
+    "assets/drawings/bodies/card.rhai": {
+      "size": 130,
+      "sha256": "30eb2646f2a4b0860d9061651e47f579ec993d1828aafcb81562766035113db0"
+    },
+    "assets/drawings/bodies/clock.rhai": {
+      "size": 1036,
+      "sha256": "bd4c30638368e06b5a8e13c5ae3b1225d074647dc8c7b5aa0b0949be0dfe72bd"
+    },
+    "assets/drawings/bodies/cloud.rhai": {
+      "size": 593,
+      "sha256": "9460258efa57db84e54175f99b72461e04892feb464ac35037f5be834b31c156"
+    },
+    "assets/drawings/bodies/envelope.rhai": {
+      "size": 189,
+      "sha256": "c2693b0291a2d0c96ec11bdc380487ab4af21a0212a859c41afae23a31339c5d"
+    },
+    "assets/drawings/bodies/ghost.rhai": {
+      "size": 425,
+      "sha256": "2efbb18c16b29403e759a0b8072824c9e8baab71e7339be4970d8b6c08449e30"
+    },
+    "assets/drawings/bodies/monitor.rhai": {
+      "size": 408,
+      "sha256": "5a221b36ec69405b5cf3a51d81d6409cb1074fd32df50d2311c2a0505b57d038"
+    },
+    "assets/drawings/bodies/mug.rhai": {
+      "size": 302,
+      "sha256": "2e4fd1e5cf2efdacd2360f42a61e3f3e46363930d7131591f68755e243c90a33"
+    },
+    "assets/drawings/bodies/orb.rhai": {
+      "size": 168,
+      "sha256": "9a826852473f70b0488931afc1e6b27f6c2e40b8d4d9ccd0392b50cc27b3c2fd"
+    },
+    "assets/drawings/bodies/spiky.rhai": {
+      "size": 514,
+      "sha256": "14373b18833c3b1546fecfd4981acf960fd6a191e1096079577ca184a31dae50"
+    },
+    "assets/drawings/bodies/star.rhai": {
+      "size": 394,
+      "sha256": "4cbb8abf1cf1233dde489e2a12b89099cd651db88987d043e3c03a890c610808"
+    },
+    "assets/drawings/charms/bell.rhai": {
+      "size": 359,
+      "sha256": "e5c1c4c53fad190523f4bd3f69d71a1adef13630995eddc7abfa5f2e08ae7b48"
+    },
+    "assets/drawings/charms/dice.rhai": {
+      "size": 327,
+      "sha256": "79e05562a4ec93b814ace19efc7f302e8f8661fa112d59976ccae12998e0c0f4"
+    },
+    "assets/drawings/charms/duck.rhai": {
+      "size": 542,
+      "sha256": "5027a02317712256a571e3b1413e080c435658e30e2cb0d28dfde39a8b6a8145"
+    },
+    "assets/drawings/charms/magnet.rhai": {
+      "size": 347,
+      "sha256": "813a72165bf93d9fee9b2977cdcea95012a51db30b62dc23f6697b1709312205"
+    },
+    "assets/drawings/charms/pepper.rhai": {
+      "size": 435,
+      "sha256": "6d56683fbc74c7ddbf2488f99a72869093744a1c400292c2b778632d2e4bcb08"
+    },
+    "assets/drawings/charms/pipe.rhai": {
+      "size": 574,
+      "sha256": "9458b6e3eb1c5b0130ac578e432342b364f5e395c08f8a203d2fe8b12e42ea06"
+    },
+    "assets/drawings/clothes/beard_goatee.rhai": {
+      "size": 118,
+      "sha256": "0c471a29dbde64b37307f5b70b198f8e8c9f6580bf307d617dceaafc0774c542"
+    },
+    "assets/drawings/clothes/beard_moustache.rhai": {
+      "size": 181,
+      "sha256": "897d9201936126bbfa2821489b93a1563e133a18bc114d06967c776b85294a0f"
+    },
+    "assets/drawings/clothes/beard_wizard_beard.rhai": {
+      "size": 201,
+      "sha256": "c19a6971e94b4f76e5fc2b3af9ad15b2c9fa64bd130e6edc38973b585aa2bcea"
+    },
+    "assets/drawings/clothes/costume_astronaut.rhai": {
+      "size": 645,
+      "sha256": "5e242219f64b667ade8b5fc58a3279bb770c1527d30c5781562fe729c13f88e6"
+    },
+    "assets/drawings/clothes/costume_dragon.rhai": {
+      "size": 820,
+      "sha256": "f4de2aee3078b939a71c5675894da07e04ff2cb434fd954b2b9a44f628aed751"
+    },
+    "assets/drawings/clothes/costume_frog.rhai": {
+      "size": 693,
+      "sha256": "d9f13b77f60c5a5606467bb4fb0ea9d24c9e02bdb7faf3b551d5bfa0414aed9b"
+    },
+    "assets/drawings/clothes/costume_panda.rhai": {
+      "size": 607,
+      "sha256": "57a9d92a12ce71df1d7699c1f5881890c6a0e05e823be478ee7c6025ec7ef099"
+    },
+    "assets/drawings/clothes/costume_robot.rhai": {
+      "size": 1039,
+      "sha256": "987ad160d6b5fe1e4d79658c1a83283a60137aff53acc66c535a84bd2f0fef38"
+    },
+    "assets/drawings/clothes/costume_shark.rhai": {
+      "size": 696,
+      "sha256": "87205dd405e77307c8e4941e01afc112601be269f43b7f04ad45ff7f18561dfe"
+    },
+    "assets/drawings/clothes/hair_afro.rhai": {
+      "size": 439,
+      "sha256": "f0c46ab77210039c2f9e5c72f2ce579da0f20dd93b9a2b639e32433bdf18f8c1"
+    },
+    "assets/drawings/clothes/hair_mohawk.rhai": {
+      "size": 343,
+      "sha256": "5eade0f005d2bcf5c55d8ad91559f4357cb878d0323327a50c3eb10378977957"
+    },
+    "assets/drawings/clothes/hat_beanie.rhai": {
+      "size": 391,
+      "sha256": "eadf661b061cd5cfb2b0736c0b975b8cd1c4670109aaba04c9f2f935d2054a1a"
+    },
+    "assets/drawings/clothes/hat_cap.rhai": {
+      "size": 333,
+      "sha256": "176e4db630d29888fbcc4f6c56ffbef38a7b8758e336fb673ba30944cd3ae938"
+    },
+    "assets/drawings/clothes/hat_crown.rhai": {
+      "size": 719,
+      "sha256": "a593d0c6cef1843a4bd6ba7994a300739d3d9d12c01d1896d469ac3caeb8dc7d"
+    },
+    "assets/drawings/clothes/hat_headphones.rhai": {
+      "size": 305,
+      "sha256": "c56071592b4c4d7f6374d9e2ec59a2967b9295e4870089b4018669941f174368"
+    },
+    "assets/drawings/clothes/hat_party_hat.rhai": {
+      "size": 442,
+      "sha256": "fc8a07d3e82d4ea7913c0e1a1056311c5fcea08371621ea1271d4eb29d66ad41"
+    },
+    "assets/drawings/clothes/hat_propeller.rhai": {
+      "size": 528,
+      "sha256": "97ffb53eeaa347014fec6d9047cf50e0152067e1fb591c4b961cf2932864eb50"
+    },
+    "assets/drawings/clothes/hat_wizard_hat.rhai": {
+      "size": 476,
+      "sha256": "59c401e882a143349bb14639fa46874c9201947fad8ebf66639b634c9c2201be"
+    },
+    "assets/drawings/clothes/shades_hearts.rhai": {
+      "size": 303,
+      "sha256": "94dac3b5a500c7c1156958e265d4376775a377a1e7bf4fd41ab51f5d1d3d9644"
+    },
+    "assets/drawings/clothes/shades_monocle.rhai": {
+      "size": 398,
+      "sha256": "15417fabd51ffb06db9e912348d5196c0bb6aed19a20a8813de008cd4dcb84cc"
+    },
+    "assets/drawings/clothes/shades_none.rhai": {
+      "size": 266,
+      "sha256": "4a840d56a4caf737905c186a40dff0fcd0894eaa88e2d0707e78cc1fd00aea79"
+    },
+    "assets/drawings/clothes/shades_round.rhai": {
+      "size": 334,
+      "sha256": "0782665cbbaf43764205ebdfe69da6309095004eb7f0471b36c05ace1ce4d885"
+    },
+    "assets/drawings/clothes/shades_stars.rhai": {
+      "size": 459,
+      "sha256": "43e05ee290a31e8e124ed432eb39b84cd2539cf25ff704babc7ef4981ca0c678"
+    },
+    "assets/drawings/clothes/shades_visor.rhai": {
+      "size": 289,
+      "sha256": "1cf43ed3d8b73614f8a2a98a9f3319323c8ed3066bf96e60349ae9ed0173bdeb"
+    },
+    "assets/drawings/clothes/shirt_flowers.rhai": {
+      "size": 403,
+      "sha256": "066aa46a7a2656d6dde8d1dd5c9ab5bb70fe0ba67b70ea279cd6962daa63370e"
+    },
+    "assets/drawings/clothes/shirt_hoodie.rhai": {
+      "size": 300,
+      "sha256": "29d3adeb6e9dd0829388bcd6b584694b16f70adbd74979e0e680cf20d63cb7b4"
+    },
+    "assets/drawings/clothes/shirt_smiley.rhai": {
+      "size": 198,
+      "sha256": "573986ff4a232d4784ce8683045e3b72797436ce5bf35a64a2a45761c5df2848"
+    },
+    "assets/drawings/clothes/shirt_stripes.rhai": {
+      "size": 331,
+      "sha256": "2541292c05f995c880822dfd084d3927d769922c523190507d04934d5562de93"
+    },
+    "assets/drawings/clothes/shirt_suit.rhai": {
+      "size": 310,
+      "sha256": "be07d6fe18434f7dd4821c7e110f1575aa7756df4d1fe56bbe3b72759ae19de4"
+    },
+    "assets/drawings/clothes/shirt_tie_dye.rhai": {
+      "size": 266,
+      "sha256": "553f820c02ea94061a9999f3a1545fef2adad0e24b5bf99745dcb32eb5af22cb"
+    },
+    "assets/drawings/extras/badge.rhai": {
+      "size": 199,
+      "sha256": "68d133a47b606692e635810f37f64ec1d5eafbec8d9e0845243e465e6a0b638a"
+    },
+    "assets/drawings/extras/bow.rhai": {
+      "size": 329,
+      "sha256": "4595305adca7d709598226357dae849586a75c6491c7c2e46b58e8bbc81ba0c8"
+    },
+    "assets/drawings/extras/briefcase.rhai": {
+      "size": 363,
+      "sha256": "c8ce85174266931d7529061df1f271518f251ea163d9d4a977af1f7861df3a6d"
+    },
+    "assets/drawings/extras/crown.rhai": {
+      "size": 467,
+      "sha256": "6e0e722d4ce78664f406fbac23cf56494b4f06d9371f77e0ab1608342b44ce07"
+    },
+    "assets/drawings/extras/headphones.rhai": {
+      "size": 318,
+      "sha256": "7f1682e782c555302a238f993b1a21bc042d3a8be6f0312944d2b364bf6ae2eb"
+    },
+    "assets/drawings/extras/horns.rhai": {
+      "size": 429,
+      "sha256": "e805011d22eb9d7c7c12ba5500062c0c3b6451097d3a41d313b611ae19e7c89e"
+    },
+    "assets/drawings/extras/party_hat.rhai": {
+      "size": 321,
+      "sha256": "df80bbf9ebd01a4aa52252d9f48dcf81b737deaf81f432c3d6392226755ee524"
+    },
+    "assets/drawings/extras/steam.rhai": {
+      "size": 329,
+      "sha256": "4864b316694012ae71cfd4b19788c9b158a6a3760e2fa6b126c7371453b03614"
+    },
+    "assets/drawings/extras/tears.rhai": {
+      "size": 259,
+      "sha256": "7a391e8d7c0a28bd065642da6f303640bb432d0812caf2795e689d47f90d9b95"
+    },
+    "assets/drawings/extras/tie.rhai": {
+      "size": 336,
+      "sha256": "a5b4571f5ae54a08e06406040e98ab7dba75a911b75ae9c2df864e945fd2ac0c"
+    },
+    "assets/drawings/eyes/angry.rhai": {
+      "size": 413,
+      "sha256": "bb997ec5499dc214e5b031730c11f28626f7d2decc2792d0817755090a270f05"
+    },
+    "assets/drawings/eyes/cyclops.rhai": {
+      "size": 84,
+      "sha256": "7fde0409c5b824cdcf0fb3c53b6e8956b26a756a70e779dc5ed7573a130e2968"
+    },
+    "assets/drawings/eyes/many.rhai": {
+      "size": 494,
+      "sha256": "a907bc06d896196dc69e4b02527e969918e80b851487267189fcf5781d48c881"
+    },
+    "assets/drawings/eyes/sleepy.rhai": {
+      "size": 419,
+      "sha256": "ff4a57ff88c8aef5eb3352f56fde13b3b5ff859db8abe47222d8525588dfa6bc"
+    },
+    "assets/drawings/eyes/wide.rhai": {
+      "size": 115,
+      "sha256": "9a4ace040a8925c99cfb5b9659f5a0753121cf49444783dbc44fc56638c4ad86"
+    },
+    "assets/drawings/eyes/worried.rhai": {
+      "size": 379,
+      "sha256": "c0a4d5488090a620a725e066c655eeab19b33520edc8fbaa64a9f5d970401055"
+    },
+    "assets/drawings/floors/boardwalk.rhai": {
+      "size": 1245,
+      "sha256": "4d8916517cf3b6406fd8c4387af4fbd0205e0cc61f8bd3f17628481426342863"
+    },
+    "assets/drawings/floors/carpet_tiles.rhai": {
+      "size": 1078,
+      "sha256": "c34af7c7c500bb29129dfe1cfec8223ea9e2ad1e4a62a756fc35e00879d8f01e"
+    },
+    "assets/drawings/floors/chess.rhai": {
+      "size": 408,
+      "sha256": "a94d91bc700ffef52ac72b3f693a74643d8027005574304c8c4adf587d9b8141"
+    },
+    "assets/drawings/floors/cosmos.rhai": {
+      "size": 969,
+      "sha256": "6a3bfdad0c9496065d98820dfcc55149f840cdf5f99a6052957094f3574007a9"
+    },
+    "assets/drawings/floors/knitted.rhai": {
+      "size": 1361,
+      "sha256": "437db5ed35c08537e646fef7719df9ba7f345dd330bcb5af586a8ee4d0410656"
+    },
+    "assets/drawings/floors/lawn.rhai": {
+      "size": 1056,
+      "sha256": "3109cdc96690c39fb9bbabdb3c14fe9a2ec3402aa581cde205407ade5bfc9143"
+    },
+    "assets/drawings/floors/long_player.rhai": {
+      "size": 1553,
+      "sha256": "0de33af15d78f1c09080120e673bd2df2f58785b054195835d182e27a611aa26"
+    },
+    "assets/drawings/floors/neon_squiggles.rhai": {
+      "size": 1415,
+      "sha256": "33d42567c241f0b5b68ca78143a50c458d808479ef7a1968dae545d166d99179"
+    },
+    "assets/drawings/floors/planks.rhai": {
+      "size": 523,
+      "sha256": "0042bee10f75cd6a2f96302ac6a52b5c78633d7d63bb92e70e03f4872dfbdc06"
+    },
+    "assets/drawings/floors/sand.rhai": {
+      "size": 675,
+      "sha256": "4c871e5bb464fe9d7f6dc83e66bfcd7d9b511c3c7bc92ed6b1ee2b6fb98684eb"
+    },
+    "assets/drawings/floors/shaggy.rhai": {
+      "size": 642,
+      "sha256": "2ec14a3a25b4c0e6f5838b42f709c221ea354350668abf07e294681dd3497b33"
+    },
+    "assets/drawings/floors/stepping_stones.rhai": {
+      "size": 1216,
+      "sha256": "ac78778f515ef384e0364af4e5bb5883853c2f345ab50f912558191f908a9150"
+    },
+    "assets/drawings/frames/apparatus.rhai": {
+      "size": 1139,
+      "sha256": "f8b1935e76901171b08989e17934b52f14905f5a0eae7eb40a9b905d57a3654a"
+    },
+    "assets/drawings/frames/blaster.rhai": {
+      "size": 93,
+      "sha256": "6429fb9b66ac878d2d65457371497e91c4ff349efeb71b17a13920189e8980c2"
+    },
+    "assets/drawings/frames/bongo.rhai": {
+      "size": 265,
+      "sha256": "ef742e87083d7c69afde1422591066b72052420f5dbd48e23c609a863b2ddc48"
+    },
+    "assets/drawings/frames/minigun.rhai": {
+      "size": 962,
+      "sha256": "14c7070b264fa392488c12086592c2a05f5bc5c5b1f94dc8f2250fa01195eba6"
+    },
+    "assets/drawings/frames/shaker.rhai": {
+      "size": 331,
+      "sha256": "6400db7151784b9404057fc973740386e9a29ad6123a4e8eed7ec3c7ec1c7a32"
+    },
+    "assets/drawings/frames/trident.rhai": {
+      "size": 356,
+      "sha256": "0ba14097b9f3c8e9864c01cc50530e30a97dbe928ddf1c75efd4896de633f1d8"
+    },
+    "assets/drawings/frames/tuba.rhai": {
+      "size": 213,
+      "sha256": "a5b9b98bc4efd2e62c1086f6545fbe2b1ff1f1d04f340d472f16440278d3c3cd"
+    },
+    "assets/drawings/frames/twins.rhai": {
+      "size": 130,
+      "sha256": "7f4e3ab606a205fb70333e33438094f6b6a0f71c8ca9413f5220d7042170ca6b"
+    },
+    "assets/drawings/heroes/plain.rhai": {
+      "size": 648,
+      "sha256": "1d718465b32fe3ae7ff3e2ecaecaa5ff8e68e7bab794e0da180d516c10f6ed07"
+    },
+    "assets/drawings/items/bar.rhai": {
+      "size": 765,
+      "sha256": "6607a012e3b986e9c8496e8377172186bd9c9ff842fd6d5fbc45a8678fb700e9"
+    },
+    "assets/drawings/items/bean.rhai": {
+      "size": 411,
+      "sha256": "0309bc58c26d8900aed471e8d7624c8654f398d8d579a03ab83e3c764aff75bb"
+    },
+    "assets/drawings/items/bongos.rhai": {
+      "size": 459,
+      "sha256": "14f331430c5b13c11c983052cfcf048487c34ec642cf32b7f091a34f1c394539"
+    },
+    "assets/drawings/items/bonsai.rhai": {
+      "size": 1002,
+      "sha256": "bb6f050a07da0c696e7747bca466aa6c99ae0cb0a075d7f21865df338befc1b4"
+    },
+    "assets/drawings/items/cactus.rhai": {
+      "size": 669,
+      "sha256": "6f0814437529fa38512c928ee1e0acc24f48b5f204956a9242197d0bc54fb7cd"
+    },
+    "assets/drawings/items/carpet.rhai": {
+      "size": 484,
+      "sha256": "1ecf6adb883834187c80d5f10958b33291d1f9df0e85772f8adc2e77565ea02b"
+    },
+    "assets/drawings/items/cat.rhai": {
+      "size": 818,
+      "sha256": "ddd36a389e0a7ca40ca67a1504be05bb58f4755480541841de691ba23088595d"
+    },
+    "assets/drawings/items/catcher.rhai": {
+      "size": 543,
+      "sha256": "965113988dc421bed42f8a25248afd9fed7cf6f8ca695425e18e8353474b595b"
+    },
+    "assets/drawings/items/chameleon.rhai": {
+      "size": 826,
+      "sha256": "bc2cbcf4df5151cf6ab345a993981c3ea3c7a0895495e8d297ff0ece84c5c197"
+    },
+    "assets/drawings/items/chest.rhai": {
+      "size": 631,
+      "sha256": "c893f88b0e94d42408c979684f714099aeaf311790665c423cb07f3435283b2a"
+    },
+    "assets/drawings/items/clock.rhai": {
+      "size": 567,
+      "sha256": "aba30aa44baceb0c9563e874621c8bf8cc61f269a0020700635c5bb207065373"
+    },
+    "assets/drawings/items/cloud.rhai": {
+      "size": 784,
+      "sha256": "0835e2f26a84bb0a005d9c436a91250b6c0ee008739ba854e8beca431ed33de0"
+    },
+    "assets/drawings/items/computer.rhai": {
+      "size": 2263,
+      "sha256": "765e7b4a11f90b9318e2d638bfba3b0d88d2837146d56134bba53425791668db"
+    },
+    "assets/drawings/items/couch.rhai": {
+      "size": 712,
+      "sha256": "ec2aa7c6507187bafda1c3080f8bf6d64bf30be5a013db48fa87349bb10dc825"
+    },
+    "assets/drawings/items/crystal.rhai": {
+      "size": 511,
+      "sha256": "5e63f3407c0794a00c8ca9441baf8d810be3ef60983aabdb614224a600c18ef6"
+    },
+    "assets/drawings/items/dancer.rhai": {
+      "size": 679,
+      "sha256": "52aa86f439c662488e761f4596d8f04ef46e9c2f8ef7a4583d2d654b253abbbf"
+    },
+    "assets/drawings/items/disco.rhai": {
+      "size": 763,
+      "sha256": "a3ded9f68d9d62c162e440062343f338e114da3f8b504d1ef4a484a07752d992"
+    },
+    "assets/drawings/items/dragon.rhai": {
+      "size": 824,
+      "sha256": "d6f1a030fb45c95dd240060268aab8ca41f7e826c1d6098caf46bd9d733ca705"
+    },
+    "assets/drawings/items/duck_classic.rhai": {
+      "size": 16368,
+      "sha256": "4d40c8e2cd077adbd2b8b3ea900e7e4eb87f3178a3a4d3861214ec261e36fcc8"
+    },
+    "assets/drawings/items/duck_rasta.rhai": {
+      "size": 16843,
+      "sha256": "3be20654df0cbc98c6d7226d1fa7d7e8afcef81b5411352780f4448459ba269d"
+    },
+    "assets/drawings/items/duck_unabridged.rhai": {
+      "size": 15369,
+      "sha256": "06429cddfb8c31fe4391e7391810292d03a0522f5caeac1d28b6274e872c7336"
+    },
+    "assets/drawings/items/fir.rhai": {
+      "size": 740,
+      "sha256": "a49a4a677c0d1a0dfc6ec9a50f565b3bdf61be36726022cf03c1a526ffa66097"
+    },
+    "assets/drawings/items/flag.rhai": {
+      "size": 504,
+      "sha256": "af15394dc0dd3e37627181a0af59ad7f11d0761326302b63a532bd3d3a4a12a5"
+    },
+    "assets/drawings/items/flower.rhai": {
+      "size": 715,
+      "sha256": "6280882650b49d542129ced8f56c721563a60c7381675a5c1dbfec2880488af9"
+    },
+    "assets/drawings/items/garland.rhai": {
+      "size": 478,
+      "sha256": "54b02b5b756f0025a5bfc333048115cff0a98fe5bdcd535f72a62f0284f726fe"
+    },
+    "assets/drawings/items/guitar.rhai": {
+      "size": 739,
+      "sha256": "ec3c488f50302fc6f2bb2013a255b3a96d2bb47f4b8b2ab9df35de923e62509b"
+    },
+    "assets/drawings/items/hammock.rhai": {
+      "size": 693,
+      "sha256": "16befaeedfe7b938b09655cbb43cdc8820e755b9dc12ecef21936f2d8e620ff7"
+    },
+    "assets/drawings/items/lava.rhai": {
+      "size": 888,
+      "sha256": "458688fa37e279dfefd10bf47ed43b45d43120288765920ffeac6c420fd0f7b6"
+    },
+    "assets/drawings/items/legend_bus.rhai": {
+      "size": 1817,
+      "sha256": "9ba38e6a98cb50b3eb19ae2bc92cef92e54563ee3c06d448632a88d14553d44c"
+    },
+    "assets/drawings/items/legend_jukebox.rhai": {
+      "size": 1730,
+      "sha256": "780d0433e67775886a1082c0812ac73ab5c51c3dd803fa319f96d41bd0ad5d9d"
+    },
+    "assets/drawings/items/legend_moai.rhai": {
+      "size": 1555,
+      "sha256": "dbe3a8c2b76b620dc24ae238f10c2c7df049d8e452c33822fe5a62427a2e6c7a"
+    },
+    "assets/drawings/items/legend_monday.rhai": {
+      "size": 1633,
+      "sha256": "ce198da036279669f11cfe25b9209c4fc2bc49b93e7df04670640d1f7e9a9d1f"
+    },
+    "assets/drawings/items/legend_octopus.rhai": {
+      "size": 2457,
+      "sha256": "6c9e404196a6f84bc209da63904fa6cef7348901374dbf3174608e5047087d58"
+    },
+    "assets/drawings/items/legend_phoenix.rhai": {
+      "size": 1794,
+      "sha256": "ced25756a9bddbd31965f2df4bf8f95ccf3b2f8aa8dfd3878b571a7072d82178"
+    },
+    "assets/drawings/items/legend_rocket.rhai": {
+      "size": 2023,
+      "sha256": "c1ba7e5b3e385bd17ff670354874248731812cf70f5017c9c08ae91d2860ff80"
+    },
+    "assets/drawings/items/legend_rusta.rhai": {
+      "size": 5004,
+      "sha256": "a31bd1b81abf9efb801a80287a9d8cae0d51d337f249d4ee268acd2918d242cd"
+    },
+    "assets/drawings/items/legend_shark.rhai": {
+      "size": 2092,
+      "sha256": "f9fd75c520b134ee4b12025ec977592a92489568464b88d69c0fb34793d43979"
+    },
+    "assets/drawings/items/legend_sloth.rhai": {
+      "size": 2091,
+      "sha256": "9284135e2d21b141e96ca1fa28087b4334fe7695db06c4817c3c7a9b718d29a4"
+    },
+    "assets/drawings/items/legend_ufo.rhai": {
+      "size": 2096,
+      "sha256": "00077056df1d98eab0222f169643338b5c3926e618bc9c4dd658ceb1bbebb8cc"
+    },
+    "assets/drawings/items/legend_window.rhai": {
+      "size": 2732,
+      "sha256": "6e3a2b92eb1456ec50456a6519e79cd4bee4694934aecc24555e1eab317094cc"
+    },
+    "assets/drawings/items/mail.rhai": {
+      "size": 365,
+      "sha256": "7931513398b263891d9e12bc50d0052f36d1bf84ff723d294b57f66988a3fb69"
+    },
+    "assets/drawings/items/mango.rhai": {
+      "size": 614,
+      "sha256": "548fb735ebdb22120a90f06925f247826c24b17c1a796b3c99e4eb398af1202d"
+    },
+    "assets/drawings/items/mushroom.rhai": {
+      "size": 752,
+      "sha256": "5a5d56fcfe7950ee6e8e9a882c0ab431880a4a593dfda567fe32d68cde961fea"
+    },
+    "assets/drawings/items/neon.rhai": {
+      "size": 506,
+      "sha256": "b19faa919e940bf7e7e3a25ce9ff209acf73c8ebc301d39756b09d1716139634"
+    },
+    "assets/drawings/items/organ.rhai": {
+      "size": 651,
+      "sha256": "b627f5eb747aa67e5154e9a3510df69be51646b255f2dc0c5302ee6e36d1f6dc"
+    },
+    "assets/drawings/items/palm.rhai": {
+      "size": 650,
+      "sha256": "ed09f1a109bdbc78bfa074b9363e11168f973fd5ca84362560517fda962a31dd"
+    },
+    "assets/drawings/items/plain_bean.rhai": {
+      "size": 550,
+      "sha256": "43546fe6023e2d4a7d87094bc7ce52ae55c3aca4b2362769c5e7526bf15bd291"
+    },
+    "assets/drawings/items/plain_cactus.rhai": {
+      "size": 772,
+      "sha256": "2d1577b33b00bdc3dbb5c79d37d15b7fa4292a6f2697757631074dafaa685c72"
+    },
+    "assets/drawings/items/plain_cat.rhai": {
+      "size": 950,
+      "sha256": "162532723ed67ff0e6c471a3bff8e501e057ead6a7cd3a64bda33ea2b15bc51e"
+    },
+    "assets/drawings/items/plain_clock.rhai": {
+      "size": 709,
+      "sha256": "c95599fcc31428b7ed4f14c3564b67956ab099eff7a4ca1ad7e908267597fdf4"
+    },
+    "assets/drawings/items/plain_disco.rhai": {
+      "size": 1062,
+      "sha256": "7b72e7bb57df854416f71516aad95c52f3cbccc8a43a34eddb9d818112a4b8af"
+    },
+    "assets/drawings/items/plain_garland.rhai": {
+      "size": 694,
+      "sha256": "b842aa150ff6d833571573e5dda400db5146b89ca89a2cd0d16368bcffcb61ac"
+    },
+    "assets/drawings/items/plain_guitar.rhai": {
+      "size": 743,
+      "sha256": "97296e83c25142ec59f2f57d0138638a39ed1df4e791f6326becdac0cc50ca55"
+    },
+    "assets/drawings/items/plain_lamp.rhai": {
+      "size": 740,
+      "sha256": "14cd980bb6a37b23e26a33da5f3c58c757ab566c77d1eaaef4034116ca40e3ed"
+    },
+    "assets/drawings/items/plain_poster.rhai": {
+      "size": 647,
+      "sha256": "1cdb8e1be4ab593544dcea994ba93f2da2efee6fd419f8e8876ea73923e8ba2b"
+    },
+    "assets/drawings/items/plain_rug.rhai": {
+      "size": 584,
+      "sha256": "31f4c8740ed851f02cc52d09f8b004436631321fd225b92519c8e5a95ad50eea"
+    },
+    "assets/drawings/items/plain_sofa.rhai": {
+      "size": 834,
+      "sha256": "ad2f9ef521183309f1b11ddd0eaaf50e1e65d9631d916c37ee425c755391e2ee"
+    },
+    "assets/drawings/items/plain_table.rhai": {
+      "size": 594,
+      "sha256": "3aeff73d21a52015f23572179f9428a4bf2dadfb6df9caf25ae9badeb56ea03d"
+    },
+    "assets/drawings/items/poster.rhai": {
+      "size": 379,
+      "sha256": "9659c2fcbd992a19a62f3b04cdcea7ecc901946788ae291064db538ce2b69910"
+    },
+    "assets/drawings/items/records.rhai": {
+      "size": 505,
+      "sha256": "26198d19471617fe5dd1f87e8270c1542af208d89c46fe2a9e8819c969bbb48e"
+    },
+    "assets/drawings/items/rug.rhai": {
+      "size": 381,
+      "sha256": "aa08dcc3b9ef1f6f4c46e10c878fd8f8ff5dfbc86b89d7e710bb4fc314efbf62"
+    },
+    "assets/drawings/items/skull.rhai": {
+      "size": 818,
+      "sha256": "87ec966dbf5cd4d8415eab624ce8d6c75e6977a32f78ea2f84087d6468bbcf9c"
+    },
+    "assets/drawings/items/sofa.rhai": {
+      "size": 404,
+      "sha256": "6fbf222fd76e72f3bd0b64d55e1666c61712d700ed77c62230b4bc336088a5d8"
+    },
+    "assets/drawings/items/speaker.rhai": {
+      "size": 581,
+      "sha256": "769669f59d4abcc995919fe42ddb5882f26b941e7671566b473373572c1ece9e"
+    },
+    "assets/drawings/items/stars.rhai": {
+      "size": 821,
+      "sha256": "f3ca61698bdc3156921975b7ed927bee210de5cc7069dfaa1ed1ef98fe3c7830"
+    },
+    "assets/drawings/items/statue.rhai": {
+      "size": 646,
+      "sha256": "b46f3a14d3ec5febe3b656ae548501d4a165897b6212194753f4dbe2afd4df42"
+    },
+    "assets/drawings/items/sun.rhai": {
+      "size": 484,
+      "sha256": "5fa5be33d77dd8c00b11969fd12b31fa78af6665350f05c1c0f263dea89478b5"
+    },
+    "assets/drawings/items/table.rhai": {
+      "size": 577,
+      "sha256": "48c5858c96be3823acca46b0bffec6533a323758398a638c6f99fab2d7a6164f"
+    },
+    "assets/drawings/items/tapestry.rhai": {
+      "size": 429,
+      "sha256": "dfa4586570219a7e81c3d60b62ec1f1a904249a2c617c65d0663c50220607b91"
+    },
+    "assets/drawings/items/throne.rhai": {
+      "size": 531,
+      "sha256": "6d41ee873cbe1124549f8970c7e8e9531a90aaed062682f1d3d3d91f92125836"
+    },
+    "assets/drawings/items/toad.rhai": {
+      "size": 615,
+      "sha256": "9b274f796d59d68491777fe7167468b9df3d70186acc9177ad41141d367cb293"
+    },
+    "assets/drawings/items/turntable.rhai": {
+      "size": 800,
+      "sha256": "dfb4f310828af2dad774aac4dd357de802586ff37637bad12562403583335ff0"
+    },
+    "assets/drawings/mouths/flat.rhai": {
+      "size": 141,
+      "sha256": "a7313a5b23542c0010123df060eec01413c0ce40823c28624a5a74e4cd72d85b"
+    },
+    "assets/drawings/mouths/frown.rhai": {
+      "size": 145,
+      "sha256": "f08864b3061d892bf886678b2c1ac474fc8d304c2c3606e09fb321d0f04129cc"
+    },
+    "assets/drawings/mouths/gasp.rhai": {
+      "size": 115,
+      "sha256": "9ee28507332c4bbd1215aacc2862d225d8f0a357fa61fe7db86b1088d6acf5bf"
+    },
+    "assets/drawings/mouths/grin.rhai": {
+      "size": 237,
+      "sha256": "af4050fb8c82285dadb564b9e00816bc9cde5e8f12d646995f40a1509801bb2a"
+    },
+    "assets/drawings/mouths/scowl.rhai": {
+      "size": 315,
+      "sha256": "518d03eb1552a95a630a9565e14111db3b8155fccd8f8d97454a06ec743c564c"
+    },
+    "assets/drawings/mouths/zigzag.rhai": {
+      "size": 297,
+      "sha256": "6d6c83dfc5c7fdb7029891758d76def24e08271b955c8e7effd3beb082d07926"
+    },
+    "assets/drawings/pickups/mango.rhai": {
+      "size": 257,
+      "sha256": "4b08f1918e7ef7d47aff4e91f4ab2e435e10345bc239ce33ffe7d51a2b8a88e9"
+    },
+    "assets/drawings/pickups/record.rhai": {
+      "size": 497,
+      "sha256": "6b2ce12cbd8ab9ae2bcf1a92068022b3a1759054f0d23293bcb78cdc081af61a"
+    },
+    "assets/drawings/pickups/vibes.rhai": {
+      "size": 68,
+      "sha256": "d1e798a5d487e5cf3cd053149b743ba3591c454fce21d03978c3a31f7a797ba8"
+    },
+    "assets/drawings/rains/drops.rhai": {
+      "size": 102,
+      "sha256": "0e0085f52792da5426e48c1296ed458c5a9b262166ac3f35f220702edcb1de4d"
+    },
+    "assets/drawings/rains/todo.rhai": {
+      "size": 178,
+      "sha256": "36014caf140843064ea0a39ad5efd82949c50dd1a2decc668a727703d7dff5cb"
+    },
+    "assets/drawings/relics/battery.rhai": {
+      "size": 401,
+      "sha256": "baead0320aa2b03f1d39db486642bc0af70dd19df3fcf2610500b1d6a55a94a7"
+    },
+    "assets/drawings/relics/cap.rhai": {
+      "size": 793,
+      "sha256": "a4c637cc6d59950d77df2ffa021faa6b3e1ba65a097cdca9936cb7125626cba9"
+    },
+    "assets/drawings/relics/clover.rhai": {
+      "size": 620,
+      "sha256": "96954547cc3a31daf5b786196f91abcc32e6268f82babaad18a39ae138f1622f"
+    },
+    "assets/drawings/relics/slippers.rhai": {
+      "size": 326,
+      "sha256": "293a3e20c31b5e30c7c644c7448125216fc3417d7c7ad58d97d1a6f0af863af2"
+    },
+    "assets/drawings/relics/spring.rhai": {
+      "size": 621,
+      "sha256": "7ff729827eeed3c1b7e09cdc68c1d72038a3c485481bae7a38004a8d5530e2dc"
+    },
+    "assets/drawings/relics/thermos.rhai": {
+      "size": 383,
+      "sha256": "4d9450b099a5cd11276c9a30591632aa4d9594aeced54554db62807bbaa8cf60"
+    },
+    "assets/drawings/shots/bolt.rhai": {
+      "size": 236,
+      "sha256": "2296297f272fe4131a2256d1018dbdc7e880b777bd7002f3c4a8c7d920a6c34d"
+    },
+    "assets/drawings/shots/bubble.rhai": {
+      "size": 620,
+      "sha256": "1510a93d329687099cf68feab637b0325fefaaa5ea041e354a50f903e434f363"
+    },
+    "assets/drawings/shots/firework.rhai": {
+      "size": 753,
+      "sha256": "aa0f0af50d5432406bcf40a27d15a4cb2c2278e12b5b430982cfbf8f6dcb939b"
+    },
+    "assets/drawings/shots/laser.rhai": {
+      "size": 172,
+      "sha256": "a7d33df7c75bafb4cbd152b9d3b7964c1d11ea48a875eb27d3c52a8cfad07574"
+    },
+    "assets/drawings/shots/mango.rhai": {
+      "size": 286,
+      "sha256": "23bbc2060c1726123f92f17583c3c56f722a896523a6dbc2ee9008d60b5255d8"
+    },
+    "assets/drawings/shots/petal.rhai": {
+      "size": 93,
+      "sha256": "0bd9ce0e25ba414d3d45ccba115051db014965c9c0c91c2890a7c3db60cf4af1"
+    },
+    "assets/drawings/shots/rubber.rhai": {
+      "size": 303,
+      "sha256": "024dd9a5350d9eefe15e227d86ddd63160c56ba5d25866c242ecd6ab8ef86c61"
+    },
+    "assets/drawings/shots/smoke.rhai": {
+      "size": 289,
+      "sha256": "0e82f9b5bad95e87abce53c41af4cb4025c2a1aa33f86f705a9cb5d618222f3d"
+    },
+    "assets/drawings/shots/vinyl.rhai": {
+      "size": 260,
+      "sha256": "ffe7d625dd901ad562c304ae9264c94eb8bc56b308103a2027ee92491cb5d0df"
+    },
+    "assets/drawings/shots/wave.rhai": {
+      "size": 271,
+      "sha256": "b7e0ceb41179a2aa196a12b5f5914e6426a6e35eff8e3e21b5fe1438b01ad534"
+    },
+    "assets/drawings/skins/agame.rhai": {
+      "size": 8134,
+      "sha256": "857661b6eef192ddf241da56aff9df50efa9d2e39276fa101790c9bbbfaf8c79"
+    },
+    "assets/drawings/skins/cold.rhai": {
+      "size": 6159,
+      "sha256": "94b4827ccd879ea95a9a4c59388c797f8128690aaf6c4974732ec77bcfd8eec4"
+    },
+    "assets/drawings/skins/dizi.rhai": {
+      "size": 4616,
+      "sha256": "3a13616fae8ccc9fec154de0799049340cc1291fae405a1921f9815ac2e28836"
+    },
+    "assets/drawings/skins/lex.rhai": {
+      "size": 8831,
+      "sha256": "20ca9f344264ff8eda92f80d3cf055f0c939cd89ec0af6feb938f57d36cd2bda"
+    },
+    "assets/drawings/skins/wolf.rhai": {
+      "size": 8547,
+      "sha256": "45085bb11c84480b34773e951d99e1135bf187ff374163c2a4a7601fb25ee90d"
+    },
+    "assets/drawings/snacks/chips.rhai": {
+      "size": 261,
+      "sha256": "5c60baae702b7db628966d67294f9e87e125b14f34303c3f5f8e9fe7d9c7ab26"
+    },
+    "assets/drawings/snacks/chocolate.rhai": {
+      "size": 485,
+      "sha256": "4db7cb08cf56263310e7a95ae02731236e923748c4f6196eb7d09a28b8f38216"
+    },
+    "assets/drawings/snacks/cone.rhai": {
+      "size": 1098,
+      "sha256": "ba5baaaf9fdb50d931daab9611b724745e763e9e2cabbbe691d758aa19e4f9e0"
+    },
+    "assets/drawings/snacks/juice.rhai": {
+      "size": 444,
+      "sha256": "7abb5ae960485e52befc43933fa15a15c1fa04b2dc254c71a0c34381bb4d1534"
+    },
+    "assets/drawings/snacks/popsicle.rhai": {
+      "size": 452,
+      "sha256": "22d1fd006f06cc7658e2377eb8f04417806e71126dc17b84aacaefc18bfeea14"
+    },
+    "assets/drawings/snacks/soda.rhai": {
+      "size": 457,
+      "sha256": "017522a1674371b273125571655c7858428d8ec380a964339a9a047432af5e62"
+    },
+    "assets/drawings/thrown/coffee.rhai": {
+      "size": 183,
+      "sha256": "2d5680da2a514b3357a45e5120766e6f4ed1e62955ed60d1884969690c97fd7d"
+    },
+    "assets/drawings/thrown/digit.rhai": {
+      "size": 200,
+      "sha256": "14748c3734038f8788b67178f186ebaad2b6b293a12b4ad97c6888e0a99c3b42"
+    },
+    "assets/drawings/thrown/orb.rhai": {
+      "size": 178,
+      "sha256": "9ad393bdd3601eb6e16313b386d82f0d93a570b69246ea0f9bd426919db34c7c"
+    },
+    "assets/drawings/thrown/page.rhai": {
+      "size": 175,
+      "sha256": "f43cf22f40f92ce97e878f41c7b12c5c4cabca9650b6d2fb629934b3d7d2c666"
+    },
+    "assets/drawings/thrown/question.rhai": {
+      "size": 175,
+      "sha256": "3ce2f7d8a1ebbf3ab84028111d62c1cbc31d1e7eb6e615d409103dfc393c95b3"
+    },
+    "assets/drawings/thrown/tear.rhai": {
+      "size": 374,
+      "sha256": "4ee915f2b9feaa6b954e66f2b0a4b21f585a1a935a72e98c2bb2c2d17810c123"
+    },
+    "assets/drawings/visitors/cupcake.rhai": {
+      "size": 1818,
+      "sha256": "2b19496a2d2203f330a15b66f2e033b0560d2c210ad8cad285338fea8961fa85"
+    },
+    "assets/drawings/visitors/sweetie.rhai": {
+      "size": 6516,
+      "sha256": "2ca5d836d66478f53f669891dc81978db46155fc43d8c8378ba88da47028b10f"
+    },
+    "assets/drawings/walls/big_leaves.rhai": {
+      "size": 1595,
+      "sha256": "7a3c274497e088651d074d12d61fd2b30543923d00ae2750775dd9a66ca47925"
+    },
+    "assets/drawings/walls/bricks.rhai": {
+      "size": 445,
+      "sha256": "fc83b8b87f8535197751b7b14e17fd0b2521c8a2fc513a0c3663fb1be22dcfcb"
+    },
+    "assets/drawings/walls/bubbles.rhai": {
+      "size": 431,
+      "sha256": "565ff9d493678a231c975aed639ed950fa823ee9e6f0acd8ad538b2da527216a"
+    },
+    "assets/drawings/walls/fir_forest.rhai": {
+      "size": 1230,
+      "sha256": "5d41c7bf6444f0cc9da0074b1b861a6d7ab1b909874a29743eb7910202e277cb"
+    },
+    "assets/drawings/walls/high_scores.rhai": {
+      "size": 2086,
+      "sha256": "7fbbc9549410829ce8e6d6b1199e85d0d3d2bf8fb52d34358da2991fe8559647"
+    },
+    "assets/drawings/walls/night_sky.rhai": {
+      "size": 635,
+      "sha256": "38b3a036a9fe9b01891b14d587699ec5aa79e3b7a79e95988c4107ead08033f5"
+    },
+    "assets/drawings/walls/record_wall.rhai": {
+      "size": 1447,
+      "sha256": "02200225f6db7c828226620926f128b3b557787ca7359ecc64a62934e8724190"
+    },
+    "assets/drawings/walls/seaside.rhai": {
+      "size": 1456,
+      "sha256": "32121a2943221109f9b2e137fa2d9b8c2dbc8a617d1bfea27144c9e82d7fa34c"
+    },
+    "assets/drawings/walls/sticky_notes.rhai": {
+      "size": 1346,
+      "sha256": "e90bcb4a867814e1193d2d9b5ce149c95087b13988057205c3c9717b5f8890f1"
+    },
+    "assets/drawings/walls/stripes.rhai": {
+      "size": 310,
+      "sha256": "5e918ecfb87b82601e4b2ab8d19fa66b4fdbb8eb668849b095b29779e46fe67f"
+    },
+    "assets/drawings/walls/sunrise.rhai": {
+      "size": 484,
+      "sha256": "6c6b0d8d31fe1a49f68d10708de747daa7ee69f503d7a1f6b5b545cf97381afa"
+    },
+    "assets/drawings/walls/zigzag.rhai": {
+      "size": 448,
+      "sha256": "bf1cee27f9274b8014fb30421490e04784a063fc1c034af4ded03459b9cadba2"
+    },
+    "assets/texts/en.json": {
+      "size": 15104,
+      "sha256": "9914751ab19e72e7476ebc342d562af864f26f335bdc8f5952e1c6d67c49d9c5"
+    },
+    "gameplay/balance.json": {
+      "size": 1197,
+      "sha256": "e94ce075af4a22e2b910ada38be4bd9bd90de1ed4810210d76acc9ea80bb9fb1"
+    },
+    "gameplay/blasters.json": {
+      "size": 7689,
+      "sha256": "79c29d32bb50c3559e0fe30649d5e84fb0e31ed6a7df903ae8be0e64fdaed5cb"
+    },
+    "gameplay/finds.json": {
+      "size": 3745,
+      "sha256": "a8221fb68bde0731aa04748e09b22bae7bd2e6bb9e33dee474cefaec0777b501"
+    },
+    "gameplay/levels/campaign.json": {
+      "size": 8872,
+      "sha256": "e26e1f672204bcb1a98642cc0423adbeddfb1a0e19fe32453c2842c947dec912"
+    },
+    "gameplay/levels/haunted_office.json": {
+      "size": 3533,
+      "sha256": "e6c3607e73433ff68efbc8f44934f2f249757a2b21d433cf4365f1a679d84406"
+    },
+    "gameplay/moods.json": {
+      "size": 4951,
+      "sha256": "6824911b3739fe0448beb281d566071f63fb2ec81db19a89239bbe6a6be5b1cb"
+    },
+    "gameplay/rules/room-1.json": {
+      "size": 7085,
+      "sha256": "81f5d3cd67d45c5e4da45511a014869c5f9a81ca2ba6e49bb2548478222b9d8c"
+    },
+    "gameplay/rules/room-2.json": {
+      "size": 12748,
+      "sha256": "3b8d8dc2e65fd2e4fa17acf54d284c9fd0c1b4ae3b194dbcf2c9a398c7341dc6"
+    },
+    "gameplay/rules/room-3.json": {
+      "size": 18171,
+      "sha256": "398a10fc9d04c236a675b8872df1b98914b2cea451dc216888f5aead29acc5b5"
+    },
+    "gameplay/season.json": {
+      "size": 1462,
+      "sha256": "e950a4a3f6679e20c3374631f1d67cef51efd82bd0488fa40c8aebf8ea9b420d"
+    },
+    "gameplay/skins.json": {
+      "size": 1574,
+      "sha256": "c83172800e02a6a4472479e5e3edab216065023af117110682b6cfc62fdc91d3"
+    },
+    "gameplay/styles.json": {
+      "size": 2661,
+      "sha256": "7d117673b639f94de767db71b69e6c426404db73b0ceff8e3a11b14500b2b74d"
+    },
+    "gameplay/wardrobe.json": {
+      "size": 4729,
+      "sha256": "f5b987c2b2428a7d8be30123fd7caed06df2d938658db9e25ab6440fd0b31656"
+    },
+    "gameplay/words.json": {
+      "size": 6504,
+      "sha256": "97481a9f6dd2138464ddcb2ac4b6cb8678eb77af63212b41e8b47bb740c4f694"
+    }
+  }
+}

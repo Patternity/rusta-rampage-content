@@ -1,0 +1,42 @@
+// A stone head that likes music.
+
+let LEAF = rgb(0.14, 0.62, 0.3);
+
+fn draw(g, on, time) {
+    let nod = if on { (time * 5.3).sin() * 0.05 } else { 0.0 };
+    let stone = rgb(0.55, 0.53, 0.6); let light = rgb(0.7, 0.68, 0.74);
+    g.slab(0.0, 21.0, 74.0, 12.0, rgb(0.45, 0.4, 0.5));
+    for part in [[-32.0, -1.0], [30.0, 1.0]] {
+        let x = part[0];
+        let s = part[1];
+        g.line([x, 16.0], [x + s * 5.0, 4.0], 3.0, LEAF);
+        g.line([x, 16.0], [x - s * 3.0, 6.0], 3.0, GREEN);
+    }
+    let g = g.moved(0.0, 14.0).rotated(nod).moved(0.0, -14.0);
+    for part in [[4.0, INK], [0.0, stone]] {
+        let grow = part[0];
+        let c = part[1];
+        g.rect(0.0, -26.0, 50.0 + grow * 2.0, 82.0 + grow * 2.0, c);
+        g.ell(0.0, -66.0, 25.0 + grow, 12.0 + grow, c);
+        g.ell(0.0, 13.0, 30.0 + grow, 9.0 + grow, c);
+    }
+    g.rect(-17.0, -26.0, 9.0, 74.0, light);
+    // Brow, nose, mouth.
+    g.slab(0.0, -46.0, 52.0, 9.0, stone);
+    g.tri([-3.0, -40.0], [3.0, -40.0], [0.0, -10.0], INK);
+    g.tri([-10.0, -10.0], [10.0, -10.0], [0.0, -42.0], light);
+    g.rect(0.0, -9.0, 22.0, 4.0, INK);
+    g.line([-13.0, 3.0], [13.0, 3.0], 4.0, INK);
+    g.line([13.0, 3.0], [17.0, -1.0], 3.5, INK);
+    g.shades(0.0, -35.0, 10.0);
+    // Headphones.
+    g.arc(0.0, -52.0, 33.0, PI, TAU, 9.0, INK);
+    g.arc(0.0, -52.0, 33.0, PI, TAU, 4.5, RED);
+    for s in [-1.0, 1.0] {
+        g.blob(s * 32.0, -40.0, 8.0, 13.0, GOLD);
+        g.ell(s * 32.0, -40.0, 4.0, 8.0, GREEN);
+    }
+    if on {
+        g.tune(46.0, -52.0, time);
+    }
+}

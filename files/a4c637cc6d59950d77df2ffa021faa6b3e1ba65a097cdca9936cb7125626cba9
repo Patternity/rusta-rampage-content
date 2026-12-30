@@ -1,0 +1,19 @@
+fn draw(g, time) {
+    for it0 in [[3.0, INK, INK], [0.0, RED, rgb(0.78, 0.48, 1.0)]] {
+        let grow = it0[0];
+        let left = it0[1];
+        let right = it0[2];
+        g.tri([-15.0 - grow, 11.0], [2.0, 11.0], [-21.0 - grow, -13.0 - grow], left);
+        g.tri([15.0 + grow, 11.0], [-2.0, 11.0], [21.0 + grow, -13.0 - grow], right);
+        g.tri([-10.0 - grow, 11.0], [10.0 + grow, 11.0], [0.0, -20.0 - grow * 2.0], if grow > 0.0 { INK } else { GREEN });
+    }
+    g.rect(0.0, 13.0, 35.0, 10.0, INK);
+    g.rect(0.0, 13.0, 30.0, 5.5, GOLD);
+    for (it77, i) in [[-21.0, -13.0], [0.0, -21.0], [21.0, -13.0]] {
+        let x = it77[0];
+        let y = it77[1];
+        let y = y + (time * 5.0 + i * 2.0).sin();
+        g.circ(x, y, 5.5, INK);
+        g.circ(x, y, 3.5, GOLD);
+    }
+}

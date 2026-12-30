@@ -1,0 +1,16 @@
+fn draw(g, on, time, colors) {
+    let c = colors[2];
+    for i in 0..5 {
+        let x = -26.0 + i * 13.0;
+        let h = 58.0 + 12.0 * (1.0 - (i - 2.0).abs() / 2.0);
+        g.line([x, -30.0], [x, -h], 9.0, INK);
+        g.line([x, -30.0], [x, -h], 5.0, GOLD);
+        g.circ(x, -h, 5.5, hue(time * 0.2 + i * 0.2));
+    }
+    g.cloth(0.0, -20.0, 58.0, 46.0);
+    for x in [-34.0, 34.0] {
+        g.slab(x, 6.0, 10.0, 38.0, GOLD);
+    }
+    g.cloth(0.0, 12.0, 54.0, 20.0);
+    g.heart(0.0, -26.0, 9.0 + (time * 3.0).sin(), c);
+}

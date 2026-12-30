@@ -1,0 +1,17 @@
+// A wobbly film with colors running around its edge.
+fn draw(g, shot) {
+    let r = shot.r;
+    let wobble = sin(shot.time * 11.0 + r * 3.0) * 0.09;
+    let rx = r * (1.0 + wobble);
+    let ry = r * (1.0 - wobble);
+    g.ell(0.0, 0.0, rx, ry, fade(hue(shot.hue), 0.22));
+    let from = [rx, 0.0];
+    for i in 0..12 {
+        let turn = (i + 1) * TAU / 12.0;
+        let to = [cos(turn) * rx, sin(turn) * ry];
+        g.line(from, to, 2.2, blend(hue(shot.hue + i / 12.0), WHITE, 0.45));
+        from = to;
+    }
+    g.ell(-r * 0.35, -r * 0.4, r * 0.28, r * 0.18, WHITE);
+    g.circ(r * 0.4, r * 0.4, r * 0.1, WHITE);
+}

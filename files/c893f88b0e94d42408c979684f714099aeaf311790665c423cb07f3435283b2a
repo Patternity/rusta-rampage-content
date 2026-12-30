@@ -1,0 +1,18 @@
+let WOOD = rgb(0.55, 0.33, 0.18);
+
+fn draw(g, on, time, colors) {
+    let a = colors[0];
+    let open = if on { 13.0 } else { 0.0 };
+    if on {
+        for (x, i) in [-15.0, 2.0, 17.0] {
+            g.line([x, 0.0], [x, -19.0], 11.0, INK);
+            g.line([x, 0.0], [x, -19.0], 7.0, colors[i % 3]);
+            g.line([x, -19.0], [x + 7.0, -20.0], 7.0, colors[i % 3]);
+        }
+    }
+    g.slab(0.0, -10.0 - open, 64.0, 16.0, blend(WOOD, a, 0.3));
+    g.slab(0.0, 12.0, 64.0, 28.0, WOOD);
+    for x in [-24.0, 24.0] { g.rect(x, 12.0, 7.0, 28.0, GOLD); }
+    g.blob(0.0, 4.0, 6.0, 7.0, GOLD);
+    g.circ(0.0, 4.0, 2.0, INK);
+}

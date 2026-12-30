@@ -1,0 +1,5 @@
+fn draw(g, shot) {
+    let r = shot.r;
+    g.line([-r * 9.0, 0.0], [0.0, 0.0], r * 1.5, fade(hue(shot.hue), 0.5));
+    g.line([-r * 6.0, 0.0], [r, 0.0], r * 0.7, WHITE);
+}

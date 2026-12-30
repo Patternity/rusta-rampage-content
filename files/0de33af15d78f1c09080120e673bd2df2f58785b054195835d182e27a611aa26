@@ -1,0 +1,39 @@
+// The room is the record. The mat is not the label, but close.
+let BASE = rgb(0.12, 0.09, 0.14);
+
+fn tile(g, x, y, w, h, c) { g.rect(x + w / 2, y + h / 2, w, h, c); }
+
+fn draw(g, w, h) {
+    tile(g, 0, 0, w, h, blend(BASE, RED, 0.12));
+    let y = h * 0.46;
+    let most = min(w * 0.49, h * 0.5) - 4;
+    let small = 0.92;
+    let r = most;
+    g.circ(w / 2, y, most, BASE);
+    let n = 0;
+    while r > 120 {
+        // Every few grooves the next song begins.
+        g.arc(w / 2, y, r, 0, TAU, if n % 6 == 5 { 4.5 } else { 1.6 }, fade(CREAM, if n % 6 == 5 { 0.2 } else { 0.09 }));
+        r -= 12;
+        n += 1;
+    }
+    let label = min(112.0, most * 0.34);
+    for c in [[1.0, RED], [0.84, GOLD], [0.68, GREEN], [0.52, blend(BASE, RED, 0.35)]] { g.circ(w / 2, y, label * c[0], blend(c[1], BASE, 0.35)); }
+    // Notes in the corners, where the needle never comes.
+    for c in [[0.07, 0.12], [0.93, 0.12], [0.07, 0.86], [0.93, 0.86]] {
+        let t = g.moved(w * c[0], h * c[1]);
+        let gold = fade(GOLD, 0.5);
+        t.ell(-9, 12, 8, 6, gold); t.ell(13, 8, 8, 6, gold);
+        t.line([-2, 12], [-2, -16], 3, gold); t.line([20, 8], [20, -20], 3, gold); t.line([-2, -16], [20, -20], 6, gold);
+    }
+}
+
+fn live(g, w, h, time) {
+    // Light that slides over the grooves.
+    let y = h * 0.46;
+    let most = min(w * 0.49, h * 0.5) - 4;
+    for s in [0, 1] {
+        let a = time * 0.35 + s * PI;
+        for n in 0..4 { g.arc(w / 2, y, most * (0.52 + n * 0.12), a + n * 0.05, a + 0.5 - n * 0.05, most * 0.09, fade(CREAM, 0.045)); }
+    }
+}

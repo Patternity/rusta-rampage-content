@@ -1,0 +1,15 @@
+let DARK = rgb(0.2, 0.13, 0.24);
+
+fn bulb(i, time) {
+    let x = -70.0 + i * 17.5;
+    [x, -8.0 + 16.0 * (1.0 - (x / 70.0).powi(2)) + sin(time + i)]
+}
+
+fn draw(g, on, time, colors, own) {
+    for i in 0..8 { g.line(bulb(i, time), bulb(i + 1, time), 3, INK); }
+    for i in 0..9 {
+        let at = bulb(i, time);
+        let lit = on && ((time * 2.0).to_int() + i) % 3 != 0;
+        g.blob(at[0], at[1] + 8.0, 5, 7, if lit { hue(own.hues[0] + i * 0.11) } else { DARK });
+    }
+}

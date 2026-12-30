@@ -1,0 +1,14 @@
+fn draw(g, on, time, colors) {
+    let lift = if on { -7.0 + sin(time * 1.7) * 4.0 } else { 0.0 };
+    g.rect(0, 6, 146, 88, fade(INK, 0.4));
+    let g = g.moved(0, lift);
+    g.cloth(0, 0, 144, 86);
+    g.cloth(0, 0, 96, 48);
+    g.flower(0, 0, 17, INK, time * 0.3);
+    g.flower(0, 0, 14, GOLD, time * 0.3);
+    for x in [-1, 1] {
+        for i in 0..8 {
+            g.line([x * 75, -38 + i * 11], [x * (84.0 + sin(time * 3.0 + i) * 2.0), -38 + i * 11], 3, GOLD);
+        }
+    }
+}
