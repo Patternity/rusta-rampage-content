@@ -1,0 +1,26 @@
+// Six of them in a bowl.
+let PEEL = rgb(1.0, 0.56, 0.1);
+let BOWL = rgb(0.24, 0.42, 0.85);
+
+fn mandarin(g, x, y, turn) {
+    let m = g.moved(x, y).rotated(turn);
+    m.blob(0, 0, 11.5, 10.5, PEEL);
+    m.ell(-4, -4, 3.5, 2.2, fade(WHITE, 0.55));
+    m.ell(1, -8.5, 2.4, 1.4, rgb(0.2, 0.55, 0.25));
+}
+
+fn draw(g, on, time) {
+    // Touched, the top one hops.
+    let hop = if on { (time * 6.0).sin().abs() * 7.0 } else { 0.0 };
+    mandarin(g, -22, -3, -0.4);
+    mandarin(g, 22, -3, 0.5);
+    mandarin(g, 0, -5, 0.1);
+    mandarin(g, -11, -17, -0.2);
+    mandarin(g, 12, -17, 0.3);
+    mandarin(g, 0, -31 - hop, (time * 0.8).sin() * 0.12);
+    g.tri([14, -29], [30, -40], [25, -24], rgb(0.2, 0.62, 0.3));
+    g.slab(0, 28, 30, 6, BOWL);
+    g.slab(0, 15, 60, 18, BOWL);
+    g.rect(0, 9, 60, 3.5, CREAM);
+    for i in 0..5 { g.circ(-24 + i * 12, 18, 2.6, GOLD); }
+}
