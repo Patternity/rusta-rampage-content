@@ -1,0 +1,40 @@
+// It moved in for the winter and brought its own scarf.
+let SNOW = rgb(0.95, 0.97, 1.0);
+let COLD = rgb(0.72, 0.82, 0.95);
+let WOOD = rgb(0.45, 0.28, 0.16);
+let CARROT = rgb(1.0, 0.52, 0.12);
+
+fn draw(g, on, time) {
+    let wave = if on { (time * 6.0).sin() * 0.35 } else { 0.0 };
+    let left = g.moved(-20, -14).rotated(-0.5 + wave);
+    left.limb([0, 0], [-24, -12], 3, WOOD);
+    left.limb([-17, -8], [-20, -19], 2.4, WOOD);
+    let right = g.moved(20, -14).rotated(0.25);
+    right.limb([0, 0], [24, -6], 3, WOOD);
+    right.limb([17, -4], [23, 5], 2.4, WOOD);
+    g.blob(0, 12, 28, 19, SNOW);
+    g.ell(6, 20, 19, 8, fade(COLD, 0.7));
+    g.blob(0, -13, 21, 17, SNOW);
+    g.ell(5, -5, 13, 7, fade(COLD, 0.7));
+    for y in [-14, -5, 9] { g.circ(0, y, 2.7, INK); }
+    let head = g.moved(0, -40).rotated((time * 1.3).sin() * 0.05);
+    head.blob(0, 0, 17, 15, SNOW);
+    head.circ(-6, -5, 2.6, INK);
+    head.circ(6, -5, 2.6, INK);
+    for i in 0..5 { let a = 0.5 + i * 0.53; head.circ(a.cos() * 8, -1 + a.sin() * 7.5, 1.3, INK); }
+    head.tri([-2, -4], [-1, 3], [21, 0.5], INK);
+    head.tri([-0.5, -2.4], [0, 1.6], [17, 0.2], CARROT);
+    // The scarf, one end flying.
+    g.slab(0, -24, 34, 8, GREEN);
+    g.rect(0, -26.5, 34, 3, RED);
+    g.rect(0, -23.8, 34, 2.8, GOLD);
+    let tail = g.moved(13, -20).rotated(-0.15 + (time * 2.0).sin() * 0.08);
+    tail.slab(0, 9, 9, 18, GREEN);
+    tail.rect(0, 3, 9, 6, RED);
+    tail.rect(0, 9, 9, 6, GOLD);
+    // The bucket.
+    head.slab(0, -13, 34, 4, GREY);
+    head.slab(0, -22, 23, 16, GREY);
+    head.rect(-7, -22, 3, 12, fade(WHITE, 0.45));
+}
+let GREY = rgb(0.5, 0.54, 0.66);

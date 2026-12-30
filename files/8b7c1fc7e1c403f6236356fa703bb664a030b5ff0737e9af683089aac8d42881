@@ -1,0 +1,47 @@
+// A figure of Santa Claus. The belly is real, the rest is painted.
+let SUIT = rgb(0.88, 0.16, 0.2);
+let FUR = rgb(0.98, 0.97, 0.95);
+let SKIN = rgb(1.0, 0.8, 0.68);
+let SACK = rgb(0.62, 0.42, 0.24);
+
+fn draw(g, on, time) {
+    g.slab(5, 25, 76, 8, rgb(0.35, 0.6, 0.38));
+    // The sack does not close any more.
+    g.blob(26, 2, 16, 19, SACK);
+    g.slab(23, -19, 11, 11, SKYBLUE);
+    g.rect(23, -19, 2.6, 11, GOLD);
+    g.slab(33, -15, 8, 8, GREEN);
+    g.slab(26, -11, 24, 6, SACK);
+    // Boots, legs, and a belly that laughs along.
+    for s in [-1, 1] { g.limb([s * 9, 8], [s * 9, 15], 9, SUIT); g.slab(s * 11, 18, 15, 7, rgb(0.2, 0.16, 0.24)); }
+    let laugh = if on { (time * 14.0).sin() * 1.3 } else { 0.0 };
+    g.blob(0, -4 + laugh * 0.4, 23 + laugh, 18, SUIT);
+    g.rect(0, -10, 7, 20, FUR);
+    g.slab(0, 1, 44, 6, rgb(0.2, 0.16, 0.24));
+    g.slab(0, 1, 9, 8, GOLD);
+    g.limb([17, -14], [24, -5], 9, SUIT);
+    g.blob(25, -4, 5, 5, GREEN);
+    let arm = g.moved(-17, -15).rotated(if on { (time * 5.0).sin() * 0.25 } else { 0.0 });
+    arm.limb([0, 0], [-13, -12], 9, SUIT);
+    arm.line([-10, -10], [-13, -13], 10, FUR);
+    arm.blob(-17, -16, 5, 5, GREEN);
+    // Face, beard and the cap that never stays up.
+    g.blob(0, -34, 15, 14, SKIN);
+    g.blob(0, -23, 14, 10, FUR);
+    g.ell(-10, -28, 5, 6, FUR);
+    g.ell(10, -28, 5, 6, FUR);
+    g.circ(-5, -37, 2, INK);
+    g.circ(5, -37, 2, INK);
+    g.ell(-9, -32.5, 3.2, 2.2, fade(RED, 0.45));
+    g.ell(9, -32.5, 3.2, 2.2, fade(RED, 0.45));
+    g.arc(0, -26, 4.5, 0.2, PI - 0.2, 2, INK);
+    g.ell(-4.5, -29, 5.5, 2.8, WHITE);
+    g.ell(4.5, -29, 5.5, 2.8, WHITE);
+    g.circ(0, -33, 2.9, blend(SKIN, RED, 0.4));
+    g.tri([-17, -46], [16, -46], [9, -73], INK);
+    g.limb([7, -62], [20, -54], 7, SUIT);
+    g.tri([-13, -48], [13, -48], [8, -68], SUIT);
+    g.slab(0, -48, 33, 7, FUR);
+    let bob = (time * 2.2).sin() * 1.2;
+    g.blob(22, -50 + bob, 5.5, 5.5, FUR);
+}

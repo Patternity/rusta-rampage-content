@@ -1,0 +1,41 @@
+// An old receiver. The dial glows and the needle looks for something while it plays.
+let WOOD = rgb(0.62, 0.32, 0.16);
+let DARK = rgb(0.24, 0.13, 0.12);
+let CLOTH = rgb(0.86, 0.68, 0.42);
+
+fn draw(g, on, time) {
+    let beat = if on { (1.0 - (time * 1.333).fract()).powi(2) } else { 0.0 };
+    // The antenna sways a little.
+    let rod = g.moved(24, -28).rotated(0.45 + if on { (time * 2.0).sin() * 0.04 } else { 0.0 });
+    rod.limb([0, 0], [0, -40], 2.4, GREY);
+    rod.circ(0, -41, 3.6, RED);
+    // The handle and the box.
+    g.limb([-22, -28], [-22, -38], 3, DARK);
+    g.limb([10, -28], [10, -38], 3, DARK);
+    g.limb([-22, -38], [10, -38], 4, DARK);
+    g.slab(0, 0, 84, 56, WOOD);
+    g.rect(0, -24, 84, 3, RED);
+    g.rect(0, -21, 84, 3, GOLD);
+    g.rect(0, -18, 84, 3, GREEN);
+    // The loudspeaker behind its cloth.
+    g.circ(-19, 6, 19.5, DARK);
+    g.circ(-19, 6, 17 + beat * 1.5, CLOTH);
+    for i in 0..5 { g.rect(-19, -4 + i * 5, 26 - (i - 2).abs() * 4, 1.6, fade(DARK, 0.6)); }
+    g.circ(-19, 6, 4 + beat * 2, DARK);
+    // The scale and its needle.
+    let glow = if on { rgb(1.0, 0.86, 0.45) } else { rgb(0.45, 0.42, 0.4) };
+    g.rect(21, -5, 34, 16, DARK);
+    g.rect(21, -5, 30, 12, glow);
+    for i in 0..6 { g.rect(9 + i * 4.8, -8, 1.2, 4, DARK); }
+    let at = if on { 21 + (time * 0.5).sin() * 9 } else { 11 };
+    g.rect(at, -5, 2, 12, RED);
+    // Two knobs.
+    g.circ(12, 15, 7, INK);
+    g.circ(12, 15, 5, GOLD);
+    g.circ(31, 15, 7, INK);
+    g.circ(31, 15, 5, if on { GREEN } else { GREY });
+    g.slab(-28, 30, 12, 5, DARK);
+    g.slab(28, 30, 12, 5, DARK);
+    if on { g.tune(-10, -46, time); }
+}
+let GREY = rgb(0.62, 0.64, 0.72);

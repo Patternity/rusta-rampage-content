@@ -1,0 +1,40 @@
+// A figure of Ded Moroz: a long blue coat, a staff, and all the time in the world.
+let COAT = rgb(0.16, 0.36, 0.82);
+let FUR = rgb(0.96, 0.97, 1.0);
+let ICE = rgb(0.6, 0.88, 1.0);
+let SKIN = rgb(1.0, 0.8, 0.68);
+
+fn draw(g, on, time) {
+    g.slab(3, 25, 68, 8, rgb(0.62, 0.72, 0.85));
+    // The staff has a snowflake on top, that shines when somebody asks for it.
+    g.limb([28, 20], [28, -50], 3.4, rgb(0.82, 0.88, 0.96));
+    let flake = g.moved(28, -58).rotated(time * 0.5);
+    if on { flake.circ(0, 0, 19 + (time * 3.0).sin() * 2, fade(ICE, 0.35)); }
+    for i in 0..3 { flake.rotated(i * PI / 3).line([-10, 0], [10, 0], 6, INK); }
+    for i in 0..3 { flake.rotated(i * PI / 3).line([-10, 0], [10, 0], 2.8, ICE); }
+    // The coat reaches the floor.
+    g.tri([-28, 21], [28, 21], [0, -66], INK);
+    g.slab(0, 4, 36, 32, COAT);
+    g.tri([-24.5, 18], [24.5, 18], [0, -56], COAT);
+    g.slab(0, 17, 49, 7, FUR);
+    g.rect(0, 0, 7, 28, FUR);
+    for y in [2, 9] { for x in [-13, 13] { g.circ(x, y, 1.8, ICE); } }
+    g.limb([-13, -17], [-22, 0], 10, COAT);
+    g.blob(-23, 4, 5.5, 5.5, RED);
+    g.limb([13, -17], [25, -6], 10, COAT);
+    g.blob(28, -5, 5.5, 5.5, RED);
+    // Face, hat and the beard over everything.
+    g.blob(0, -34, 14, 13, SKIN);
+    g.blob(0, -14, 12, 17, FUR);
+    g.ell(0, -27, 12, 6, FUR);
+    g.circ(-5, -36.5, 2.1, INK);
+    g.circ(5, -36.5, 2.1, INK);
+    g.ell(-8, -31.5, 3, 2, fade(RED, 0.4));
+    g.ell(8, -31.5, 3, 2, fade(RED, 0.4));
+    g.ell(-4.5, -28, 5.5, 2.8, WHITE);
+    g.ell(4.5, -28, 5.5, 2.8, WHITE);
+    g.circ(0, -31.5, 2.7, blend(SKIN, RED, 0.35));
+    g.blob(0, -55, 13, 11, COAT);
+    g.slab(0, -47, 32, 7, FUR);
+    g.circ(0, -58, 2.4, ICE);
+}

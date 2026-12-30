@@ -1,0 +1,33 @@
+// A small fir in a pot, dressed up with everything there was.
+let LEAF = rgb(0.13, 0.56, 0.29);
+let SHADE = rgb(0.09, 0.43, 0.24);
+let WOOD = rgb(0.55, 0.33, 0.18);
+
+fn draw(g, on, time) {
+    g.slab(0, 6, 9, 12, WOOD);
+    g.slab(0, 19, 32, 18, RED);
+    g.slab(0, 11, 38, 6, GOLD);
+    for i in 0..3 {
+        let y = 4 - i * 20;
+        let w = 36 - i * 8;
+        g.tri([-w - 5, y + 3], [w + 5, y + 3], [0, y - 37], INK);
+        g.tri([-w, y], [w, y], [0, y - 31], LEAF);
+        g.tri([w * 0.15, y], [w, y], [0, y - 31], SHADE);
+    }
+    // Baubles, and lights that take turns.
+    for bauble in [[-20, -5, 0], [2, -8, 1], [21, -4, 2], [-13, -26, 2], [11, -25, 0], [-3, -45, 1]] {
+        let color = [RED, GOLD, SKYBLUE][bauble[2]];
+        let lit = on && ((time * 2.0).to_int() + bauble[2]) % 3 == 0;
+        if lit { g.circ(bauble[0], bauble[1], 9, fade(color, 0.4)); }
+        g.circ(bauble[0], bauble[1], 5.4, INK);
+        g.circ(bauble[0], bauble[1], 3.8, if lit { blend(color, WHITE, 0.45) } else { color });
+    }
+    let star = g.moved(0, -70).rotated((time * 1.2).sin() * 0.12);
+    for ring in [[14.0, INK], [10.0, GOLD]] {
+        for i in 0..5 {
+            let ray = star.rotated(i * TAU / 5);
+            ray.tri([-ring[0] * 0.42, 0], [ring[0] * 0.42, 0], [0, -ring[0]], ring[1]);
+        }
+    }
+    star.circ(0, 0, 4.4, GOLD);
+}
