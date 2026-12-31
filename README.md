@@ -1,6 +1,6 @@
 # Rusta Rampage content
 
-Signed content packs for [Rusta Rampage: Bad Vibes Must Die](https://patternity.dev/rusta-rampage-promo/).
+Signed content packs for [Rusta Rampage: Bad Vibes Must Chill](https://patternity.dev/rusta-rampage-promo/).
 The game downloads them by itself; there is nothing to install here.
 
 Every pack is signed, and the game ignores anything changed by hand. Public key:
