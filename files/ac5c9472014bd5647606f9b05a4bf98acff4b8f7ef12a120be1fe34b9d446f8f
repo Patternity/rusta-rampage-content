@@ -1,0 +1,12 @@
+fn draw(g, luck) {
+    g.ell(8.0, 44.0, 56.0, 10.0, fade(INK, 0.3));
+    g.limb([0.0, 44.0], [0.0, -30.0], 6.0, CREAM);
+    g.circ(0.0, -4.0, 58.0, INK);
+    let paint = [RED, GOLD, GREEN, CREAM];
+    for n in 0..8 {
+        let from = n * TAU / 8.0;
+        let to = from + TAU / 8.0;
+        g.tri([0.0, -4.0], [cos(from) * 52.0, sin(from) * 52.0 - 4.0], [cos(to) * 52.0, sin(to) * 52.0 - 4.0], paint[(n + luck) % 4]);
+    }
+    g.circ(0.0, -4.0, 6.0, INK);
+}

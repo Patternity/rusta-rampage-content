@@ -1,0 +1,13 @@
+fn live(g, place) {
+    let pink = if place.luck % 2 == 0 { rgb(1.0, 0.66, 0.8) } else { rgb(0.98, 0.8, 0.88) };
+    let wind = sin(place.time * 0.8 + place.luck) * 2.5;
+    g.ell(6.0, 56.0, 36.0, 8.0, fade(INK, 0.3));
+    g.limb([4.0, 54.0], [-4.0, 14.0], 13.0, rgb(0.38, 0.24, 0.26));
+    g.limb([-4.0, 20.0], [22.0, -6.0], 8.0, rgb(0.38, 0.24, 0.26));
+    let crown = [[-28.0, -8.0, 24.0], [28.0, -14.0, 24.0], [-2.0, -34.0, 28.0], [2.0, -4.0, 20.0]];
+    for c in crown { g.circ(c[0] + wind, c[1], c[2] + 5.0, INK); }
+    for c in crown { g.circ(c[0] + wind, c[1], c[2], pink); }
+    for f in [[-30.0, -14.0], [24.0, -20.0], [-4.0, -44.0], [4.0, -8.0]] { g.flower(f[0] + wind, f[1], 9.0, WHITE, wind * 0.1); }
+    let fall = fract(place.time * 0.13 + place.luck * 0.37);
+    g.moved(30.0 + sin(fall * 8.0) * 14.0, 0.0 + fall * 56.0).rotated(fall * 7.0).ell(0.0, 0.0, 5.0, 3.0, pink);
+}

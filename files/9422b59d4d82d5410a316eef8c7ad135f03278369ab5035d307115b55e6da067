@@ -1,0 +1,7 @@
+fn draw(g, luck) {
+    for n in 0..2 {
+        let p = g.moved(noise(luck + n * n * 3, n) * 60.0 - 30.0, noise(luck + n * n * 3, n + 2) * 50.0 - 25.0).rotated(noise(luck + n * n * 3, n + 4) * 6.0);
+        p.rect(0.0, 0.0, 24.0, 32.0, fade(CREAM, 0.32));
+        for y in [-9.0, -2.0, 5.0] { p.line([-7.0, y], [7.0 - y * 0.3, y], 2.0, fade(INK, 0.4)); }
+    }
+}

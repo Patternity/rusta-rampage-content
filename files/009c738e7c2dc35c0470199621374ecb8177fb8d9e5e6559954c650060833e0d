@@ -1,0 +1,16 @@
+fn live(g, place) {
+    let g = g.moved(0.0, sin(place.time * 0.7 + place.luck) * 5.0);
+    let skin = [rgb(0.9, 0.5, 0.3), rgb(0.35, 0.7, 0.85), rgb(0.75, 0.45, 0.9)][place.luck % 3];
+    g.circ(0.0, 0.0, 41.0, INK);
+    g.circ(0.0, 0.0, 36.0, skin);
+    g.line([-26.0, -12.0], [18.0, -16.0], 8.0, blend(skin, CREAM, 0.35));
+    g.line([-20.0, 14.0], [26.0, 9.0], 7.0, blend(skin, INK, 0.25));
+    g.arc(0.0, 0.0, 28.0, 3.4, 4.6, 5.0, fade(WHITE, 0.6));
+    let ring = g.rotated(-0.3);
+    ring.line([-68.0, 0.0], [-34.0, 5.0], 13.0, INK);
+    ring.line([68.0, 0.0], [34.0, 5.0], 13.0, INK);
+    ring.line([-34.0, 5.0], [34.0, 5.0], 13.0, INK);
+    ring.line([-67.0, 0.0], [-34.0, 5.0], 6.0, GOLD);
+    ring.line([67.0, 0.0], [34.0, 5.0], 6.0, GOLD);
+    ring.line([-34.0, 5.0], [34.0, 5.0], 6.0, GOLD);
+}

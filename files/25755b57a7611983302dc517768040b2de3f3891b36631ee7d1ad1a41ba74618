@@ -1,0 +1,8 @@
+fn draw(g, luck) {
+    for n in 0..3 {
+        let x = noise(luck + n * n * 3, n) * 40.0 - 20.0;
+        let y = n * 14.0 - 14.0;
+        g.arc(x, y + 30.0, 40.0, -2.2, -0.95, 3.5, fade(CREAM, 0.22));
+    }
+    for n in 0..4 { g.circ(noise(luck + n * n * 3, n + 3) * 100.0 - 50.0, noise(luck + n * n * 3, n + 7) * 60.0 - 30.0, 3.0, fade(INK, 0.25)); }
+}

@@ -1,0 +1,6 @@
+fn draw(g, luck) {
+    let paint = [RED, GOLD, GREEN];
+    for n in 0..7 {
+        g.moved(noise(luck + n * n * 3, n) * 110.0 - 55.0, noise(luck + n * n * 3, n + 7) * 80.0 - 40.0).rotated(noise(luck + n * n * 3, n + 14) * 6.0).rect(0.0, 0.0, 9.0, 5.0, fade(paint[n % 3], 0.4));
+    }
+}

@@ -1,0 +1,11 @@
+let WOOD = rgb(0.68, 0.42, 0.22);
+
+fn draw(g, luck) {
+    g.ell(4.0, 44.0, 74.0, 9.0, fade(INK, 0.3));
+    for x in [-48.0, 48.0] { g.limb([x, 0.0], [x, 40.0], 8.0, rgb(0.3, 0.3, 0.4)); }
+    g.slab(0.0, -24.0, 132.0, 12.0, WOOD);
+    g.slab(0.0, -6.0, 132.0, 12.0, WOOD);
+    g.slab(0.0, 16.0, 140.0, 14.0, blend(WOOD, CREAM, 0.15));
+    // Somebody left a cup.
+    if luck % 2 == 0 { g.slab(36.0, 2.0, 13.0, 17.0, CREAM); g.rect(36.0, 3.0, 13.0, 6.0, GREEN); }
+}

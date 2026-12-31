@@ -1,0 +1,6 @@
+fn draw(g, luck) {
+    let r = 20.0 + noise(luck, 1) * 18.0;
+    g.ell(0.0, 0.0, r * 1.25, r * 0.85, fade(INK, 0.3));
+    g.arc(0.0, 0.0, r, 0.4, 2.7, 4.0, fade(CREAM, 0.22));
+    g.circ(r * 1.6, r * 0.7, 6.0, fade(INK, 0.3));
+}

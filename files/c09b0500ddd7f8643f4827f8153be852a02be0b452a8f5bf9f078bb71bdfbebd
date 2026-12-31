@@ -1,0 +1,15 @@
+let BOX = rgb(0.2, 0.13, 0.24);
+let RIM = rgb(0.4, 0.3, 0.45);
+
+fn draw(g, luck) {
+    g.slab(0.0, 0.0, 150.0, 74.0, BOX);
+    for side in [-37.0, 37.0] { g.circ(side, 0.0, 30.0, INK); }
+}
+
+fn live(g, place) {
+    // Breathes with the bass.
+    for side in [-37.0, 37.0] {
+        g.circ(side, 0.0, 22.0 + place.beat * 6.0, RIM);
+        g.circ(side, 0.0, 8.0 + place.beat * 4.0, GOLD);
+    }
+}

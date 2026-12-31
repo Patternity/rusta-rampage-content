@@ -1,0 +1,10 @@
+let STONE = rgb(0.6, 0.48, 0.42);
+
+fn draw(g, luck) {
+    g.ell(4.0, 40.0, 76.0, 12.0, fade(INK, 0.3));
+    g.blob(-34.0, 18.0, 36.0, 28.0, STONE);
+    g.blob(36.0, 22.0, 32.0, 23.0, blend(STONE, INK, 0.12));
+    g.blob(2.0, -2.0, 34.0, 34.0, blend(STONE, CREAM, 0.15));
+    g.arc(2.0, -2.0, 24.0, 3.5, 4.9, 5.0, fade(CREAM, 0.5));
+    if luck % 2 == 0 { g.smiley(4.0, 2.0, 13.0, blend(STONE, CREAM, 0.4)); }
+}

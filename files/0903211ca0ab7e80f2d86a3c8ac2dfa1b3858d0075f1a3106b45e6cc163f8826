@@ -1,0 +1,13 @@
+let LEAF = rgb(0.1, 0.52, 0.28);
+let RIB = rgb(0.4, 0.8, 0.36);
+
+fn live(g, place) {
+    for n in 0..5 {
+        let way = -2.7 + n * 0.55 + sin(place.time * 0.9 + n + place.luck) * 0.05;
+        let leaf = g.moved(0.0, 48.0).rotated(way);
+        let long = if n == 2 { 54.0 } else { 46.0 };
+        leaf.ell(long, 0.0, long, 21.0, INK);
+        leaf.ell(long, 0.0, long - 5.0, 16.0, if n % 2 == 0 { LEAF } else { blend(LEAF, INK, 0.2) });
+        leaf.line([8.0, 0.0], [long * 1.8, 0.0], 3.0, RIB);
+    }
+}

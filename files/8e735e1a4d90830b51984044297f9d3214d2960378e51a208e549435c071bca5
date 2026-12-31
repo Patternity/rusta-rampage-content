@@ -1,0 +1,9 @@
+fn live(g, place) {
+    for n in 0..7 {
+        let x = -48.0 + n * 16.0;
+        let high = 52.0 + noise(place.luck, n) * 44.0;
+        let top = x + sin(place.time * 1.1 + n * 0.7 + place.luck) * 6.0;
+        g.limb([x, 48.0], [top, 48.0 - high], 5.0, rgb(0.42, 0.6, 0.22));
+        if n % 2 == 0 { g.limb([top, 48.0 - high], [top, 28.0 - high], 11.0, rgb(0.5, 0.3, 0.17)); }
+    }
+}

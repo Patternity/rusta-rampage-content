@@ -1,0 +1,15 @@
+fn draw(g, luck) {
+    g.slab(0.0, 0.0, 146.0, 66.0, rgb(0.12, 0.08, 0.2));
+    g.limb([-50.0, 36.0], [-50.0, 52.0], 7.0, rgb(0.35, 0.38, 0.5));
+    g.limb([50.0, 36.0], [50.0, 52.0], 7.0, rgb(0.35, 0.38, 0.5));
+}
+
+fn live(g, place) {
+    let words = ["CHILL", "OPEN", "GOOD VIBES", "NO MONDAYS"][place.luck % 4];
+    let light = hue(place.luck * 0.21 + 0.45);
+    let on = 0.65 + 0.35 * place.beat;
+    for s in [[-66.0, -26.0, 66.0, -26.0], [66.0, -26.0, 66.0, 26.0], [66.0, 26.0, -66.0, 26.0], [-66.0, 26.0, -66.0, -26.0]] {
+        g.line([s[0], s[1]], [s[2], s[3]], 4.0, blend(INK, light, on));
+    }
+    g.banner(words, 0.0, 0.0, 26.0, 116.0, blend(light, WHITE, 0.55));
+}

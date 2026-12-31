@@ -1,0 +1,4 @@
+fn draw(g, luck) {
+    let g = g.rotated(if luck % 2 == 0 { 0.0 } else { PI / 2.0 });
+    for n in 0..3 { g.rect(n * 44.0 - 44.0, 0.0, 28.0, 7.0, fade(CREAM, 0.26)); }
+}

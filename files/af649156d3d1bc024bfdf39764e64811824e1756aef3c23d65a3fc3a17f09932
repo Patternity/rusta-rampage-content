@@ -1,0 +1,18 @@
+let NEEDLES = rgb(0.1, 0.44, 0.3);
+
+fn live(g, place) {
+    let wind = sin(place.time * 1.1 + place.luck) * 3.0;
+    g.limb([0.0, 58.0], [0.0, 30.0], 14.0, rgb(0.45, 0.28, 0.16));
+    for part in [[6.0, INK], [0.0, NEEDLES]] {
+        let m = part[0];
+        for tier in [[38.0, 48.0, 48.0], [12.0, 38.0, 44.0], [-14.0, 27.0, 42.0]] {
+            let y = tier[0];
+            g.tri([-tier[1] - m, y + m * 0.6], [tier[1] + m, y + m * 0.6], [wind, y - tier[2] - m * 1.4], part[1]);
+        }
+    }
+    // Snow stays on the branches.
+    for tier in [[38.0, 48.0], [12.0, 38.0], [-14.0, 27.0]] {
+        g.line([-tier[1] + 8.0, tier[0] - 4.0], [-tier[1] * 0.3, tier[0] - 7.0], 7.0, WHITE);
+        g.line([tier[1] * 0.2, tier[0] - 6.0], [tier[1] - 14.0, tier[0] - 4.0], 7.0, WHITE);
+    }
+}

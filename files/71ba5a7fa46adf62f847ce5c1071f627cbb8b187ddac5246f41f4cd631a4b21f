@@ -1,0 +1,5 @@
+fn draw(g, luck) {
+    let c = fade(WHITE, 0.2);
+    for n in 0..3 { g.ell(noise(luck + n * n * 3, n) * 70.0 - 35.0, noise(luck + n * n * 3, n + 3) * 40.0 - 20.0, 26.0 + noise(luck + n * n * 3, n + 6) * 20.0, 13.0, c); }
+    for n in 0..3 { g.line([(n - 1) * 24.0, 24.0 + n % 2 * 8.0], [(n - 1) * 24.0 + 6.0, 24.0 + n % 2 * 8.0], 7.0, fade(INK, 0.18)); }
+}

@@ -1,0 +1,17 @@
+let STONE = rgb(0.45, 0.52, 0.45);
+
+fn draw(g, luck) {
+    g.ell(6.0, 46.0, 54.0, 10.0, fade(INK, 0.3));
+    g.slab(0.0, 0.0, 84.0, 88.0, STONE);
+    g.rect(0.0, -36.0, 84.0, 12.0, blend(STONE, INK, 0.3));
+    for x in [-20.0, 20.0] { g.slab(x, -14.0, 24.0, 16.0, CREAM); }
+    g.slab(0.0, 4.0, 14.0, 26.0, blend(STONE, CREAM, 0.2));
+    g.slab(0.0, 30.0, 52.0, 12.0, INK);
+    g.ell(-34.0, 40.0, 14.0, 7.0, GREEN);
+    g.ell(30.0, -42.0, 16.0, 6.0, GREEN);
+}
+
+fn live(g, place) {
+    let look = sin(place.time * 0.6 + place.luck) * 5.0;
+    for x in [-20.0, 20.0] { g.circ(x + look, -14.0, 6.0, INK); }
+}

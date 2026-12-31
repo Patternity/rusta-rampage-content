@@ -1,0 +1,12 @@
+fn live(g, place) {
+    for n in 0..4 {
+        let from = [-33.0 + n * 22.0, 52.0];
+        for k in 1..6 {
+            let to = [-33.0 + n * 22.0 + sin(place.time * 1.2 + k * 0.9 + n + place.luck) * k * 2.6, 52.0 - k * (15.0 + n % 2 * 5.0)];
+            g.limb(from, to, 10.0 - k, if n % 2 == 0 { rgb(0.15, 0.62, 0.42) } else { rgb(0.4, 0.7, 0.25) });
+            from = to;
+        }
+    }
+    let up = fract(place.time * 0.25 + place.luck * 0.3);
+    g.arc(20.0 + sin(up * 9.0) * 5.0, 30.0 - up * 90.0, 6.0, 0.0, TAU, 2.5, fade(CREAM, 0.8 * (1.0 - up)));
+}

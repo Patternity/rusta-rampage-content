@@ -1,0 +1,10 @@
+fn live(g, place) {
+    for n in 0..5 {
+        let way = -2.5 + n * 0.46 + sin(place.time * 0.8 + n + place.luck) * 0.04;
+        let leaf = g.moved(0.0, 18.0).rotated(way);
+        leaf.ell(34.0, 0.0, 36.0, 13.0, INK);
+        leaf.ell(34.0, 0.0, 31.0, 8.0, if n % 2 == 0 { rgb(0.2, 0.65, 0.35) } else { rgb(0.14, 0.52, 0.3) });
+    }
+    g.slab(0.0, 36.0, 46.0, 36.0, rgb(0.8, 0.42, 0.28));
+    g.slab(0.0, 20.0, 54.0, 11.0, rgb(0.88, 0.5, 0.34));
+}

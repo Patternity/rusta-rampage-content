@@ -1,0 +1,12 @@
+fn live(g, place) {
+    let leaf = [rgb(0.9, 0.42, 0.14), rgb(0.95, 0.68, 0.18), rgb(0.78, 0.22, 0.2)][place.luck % 3];
+    let wind = sin(place.time * 0.9 + place.luck) * 2.5;
+    g.ell(6.0, 56.0, 36.0, 8.0, fade(INK, 0.3));
+    g.limb([0.0, 54.0], [0.0, 4.0], 13.0, rgb(0.4, 0.26, 0.2));
+    let crown = [[-26.0, -4.0, 26.0], [26.0, -6.0, 25.0], [0.0, -30.0, 32.0], [0.0, 2.0, 24.0]];
+    for c in crown { g.circ(c[0] + wind, c[1], c[2] + 5.0, INK); }
+    for c in crown { g.circ(c[0] + wind, c[1], c[2], leaf); }
+    g.arc(wind, -30.0, 22.0, 3.5, 4.9, 6.0, blend(leaf, CREAM, 0.4));
+    let fall = fract(place.time * 0.16 + place.luck * 0.31);
+    g.moved(-34.0 + sin(fall * 9.0) * 12.0, -10.0 + fall * 66.0).rotated(fall * 8.0).ell(0.0, 0.0, 7.0, 4.0, leaf);
+}
