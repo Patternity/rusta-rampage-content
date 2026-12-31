@@ -1,0 +1,31 @@
+let BUSH = rgb(0.12, 0.36, 0.2);
+let LEAF = rgb(0.2, 0.58, 0.28);
+let LIGHT = rgb(0.42, 0.8, 0.4);
+let BERRY = rgb(1.0, 0.35, 0.4);
+
+// Where a bunch of leaves is, a little different in every hedge.
+fn bunch(luck, n) {
+    [(n % 3) * 30.0 - 30.0 + noise(luck, n) * 8.0 - 4.0, (n / 3) * 30.0 - 30.0 + noise(luck, n + 9) * 8.0 - 4.0]
+}
+
+// There are many hedges in a garden, so whatever stands still is drawn here.
+fn draw(g, luck) {
+    g.rect(0.0, 0.0, 98.0, 98.0, BUSH);
+    for n in 0..9 {
+        let at = bunch(luck, n);
+        g.circ(at[0], at[1], 18.0, LEAF);
+        g.ell(at[0] - 5.0, at[1] - 7.0, 6.5, 3.5, LIGHT);
+    }
+}
+
+fn live(g, block) {
+    // Gets holes as it gets hurt.
+    let holes = ceiling((1.0 - block.health) * 8.0).to_int();
+    for n in 0..holes {
+        let at = bunch(block.luck, (n * 4 + block.luck) % 9);
+        g.circ(at[0], at[1], 13.0, BUSH);
+    }
+    let n = block.luck % 9;
+    let at = bunch(block.luck, n);
+    g.circ(at[0] + 4.0 + sin(block.time * 1.5 + block.luck) * 1.5, at[1] + 5.0, 4.0, BERRY);
+}
