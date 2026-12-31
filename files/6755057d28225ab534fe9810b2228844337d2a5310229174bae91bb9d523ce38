@@ -1,0 +1,168 @@
+// A fir that has seen better weeks. It loses its needles in four stages, down to
+// an angry stick with a star.
+let LEAF = rgb(0.31, 0.5, 0.25);
+let SHADE = rgb(0.25, 0.42, 0.21);
+let WOOD = rgb(0.61, 0.4, 0.33);
+let CLOTH = rgb(0.98, 0.93, 0.83);
+
+let FULL = [
+    [-9, -94], [9, -94], [31, -76], [48, -57], [60, -42], [40, -41], [53, -20], [67, 2], [45, 4], [62, 25], [48, 27], [77, 64], [57, 69],
+    [27, 59], [24, 66], [1, 55], [-7, 68], [-18, 55], [-33, 63], [-38, 53], [-62, 67], [-60, 55], [-88, 59], [-64, 31], [-80, 31],
+    [-54, 8], [-70, -5], [-38, -37], [-47, -35], [-41, -46], [-59, -42],
+];
+let HALF = [
+    [-30, -78], [-12, -60], [-15, -52], [-5, -47], [-9, -38], [-16, -40], [-13, -25], [-5, 2], [-8, 19], [0, 40], [-10, 48], [-9, 64],
+    [-25, 52], [-36, 57], [-55, 69], [-53, 56], [-84, 59], [-62, 33], [-79, 33], [-54, 8], [-70, -5], [-38, -37], [-47, -35], [-41, -46], [-57, -42],
+];
+let TRUNK = [[-8, -103], [8, -103], [13, -62], [19, -32], [34, 6], [30, 30], [36, 66], [-36, 66], [-31, 30], [-34, 6], [-19, -32], [-13, -62]];
+let STICK = [[-6, -103], [9, -103], [10, -62], [15, -32], [32, 4], [24, 32], [23, 66], [-24, 66], [-21, 32], [-33, 4], [-14, -32], [-9, -62]];
+let PATCH = [[-7, -9], [8, -7], [12, 4], [7, 13], [1, 7], [-6, 10], [-12, -1]];
+let TUFT = [[-13, -7], [2, -11], [12, -3], [7, 6], [-1, 10], [-4, 3], [-14, 6]];
+let FULL_SHAPE = shape(sharp(FULL));
+let HALF_SHAPE = shape(sharp(HALF));
+let TRUNK_SHAPE = shape(sharp(TRUNK));
+let STICK_SHAPE = shape(sharp(STICK));
+let PATCH_SHAPE = shape(sharp(PATCH));
+let TUFT_SHAPE = shape(sharp(TUFT));
+
+fn sharp(corners) { corners.map(|c| [c[0], c[1], true]) }
+
+fn cut(g, corners, form, color, edge) {
+    let n = corners.len();
+    for i in 0..n { g.line(corners[i], corners[(i + 1) % n], edge, INK); }
+    g.outline(form, color);
+}
+
+// Joined lines: a branch with twigs.
+fn branch(g, lines) {
+    for l in lines { g.line([l[0], l[1]], [l[2], l[3]], l[4] + 8, INK); }
+    for l in lines { g.line([l[0], l[1]], [l[2], l[3]], l[4], WOOD); }
+}
+
+fn toy(g, x, y, r, color) {
+    g.line([x, y - r - 5], [x, y - r], 7, INK);
+    g.line([x, y - r - 5], [x, y - r], 3, CLOTH);
+    g.circ(x, y, r + 3.4, INK);
+    g.circ(x, y, r, color);
+    g.circ(x - r * 0.35, y - r * 0.35, r * 0.22, fade(WHITE, 0.7));
+}
+
+fn garland(g, points) {
+    for pass in [[11, INK], [5, CLOTH]] {
+        for i in 1..points.len() { g.line(points[i - 1], points[i], pass[0], pass[1]); }
+    }
+}
+
+fn star(g, grow) {
+    for ring in [[29 + grow, INK], [21 + grow, GOLD]] {
+        for i in 0..5 {
+            let ray = g.rotated(i * TAU / 5);
+            ray.tri([-ring[0] * 0.44, -ring[0] * 0.14], [ring[0] * 0.44, -ring[0] * 0.14], [0, -ring[0]], ring[1]);
+            ray.tri([-ring[0] * 0.44, -ring[0] * 0.14], [ring[0] * 0.44, -ring[0] * 0.14], [0, ring[0] * 0.3], ring[1]);
+        }
+    }
+}
+
+fn draw(g, mood) {
+    let time = mood.time;
+    let stage = if mood.rage < 0.25 { 1 } else if mood.rage < 0.5 { 2 } else if mood.rage < 0.75 { 3 } else { 4 };
+    let sway = (time * 3.0).sin() * 2.0;
+
+    g.layer("legs");
+    for s in [-1, 1] {
+        let step = max((time * 9.0 + s * PI / 2).sin(), 0.0) * 5.0;
+        g.line([s * 27, 58], [s * 28, 78 - step], 14, INK);
+    }
+
+    g.layer("branches");
+    if stage < 4 {
+        branch(g, [[-20, -64, -43, -81, 6], [-43, -81, -56, -80, 5], [-43, -81, -40, -94, 5]]);
+    } else {
+        branch(g, [[0, -52, -22, -74, 6], [-22, -74, -37, -72, 5], [-22, -74, -20, -88, 5]]);
+    }
+    if stage == 1 {
+        branch(g, [[52, 6, 78, -22 + sway, 8], [78, -22 + sway, 78, -36 + sway, 6], [78, -22 + sway, 95, -30 + sway, 6]]);
+        branch(g, [[62, 52, 77, 47, 6], [77, 47, 81, 38, 5], [77, 47, 91, 53, 5]]);
+    } else {
+        branch(g, [[24, 12, 62, -8, 8], [62, -8, 80, -26 + sway, 8], [80, -26 + sway, 79, -41 + sway, 6], [80, -26 + sway, 98, -34 + sway, 6], [62, -8, 80, 5, 6]]);
+        if stage < 4 {
+            branch(g, [[26, 34, 60, 42, 6], [60, 42, 70, 34, 5], [60, 42, 77, 47, 5]]);
+            branch(g, [[8, -58, 31, -68, 6], [31, -68, 32, -81, 5], [31, -68, 46, -70, 5]]);
+        } else {
+            branch(g, [[16, 50, 42, 34, 6]]);
+        }
+    }
+    if stage < 3 {
+        // The one it is about to throw.
+        branch(g, [[-50, 20, -74, 3, 8], [-74, 3, -84, -8 - sway, 8]]);
+        g.moved(-92, -28 - sway).rotated(0.2).slab(0, -20, 7, 8, GOLD);
+        g.circ(-92, -28 - sway, 20, INK);
+        g.circ(-92, -28 - sway, 16, RED);
+        g.circ(-98, -34 - sway, 3.6, fade(WHITE, 0.7));
+    } else if stage == 3 {
+        branch(g, [[-24, 24, -58, 10, 8], [-58, 10, -74, -8 - sway, 7]]);
+    } else {
+        branch(g, [[-22, 24, -56, 10, 8], [-56, 10, -76, -10 - sway, 8], [-76, -10 - sway, -78, -24 - sway, 6], [-76, -10 - sway, -93, -9 - sway, 6]]);
+    }
+
+    g.layer("trunk");
+    if stage == 4 {
+        cut(g, STICK, STICK_SHAPE, WOOD, 8);
+        g.line([-10, 44], [-7, 56], 2.4, SHADE_OF_WOOD);
+        g.line([9, 52], [10, 62], 2.4, SHADE_OF_WOOD);
+    } else {
+        cut(g, TRUNK, TRUNK_SHAPE, WOOD, 8);
+        g.line([14, 50], [16, 60], 2.4, SHADE_OF_WOOD);
+        g.line([4, -72], [6, -60], 2.4, SHADE_OF_WOOD);
+    }
+
+    g.layer("needles");
+    if stage == 1 {
+        cut(g, FULL, FULL_SHAPE, LEAF, 9);
+        cut(g.moved(27, -68), PATCH, PATCH_SHAPE, WOOD, 6);
+        cut(g.moved(-56, 5), PATCH, PATCH_SHAPE, WOOD, 6);
+        cut(g.moved(57, 37), PATCH, PATCH_SHAPE, WOOD, 6);
+    } else if stage == 2 {
+        cut(g, HALF, HALF_SHAPE, LEAF, 9);
+        cut(g.moved(-55, 6), PATCH, PATCH_SHAPE, WOOD, 6);
+    } else if stage == 3 {
+        cut(g.moved(-80, -16 - sway), TUFT, TUFT_SHAPE, LEAF, 6);
+        cut(g.moved(46, -72), TUFT, TUFT_SHAPE, LEAF, 6);
+    }
+    if stage == 1 {
+        let fold = [[-30, -38], [-23, -27], [-13, -37], [-9, -28], [-2, -35], [10, -29]];
+        for i in 1..fold.len() { g.line(fold[i - 1], fold[i], 4, INK); }
+    }
+    if stage < 3 {
+        for tick in [[-52, 44], [-30, 45], [-34, -52]] { g.line(tick, [tick[0] + 5, tick[1] + 8], 2.6, SHADE); }
+    }
+
+    g.layer("garland and toys");
+    if stage == 1 {
+        garland(g, [[-31, -75], [-14, -65], [6, -58], [28, -55], [47, -58]]);
+        toy(g, -20, -48, 8, GOLD);
+        toy(g, 36, -42, 8, SKYBLUE);
+        toy(g, -60, 46, 8, GOLD);
+        toy(g, 43, 50, 8, SKYBLUE);
+    } else if stage == 2 {
+        garland(g, [[-31, -76], [-14, -67], [6, -61], [22, -58], [24, -48 + sway]]);
+        toy(g, -56, 46, 8, GOLD);
+        toy(g, 47, 58, 8, SKYBLUE);
+    } else if stage == 3 {
+        garland(g, [[-18, -66], [-4, -56], [14, -51], [30, -49], [32, -38 + sway]]);
+        toy(g, 52, 60, 9, SKYBLUE);
+    }
+
+    // Its star leans to one side until it gets a last wish.
+    g.layer("star");
+    if mood.last < 1.0 {
+        let wish = mood.last;
+        let top = g.moved(3, -118);
+        if wish > 0.0 {
+            top.circ(0, 0, 30 + wish * 26, fade(GOLD, 0.16 + wish * 0.24));
+            top.circ(0, 0, 24 + wish * 16, fade(WHITE, wish * 0.35));
+        }
+        star(top.rotated(if wish > 0.0 { mood.turns * TAU } else { 0.2 + (time * 2.0).sin() * 0.06 }), wish * 9.0);
+    }
+}
+let SHADE_OF_WOOD = rgb(0.45, 0.28, 0.23);

@@ -1,0 +1,186 @@
+// Owl, who is wise enough not to answer before noon.
+
+let RUST = rgb(0.73, 0.36, 0.23);
+let PEACH = rgb(0.99, 0.79, 0.53);
+let AMBER = rgb(1.0, 0.69, 0.08);
+
+// Corners as [x, y, sharp].
+let HEAD = shape([
+    [-17.7, -24.3, false], [-16.4, -23.8, false], [-14.0, -21.3, false], [-10.0, -19.2, true], [-5.5, -21.0, false], [0.0, -21.5, false],
+    [5.5, -20.9, false], [10.1, -19.0, true], [14.0, -21.0, false], [16.9, -23.9, false], [18.1, -24.3, false], [19.5, -23.2, false],
+    [20.5, -20.3, false], [20.2, -17.0, true], [21.6, -16.9, false], [21.9, -15.4, false], [21.1, -13.2, false], [19.2, -11.7, true],
+    [21.8, -8.0, false], [23.4, -3.8, false], [23.7, 0.1, true], [23.1, 0.7, true], [24.5, 3.4, false], [23.4, 5.7, false],
+    [21.1, 7.3, true], [21.8, 8.8, false], [20.1, 11.5, false], [16.6, 13.3, false], [11.4, 14.1, false], [6.8, 15.1, false],
+    [0.0, 15.6, false], [-6.8, 15.1, false], [-12.0, 13.6, false], [-16.6, 12.5, false], [-20.1, 10.9, false], [-21.8, 8.8, false],
+    [-21.1, 7.2, true], [-23.6, 5.3, false], [-24.6, 3.3, false], [-22.9, 0.7, true], [-23.6, -0.6, true], [-23.2, -4.4, false],
+    [-21.8, -8.3, false], [-19.2, -11.5, true], [-21.0, -13.2, false], [-21.6, -15.8, false], [-21.1, -17.1, false], [-19.7, -17.0, true],
+    [-20.1, -20.0, false], [-19.3, -23.2, false],
+]);
+let FEATHERS = shape([
+    [-17.5, -22.6, true], [-14.6, -20.0, false], [-11.0, -18.4, false], [-8.3, -18.2, true], [-4.2, -19.6, false], [0.0, -20.1, false],
+    [4.2, -19.6, false], [8.4, -18.2, true], [11.4, -18.4, false], [15.3, -20.3, false], [17.8, -22.6, true], [18.9, -20.6, false],
+    [18.8, -18.0, false], [18.1, -15.3, true], [20.3, -15.4, true], [19.8, -13.8, false], [18.2, -12.7, true], [16.4, -12.7, true],
+    [19.5, -9.0, false], [21.4, -5.1, false], [22.1, -0.6, true], [20.5, -0.4, true], [21.9, 1.4, false], [22.9, 3.4, false],
+    [21.8, 5.0, false], [18.9, 6.8, true], [20.3, 8.8, false], [18.8, 10.9, false], [15.9, 12.0, false], [10.7, 12.6, false],
+    [6.2, 13.9, false], [0.0, 14.4, false], [-6.2, 13.6, false], [-11.4, 12.3, false], [-15.9, 11.2, false], [-18.8, 10.0, false],
+    [-20.3, 8.6, false], [-18.6, 6.7, true], [-21.4, 5.3, false], [-23.0, 3.3, false], [-21.8, 1.3, false], [-20.2, -0.8, true],
+    [-22.0, -1.1, true], [-21.6, -4.7, false], [-19.8, -9.0, false], [-16.0, -12.7, true], [-17.9, -12.8, false], [-19.5, -14.1, false],
+    [-20.0, -15.6, true], [-17.1, -15.3, true], [-18.3, -18.0, false], [-18.4, -20.6, false],
+]);
+let TUFTS = [
+    shape([
+        [-18.1, -21.0, true], [-17.1, -18.6, false], [-14.9, -16.4, false], [-12.2, -14.9, true], [-15.3, -13.5, false], [-17.9, -12.8, false],
+        [-19.3, -14.0, false], [-20.0, -15.6, true], [-17.0, -15.2, true], [-18.4, -18.0, false],
+    ]),
+    shape([
+        [18.3, -21.0, true], [17.4, -18.6, false], [15.4, -16.4, false], [13.1, -14.9, true], [15.9, -13.5, false], [18.2, -12.7, false],
+        [19.7, -13.8, false], [20.3, -15.4, true], [17.5, -15.2, true], [18.8, -18.0, false],
+    ]),
+];
+let CREASES = [
+    shape([
+        [-10.3, -19.2, true], [-7.8, -18.0, false], [-6.0, -15.6, true], [-8.4, -16.6, false], [-11.0, -18.2, true],
+    ]),
+    shape([
+        [10.4, -19.0, true], [8.2, -17.8, false], [7.1, -15.6, true], [9.3, -16.6, false], [11.4, -18.0, true],
+    ]),
+];
+let FACE = shape([
+    [1.5, -0.1, true], [4.2, -3.6, false], [8.1, -7.3, false], [12.3, -9.4, false], [16.2, -8.8, false], [18.8, -6.0, false],
+    [19.2, -2.8, false], [17.9, -0.7, true], [19.5, 0.8, false], [19.6, 3.7, false], [18.2, 6.0, false], [16.2, 6.8, true],
+    [16.8, 8.9, false], [14.6, 11.0, false], [11.7, 11.4, false], [9.2, 11.0, true], [7.1, 13.1, false], [4.2, 14.2, false],
+    [1.3, 14.4, false], [-2.3, 13.9, false], [-5.2, 12.8, false], [-7.0, 11.0, true], [-9.4, 11.4, false], [-13.0, 10.9, false],
+    [-15.6, 8.9, false], [-15.2, 6.8, true], [-17.9, 5.7, false], [-19.0, 2.7, false], [-18.5, 0.1, false], [-16.9, -1.1, true],
+    [-18.2, -2.8, false], [-17.7, -6.0, false], [-14.9, -9.0, false], [-11.4, -9.6, false], [-8.1, -8.8, false], [-3.6, -6.2, false],
+    [-0.3, -3.0, false],
+]);
+let BROWS = [
+    shape([
+        [-10.2, -11.4, false], [-9.1, -12.3, false], [-6.2, -12.1, false], [-2.9, -9.9, false], [-0.8, -7.1, false], [-1.0, -5.9, false],
+        [-1.9, -6.0, false], [-5.2, -8.2, false], [-9.1, -9.9, false],
+    ]),
+    shape([
+        [12.7, -11.4, false], [11.7, -12.3, false], [9.1, -12.1, false], [5.8, -10.1, false], [3.8, -7.3, false], [3.8, -6.0, false],
+        [4.9, -6.0, false], [7.8, -8.0, false], [11.4, -9.7, false],
+    ]),
+];
+let EYES = [
+    shape([
+        [-11.0, -3.8, true], [-2.1, -0.6, true], [-2.6, 1.8, false], [-4.5, 3.9, false], [-6.8, 4.5, false], [-9.7, 3.4, false],
+        [-11.6, 0.8, false], [-11.8, -1.8, false],
+    ]),
+    shape([
+        [13.4, -3.6, true], [5.0, -0.6, true], [5.6, 1.8, false], [7.3, 3.8, false], [9.7, 4.5, false], [12.1, 3.7, false],
+        [13.7, 1.1, false], [13.8, -1.5, false],
+    ]),
+];
+let IRISES = [
+    shape([
+        [-10.3, -2.7, true], [-2.4, -0.4, true], [-2.4, 1.1, false], [-3.9, 3.1, false], [-5.8, 4.2, false], [-8.1, 3.9, false],
+        [-10.1, 2.1, false], [-10.8, -0.2, false],
+    ]),
+    shape([
+        [12.5, -2.7, true], [5.3, -0.2, true], [5.6, 1.4, false], [6.8, 3.1, false], [8.6, 4.0, false], [10.7, 3.5, false],
+        [12.3, 1.8, false], [12.9, -0.5, false],
+    ]),
+];
+/// Outside and inside.
+let BEAK = [
+    shape([
+        [1.5, 0.9, false], [3.6, 1.6, false], [4.1, 3.5, false], [3.2, 5.5, false], [1.7, 7.4, true], [-0.2, 5.5, false],
+        [-1.1, 3.4, false], [-0.5, 1.6, false],
+    ]),
+    shape([
+        [1.6, 1.6, false], [2.9, 2.1, false], [3.4, 3.5, false], [2.8, 5.0, false], [1.7, 6.5, true], [0.3, 5.1, false],
+        [-0.5, 3.5, false], [0.1, 2.1, false],
+    ]),
+];
+let JACKET = shape([
+    [-10.0, -11.0], [-15.0, -2.0], [-16.8, 11.5], [-14.5, 14.0], [14.5, 14.0], [16.8, 11.5], [15.0, -2.0], [10.0, -11.0],
+]);
+let LEFT = shape([
+    [-8.0, -9.0, false], [-12.3, -1.5, false], [-13.9, 10.2, true], [-5.0, 11.6, true], [-3.6, 4.0, false], [-4.2, -9.0, true],
+]);
+let RIGHT = shape([
+    [8.0, -9.0, false], [12.3, -1.5, false], [13.9, 10.2, true], [6.8, 11.6, true], [5.0, 4.0, false], [5.0, -9.0, true],
+]);
+/// Tail feathers: where they end, and how wide they are.
+let PLUMES = [[-16.0, 24.6, 2.3], [-21.8, 20.4, 2.8], [-23.4, 13.2, 2.9]];
+
+fn head(g, hero) {
+    let g = g.mirrored(hero.side);
+    let glow = if hero.party { hue(hero.time * 1.5) } else { AMBER };
+    g.layer("head");
+    g.outline(HEAD, INK);
+    g.outline(FEATHERS, RUST);
+    for s in TUFTS { g.outline(s, PEACH); }
+    for s in CREASES { g.outline(s, INK); }
+    g.layer("face");
+    g.outline(FACE, hero.skin);
+    for s in BROWS { g.outline(s, hero.skin); }
+    g.layer("eyes");
+    for e in EYES { g.outline(e, INK); }
+    for e in IRISES { g.outline(e, glow); }
+    let roll = g.moved((hero.aim_x.abs() - 0.6) * 0.8, hero.aim_y * 0.8);
+    roll.ell(-5.0, 0.5, 2.7, 2.4, INK);
+    roll.ell(7.8, 0.5, 2.6, 2.4, INK);
+    roll.circ(-4.4, -0.1, 1.0, WHITE);
+    roll.circ(7.5, -0.1, 1.0, WHITE);
+    g.line([-13.8, -4.7], [-2.3, -0.5], 1.4, INK);
+    g.line([15.5, -4.7], [5.1, -0.6], 1.4, INK);
+    g.layer("beak");
+    if hero.party {
+        // Hoo!
+        g.ell(1.7, 6.8, 1.6, 1.8, INK);
+        g.ell(1.7, 7.2, 0.8, 0.9, rgb(1.0, 0.59, 0.6));
+    }
+    g.outline(BEAK[0], INK);
+    g.outline(BEAK[1], AMBER);
+}
+
+/// An olive hoodie, open, with a shirt under it.
+fn body(g, hero) {
+    // The hood lies on the shoulders.
+    for x in [-10.0, 10.0] { g.ell(x, -5.5, 7.0, 5.6, INK); }
+    g.outline(JACKET, INK);
+    g.rect(0.7, 0.8, 7.6, 19.0, hero.shirt);
+    g.outline(LEFT, hero.suit);
+    g.outline(RIGHT, hero.suit);
+    for x in [-10.0, 10.0] { g.ell(x, -5.5, 4.8, 3.6, blend(hero.suit, WHITE, 0.08)); }
+    for x in [-7.4, 8.4] {
+        g.line([x, -3.0], [x, 2.6], 2.8, INK);
+        g.line([x, -3.0], [x, 2.6], 1.4, CREAM);
+    }
+    // The ribs of the hem.
+    g.line([-13.8, 8.4], [-4.4, 8.8], 1.0, INK);
+    g.line([13.8, 8.4], [6.2, 8.8], 1.0, INK);
+    for x in [-11.4, -9.0, -6.6, 9.0, 11.4] { g.line([x, 8.6], [x * 1.02, 11.4], 1.0, INK); }
+    // The zipper is only closed at the top, if at all.
+    g.line([0.7, -3.0], [0.7, 1.4], 3.6, INK);
+    g.line([0.7, -2.4], [0.7, 0.8], 1.9, rgb(0.82, 0.79, 0.77));
+}
+
+/// Suede sneakers with a white sole and laces.
+fn shoe(g, hero) {
+    let g = g.mirrored(hero.side);
+    g.ell(0.3, -1.2, 7.4, 5.4, INK);
+    g.ell(0.3, -1.6, 5.2, 3.3, rgb(0.72, 0.55, 0.39));
+    g.line([-3.8, 1.2], [4.6, 1.2], 2.0, CREAM);
+    g.line([1.0, -3.6], [3.2, -3.0], 1.1, CREAM);
+    g.line([1.6, -1.6], [4.0, -1.0], 1.1, CREAM);
+}
+
+/// Three feathers that spread while it runs.
+fn tail(g, hero) {
+    let g = g.mirrored(hero.side);
+    let flap = (hero.time * (2.0 + hero.moving * 8.0)).sin() * (0.4 + hero.moving * 0.9);
+    let from = [-7.0, 14.0];
+    // One after another, so that every feather keeps its own edge.
+    for (p, i) in PLUMES {
+        let to = [p[0], p[1] + flap * (i - 1.0)];
+        let mid = [from[0] + (to[0] - from[0]) * 0.7, from[1] + (to[1] - from[1]) * 0.7];
+        g.line(from, to, p[2] * 2.0 + 3.4, INK);
+        g.line(from, to, p[2] * 2.0, hero.skin);
+        g.line(from, mid, p[2] * 2.0, RUST);
+    }
+}

@@ -1,0 +1,40 @@
+{
+  "skins": [
+    {
+      "key": "dizi", "price": 20000000, "says": "looks at you, and you see yourself", "hurt": "My mask!",
+      "skin": "#edbf8f", "hair": "#452633", "suit": "#6e0fb0", "shirt": "#3b3845", "pants": "#6e0fb0", "colors": ["#6e0fb0", "#3b3845", "#6e0fb0"]
+    },
+    {
+      "key": "wolf", "price": 20000000, "says": "not angry, that is just the face", "hurt": "My hoodie!",
+      "skin": "#fff2e6", "hair": "#452633", "suit": "#45384a", "shirt": "#66a39e", "pants": "#33426b", "colors": ["#3b99f2", "#fff5db", "#66a39e"]
+    },
+    {
+      "key": "agame", "price": 20000000, "says": "cold blood, warm jacket", "hurt": "My jacket!",
+      "skin": "#9edb4a", "hair": "#452633", "suit": "#6b265c", "shirt": "#fff0d6", "pants": "#402e45", "colors": ["#c2e833", "#ffb500", "#8c408c"]
+    },
+    {
+      "key": "cold", "price": 20000000, "says": "never sweats, not even on a monday", "hurt": "My icicles!",
+      "skin": "#dbfaff", "hair": "#452633", "suit": "#173382", "shirt": "#a6d9ff", "pants": "#423d4a", "colors": ["#1a73ff", "#a6d9ff", "#57d1ff"]
+    },
+    {
+      "key": "lex", "says": "deadlines run from this one", "hurt": "My bow tie!",
+      "skin": "#fafaff", "hair": "#452633", "suit": "#3d3345", "shirt": "#fafaff", "pants": "#3d3345", "colors": ["#54b0ff", "#fafaff", "#ff9699"]
+    },
+    {
+      "key": "rasta lex", "art": "lex", "says": "formal tail, informal hat",
+      "skin": "#fafaff", "hair": "#452633", "suit": "#3d3345", "shirt": "#fafaff", "pants": "#3d3345", "colors": ["#33d15c", "#ffd12e", "#f2383d"], "dreads": true
+    },
+    {
+      "key": "sod", "price": 20000000, "says": "smiles at mondays, and means it", "hurt": "My sweater!",
+      "skin": "#fff3dc", "hair": "#452633", "suit": "#d42d40", "shirt": "#fff3dc", "pants": "#423645", "colors": ["#ff923d", "#fff3dc", "#d42d40"]
+    },
+    {
+      "key": "naiz", "price": 20000000, "says": "heard you, but the song is better", "hurt": "My headphones!",
+      "skin": "#ffffff", "hair": "#452633", "suit": "#463c48", "shirt": "#ffffff", "pants": "#6f7280", "colors": ["#8c9eff", "#ffffff", "#c4bfd6"]
+    },
+    {
+      "key": "owl", "price": 20000000, "says": "knows the answer, asks for coffee first", "hurt": "My feathers!",
+      "skin": "#fff3dd", "hair": "#452633", "suit": "#6f8b3a", "shirt": "#fde3bd", "pants": "#423645", "colors": ["#ffb014", "#fff3dd", "#6f8b3a"]
+    }
+  ]
+}

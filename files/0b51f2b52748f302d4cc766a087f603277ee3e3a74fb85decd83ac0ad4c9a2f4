@@ -1,0 +1,6 @@
+fn draw(g, face, mood) {
+    let w = face.mouth_w;
+    let h = w * 0.33 * (0.6 + 0.4 * mood.loud);
+    g.ell(0, face.mouth_y, w, h, INK);
+    for i in 0..4 { g.rect((i - 1.5) * w * 0.35, face.mouth_y - h * 0.2, w * 0.29, w * 0.2, WHITE); }
+}

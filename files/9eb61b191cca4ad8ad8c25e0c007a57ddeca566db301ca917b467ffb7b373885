@@ -1,0 +1,12 @@
+let DEEP = rgb(0.0, 0.47, 0.95);
+
+fn draw(g, shot) {
+    let r = shot.r;
+    // Close together, so that the tail wags as one piece.
+    for i in 0..9 {
+        let k = i / 9.0;
+        let at = behind(shot, i * r * 0.95);
+        g.circ(at[0], at[1], r * (1.0 - k * 0.82), fade(blend(shot.color, DEEP, k), 1.0 - k * 0.8));
+    }
+    g.circ(1.0, 0.0, r * 0.55, WHITE);
+}

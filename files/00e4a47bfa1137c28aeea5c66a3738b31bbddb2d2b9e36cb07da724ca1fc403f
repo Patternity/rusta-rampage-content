@@ -1,0 +1,173 @@
+// SoD, a shiba who has already forgiven the deadline.
+
+let ORANGE = rgb(1.0, 0.57, 0.24);
+let PINK = rgb(1.0, 0.63, 0.63);
+
+// Corners as [x, y, sharp].
+let HEAD = shape([
+    [-15.3, -21.4, false], [-12.6, -20.6, false], [-8.3, -17.9, false], [-4.4, -14.0, true], [-1.9, -16.6, false], [1.5, -18.1, false],
+    [5.2, -18.3, false], [5.7, -17.4, false], [4.8, -15.1, true], [6.3, -15.2, true], [8.9, -18.1, false], [11.5, -20.1, false],
+    [14.6, -21.0, false], [16.4, -20.1, false], [18.8, -15.9, false], [20.2, -10.5, false], [20.0, -4.8, false], [19.1, -1.1, true],
+    [21.1, 0.6, false], [23.0, 3.2, true], [21.1, 6.5, true], [22.1, 8.4, true], [20.3, 11.4, false], [16.9, 14.5, false],
+    [12.2, 16.3, false], [7.5, 16.9, false], [0.0, 17.1, false], [-7.2, 16.5, false], [-15.0, 14.7, false], [-19.3, 12.0, false],
+    [-23.0, 7.9, true], [-20.3, 6.5, true], [-23.2, 2.9, true], [-21.2, 0.4, false], [-18.9, -0.8, true], [-20.5, -4.8, false],
+    [-21.0, -10.2, false], [-19.8, -15.5, false], [-17.4, -19.7, false],
+]);
+let FUR = shape([
+    [-14.8, -19.7, false], [-12.6, -19.0, false], [-8.6, -16.2, false], [-5.6, -12.3, false], [-4.4, -11.5, true], [-2.6, -14.1, false],
+    [0.8, -16.2, false], [4.0, -16.9, true], [1.7, -13.5, true], [4.8, -14.2, false], [7.9, -13.1, false], [10.1, -11.0, false],
+    [14.2, -7.8, false], [16.2, -4.8, false], [17.8, -0.2, true], [21.5, 3.2, true], [18.6, 6.4, true], [20.4, 8.3, true],
+    [18.6, 11.0, false], [15.9, 13.0, false], [11.9, 14.8, false], [7.5, 15.5, false], [0.0, 15.8, false], [-7.2, 15.2, false],
+    [-14.0, 13.4, false], [-18.3, 11.0, false], [-21.2, 8.1, true], [-18.5, 6.6, true], [-21.5, 3.1, true], [-20.0, 1.2, false],
+    [-17.4, -0.8, true], [-19.0, -4.8, false], [-19.5, -10.2, false], [-18.3, -15.2, false], [-16.3, -18.9, false],
+]);
+let EAR = shape([
+    [8.1, -14.9, true], [10.9, -17.7, false], [14.2, -19.4, false], [16.1, -17.6, false], [18.3, -12.9, false], [18.7, -7.5, false],
+    [17.8, -2.7, true], [16.1, -6.0, false], [10.5, -10.8, false],
+]);
+let INNER = [
+    shape([
+        [-14.1, -16.3, false], [-12.6, -15.7, false], [-7.7, -10.2, true], [-11.9, -7.5, false], [-16.1, -2.9, true], [-16.9, -6.8, false],
+        [-16.3, -11.5, false],
+    ]),
+    shape([
+        [14.4, -16.2, false], [15.4, -14.9, false], [16.4, -10.8, false], [16.0, -6.3, true], [13.6, -8.7, false], [10.2, -10.3, true],
+        [12.2, -14.2, false],
+    ]),
+];
+let INNERMOST = [
+    shape([
+        [-13.8, -14.9, true], [-8.9, -10.4, true], [-13.0, -7.8, false], [-15.8, -4.8, true], [-15.9, -8.8, false], [-15.3, -11.9, false],
+    ]),
+    shape([
+        [14.2, -14.9, true], [15.4, -11.2, false], [15.2, -7.5, true], [13.6, -9.2, false], [11.3, -10.4, true],
+    ]),
+];
+/// Where the hair ends, and the strand that never stays where it was combed to.
+let HAIR = [
+    shape([
+        [5.6, -15.5, false], [9.2, -14.2, false], [11.1, -11.0, false], [14.9, -8.4, false], [17.0, -5.1, false], [18.8, -0.8, true],
+        [17.8, -0.1, true], [15.8, -4.1, false], [13.9, -7.0, false], [10.1, -9.9, false], [8.2, -12.7, false], [5.4, -14.5, false],
+    ]),
+    shape([
+        [4.8, -9.9, true], [7.7, -10.4, false], [10.3, -11.8, true], [11.3, -10.4, true], [8.7, -8.9, false], [5.9, -9.0, false],
+    ]),
+];
+let MUZZLE = shape([
+    [-18.0, 5.6, false], [-16.3, 3.4, false], [-12.6, 2.7, false], [-8.6, 3.6, false], [-5.2, 5.3, true], [-1.7, 3.4, false],
+    [0.1, 1.8, false], [3.5, 1.1, false], [6.5, 1.8, false], [7.9, 3.1, false], [10.3, 5.1, true], [13.6, 3.1, false],
+    [16.9, 2.4, false], [19.6, 3.4, false], [20.3, 4.9, false], [18.6, 6.4, true], [20.4, 8.3, true], [18.6, 11.0, false],
+    [15.9, 13.0, false], [11.9, 14.8, false], [7.5, 15.5, false], [0.0, 15.8, false], [-7.2, 15.2, false], [-13.3, 13.6, false],
+    [-15.6, 11.6, false], [-17.0, 9.8, false], [-16.3, 8.3, false], [-15.0, 7.3, true], [-17.0, 6.7, false],
+]);
+let BROWS = [
+    shape([
+        [-7.7, -4.8, false], [-6.6, -6.4, false], [-4.6, -6.6, false], [-1.9, -5.5, false], [-0.7, -3.5, false], [-1.2, -1.8, false],
+        [-2.6, -2.0, false], [-4.6, -3.3, false], [-6.9, -3.8, false],
+    ]),
+    shape([
+        [11.9, -4.8, false], [11.2, -6.3, false], [9.2, -6.6, false], [7.2, -5.8, false], [6.0, -3.8, false], [6.2, -1.8, false],
+        [7.9, -1.8, false], [9.2, -3.1, false], [11.2, -3.6, false],
+    ]),
+];
+let EYES = [
+    shape([
+        [-11.1, 1.8, false], [-9.3, -0.8, false], [-6.6, -1.7, false], [-3.8, -0.9, false], [-1.7, 1.6, false], [-1.5, 2.8, false],
+        [-2.4, 2.8, false], [-4.2, 1.0, false], [-6.6, 0.4, false], [-8.7, 1.2, false], [-10.1, 2.4, false],
+    ]),
+    shape([
+        [7.6, 2.4, false], [8.7, -0.1, false], [11.3, -1.7, false], [14.0, -0.8, false], [15.4, 1.4, false], [14.9, 2.0, false],
+        [13.2, 0.8, false], [11.3, 0.3, false], [9.4, 1.2, false], [8.3, 2.8, false],
+    ]),
+];
+let SWEATER = shape([
+    [-10.0, -11.0], [-15.0, -2.0], [-16.8, 11.5], [-14.5, 14.0], [14.5, 14.0], [16.8, 11.5], [15.0, -2.0], [10.0, -11.0],
+]);
+let WOOL = shape([
+    [-8.6, -9.0], [-12.6, -1.5], [-14.4, 10.2], [-12.8, 11.7], [12.8, 11.7], [14.4, 10.2], [12.6, -1.5], [8.6, -9.0],
+]);
+/// Middle and size of the knitted diamonds.
+let KNIT = [[0.0, 3.6, 2.6], [-4.6, 3.6, 1.2], [4.6, 3.6, 1.2], [-7.8, 2.4, 1.2], [-7.8, 4.8, 1.2], [7.8, 2.4, 1.2], [7.8, 4.8, 1.2]];
+let TAIL = shape([
+    [-8.0, 20.0, true], [-9.5, 23.5, false], [-15.0, 26.0, false], [-22.0, 25.0, true], [-21.5, 22.8, true], [-26.0, 20.0, false],
+    [-27.8, 16.6, true], [-26.6, 16.0, true], [-27.4, 11.0, false], [-24.5, 6.0, false], [-19.0, 3.8, false], [-13.0, 5.0, false],
+    [-8.0, 10.0, false],
+]);
+let TAIL_FUR = shape([
+    [-9.5, 19.0, true], [-10.8, 22.4, false], [-15.0, 24.2, false], [-19.8, 23.6, true], [-19.0, 21.4, true], [-23.8, 19.0, false],
+    [-25.6, 16.4, true], [-24.6, 14.6, true], [-25.4, 11.0, false], [-23.2, 7.4, false], [-18.8, 5.6, false], [-13.8, 6.6, false],
+    [-9.5, 11.0, false],
+]);
+
+fn head(g, hero) {
+    let g = g.mirrored(hero.side);
+    g.layer("head");
+    g.outline(HEAD, INK);
+    g.outline(FUR, ORANGE);
+    g.outline(EAR, ORANGE);
+    g.layer("ears");
+    for s in INNER { g.outline(s, INK); }
+    for s in INNERMOST { g.outline(s, PINK); }
+    for s in HAIR { g.outline(s, INK); }
+    g.layer("muzzle");
+    g.outline(MUZZLE, hero.skin);
+    for s in BROWS { g.outline(s, hero.skin); }
+    g.layer("eyes");
+    // Closed, because all is well. They only lean towards what is going on.
+    let g = g.moved((hero.aim_x.abs() - 0.6) * 0.8, hero.aim_y * 0.8);
+    let lids = if hero.party { hue(hero.time * 1.5) } else { INK };
+    for e in EYES { g.outline(e, lids); }
+    g.layer("mouth");
+    if hero.party {
+        g.ell(3.3, 7.4, 4.4, 3.4, INK);
+        g.ell(3.3, 8.6, 2.6, 1.6, PINK);
+    } else {
+        g.arc(3.3, 5.0, 4.1, 0.15, 2.95, 1.3, INK);
+    }
+    g.ell(4.2, 3.7, 2.6, 1.6, INK);
+}
+
+/// A sweater, knitted by somebody with a lot of time.
+fn body(g, hero) {
+    g.outline(SWEATER, INK);
+    g.outline(WOOL, hero.suit);
+    for y in [0.0, 7.1] { g.line([-11.0, y], [11.0, y], 1.0, hero.shirt); }
+    for k in KNIT { diamond(g, k[0], k[1], k[2], hero.shirt); }
+    diamond(g, 0.0, 3.6, 1.1, hero.suit);
+    // The ribs of the hem.
+    g.line([-13.6, 9.0], [13.6, 9.0], 1.1, INK);
+    for i in -3..4 { g.line([i * 3.6, 9.0], [i * 3.7, 11.7], 1.0, INK); }
+}
+
+fn diamond(g, x, y, r, color) {
+    g.tri([x - r, y], [x + r, y], [x, y - r], color);
+    g.tri([x - r, y], [x + r, y], [x, y + r], color);
+}
+
+/// The collar, thick enough for any winter.
+fn chin(g, hero) {
+    g.line([-9.0, -2.4], [9.0, -2.4], 7.6, INK);
+    g.line([-9.0, -2.4], [9.0, -2.4], 4.6, hero.suit);
+    for i in -2..3 { g.line([i * 4.0, -4.4], [i * 4.1, -0.4], 1.0, INK); }
+}
+
+/// Sneakers with a white sole and laces.
+fn shoe(g, hero) {
+    let g = g.mirrored(hero.side);
+    g.ell(0.3, -1.2, 7.4, 5.4, INK);
+    g.ell(0.3, -1.6, 5.2, 3.3, rgb(0.2, 0.19, 0.24));
+    g.line([-3.8, 1.2], [4.6, 1.2], 2.0, CREAM);
+    g.line([1.0, -3.6], [3.2, -3.0], 1.1, CREAM);
+    g.line([1.6, -1.6], [4.0, -1.0], 1.1, CREAM);
+}
+
+/// Curled up like a bun, and wagging all of it.
+fn tail(g, hero) {
+    let g = g.mirrored(hero.side);
+    let wag = (hero.time * (3.0 + hero.moving * 8.0)).sin() * (0.07 + hero.moving * 0.08);
+    let g = g.moved(-9.0, 18.0).rotated(wag).moved(9.0, -18.0);
+    g.outline(TAIL, INK);
+    g.outline(TAIL_FUR, hero.skin);
+    g.ell(-15.0, 15.2, 7.0, 6.0, ORANGE);
+    g.arc(-16.0, 13.6, 2.8, 0.2, 3.9, 1.4, INK);
+}

@@ -1,0 +1,32 @@
+let GLOOM = rgb(0.42, 0.27, 0.56);
+let DARK = rgb(0.3, 0.18, 0.42);
+
+fn draw(g, height) {
+    if height >= 0.0 {
+        let g = g.rotated(height * 0.03);
+        g.slab(0, -19, 8, 8, GOLD);
+        g.circ(0, 0, 18, INK);
+        g.circ(0, 0, 14.5, RED);
+        g.circ(-5, -5, 3.4, fade(WHITE, 0.75));
+        return;
+    }
+    // A cloud of bad mood, still boiling.
+    let lies = -height;
+    let grow = min(0.4 + lies * 5.0, 1.0);
+    let g = g.scaled(grow);
+    let puffs = [[-32, 6, 23], [32, 8, 22], [-15, -20, 26], [18, -18, 25], [0, 18, 30], [0, 0, 32]];
+    for pass in [[4.0, INK], [0.0, GLOOM]] {
+        let i = 0;
+        for p in puffs {
+            i += 1;
+            g.circ(p[0] + (lies * 2.6 + i).sin() * 3, p[1] + (lies * 2.1 + i * 2).cos() * 3, p[2] + pass[0], pass[1]);
+        }
+    }
+    g.circ(-20, -20, 8, fade(DARK, 0.6));
+    g.circ(26, 8, 9, fade(DARK, 0.6));
+    for s in [-1, 1] {
+        g.line([s * 5, -8], [s * 17, -14], 4, INK);
+        g.circ(s * 11, -3, 4, INK);
+    }
+    g.arc(0, 18, 10, PI + 0.4, TAU - 0.4, 4, INK);
+}
