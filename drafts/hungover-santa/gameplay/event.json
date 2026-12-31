@@ -1,0 +1,56 @@
+{
+  "key": "new_year_hangover",
+  "name": "The Morning After",
+  "from": "01-01",
+  "to": "01-01",
+  "floor": "snow",
+  "visitors": {
+    "weight": 1,
+    "enemies": {
+      "hungover_santa": {
+        "body": "hungover_santa",
+        "color": "red",
+        "eyes": "sleepy",
+        "mouth": "gasp",
+        "theme": "home",
+        "hp": 6200,
+        "size": 78,
+        "speed": 120,
+        "gait": "wobble",
+        "rest": 1.4,
+        "attacks": [
+          {"type": "beams", "hands": 2, "secs": 3.0, "long": true},
+          {"type": "fan", "shot": "orb", "count": 5, "volleys": 2, "speed": 225, "spread": 0.24}
+        ],
+        "boss": {
+          "title": "hungover santa",
+          "taunt": "ho... ho... hic!",
+          "farewell": "See you next year, mon!",
+          "shouts": ["WHERE ARE MY REINDEER?", "HIC!", "WHO MOVED THE NORTH POLE?"],
+          "furious": "WHERE ARE MY PANTS?!",
+          "phases": [
+            {
+              "below": 0.66,
+              "rest": 1.0,
+              "attacks": [
+                {"type": "beams", "hands": 2, "secs": 3.5, "long": true},
+                {"type": "spiral", "shot": "orb", "arms": 3, "secs": 2.5, "speed": 205, "turn": 1.6},
+                {"type": "charge", "times": 1}
+              ]
+            },
+            {
+              "below": 0.33,
+              "rest": 0.75,
+              "attacks": [
+                {"type": "charge", "times": 3},
+                {"type": "charge", "times": 2},
+                {"type": "stomp", "shot": "orb", "count": 14}
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "boss": {"who": "hungover_santa", "after": 6, "trophy": "santa"}
+  }
+}
