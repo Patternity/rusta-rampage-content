@@ -1,0 +1,21 @@
+let WOOD = rgb(0.72, 0.46, 0.26);
+
+fn draw(g, luck) {
+    let paint = [RED, GOLD, GREEN];
+    g.rect(0.0, 0.0, 84.0, 90.0, WOOD);
+    g.rect(0.0, -38.0, 90.0, 14.0, paint[luck % 3]);
+    g.rect(0.0, 40.0, 90.0, 12.0, paint[(luck + 1) % 3]);
+    for x in [-20.0, 20.0] {
+        g.circ(x, -10.0, 15.0, INK);
+        g.circ(x, -10.0, 11.0, CREAM);
+    }
+    g.tri([0.0, -4.0], [9.0, 12.0], [-9.0, 12.0], paint[(luck + 2) % 3]);
+    g.rect(0.0, 24.0, 48.0, 13.0, INK);
+    for x in [-15.0, -5.0, 5.0, 15.0] { g.rect(x, 22.0, 7.0, 7.0, CREAM); }
+}
+
+fn live(g, block) {
+    // It keeps an eye on everybody.
+    let look = sin(block.time * 0.7 + block.luck) * 5.0;
+    for x in [-20.0, 20.0] { g.circ(x + look, -10.0, 5.0, INK); }
+}

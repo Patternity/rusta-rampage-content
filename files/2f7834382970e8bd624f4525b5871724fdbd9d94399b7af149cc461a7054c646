@@ -1,0 +1,16 @@
+let FRONT = rgb(0.68, 0.73, 0.8);
+let EDGE = rgb(0.42, 0.46, 0.56);
+let PAPER = rgb(0.97, 0.94, 0.86);
+
+fn draw(g, luck) {
+    for n in 0..3 {
+        let y = n * 31.0 - 31.0;
+        g.rect(0.0, y, 88.0, 27.0, EDGE);
+        g.rect(0.0, y - 1.5, 82.0, 21.0, FRONT);
+        g.rect(0.0, y - 4.0, 30.0, 9.0, PAPER);
+        g.line([-11.0, y + 6.0], [11.0, y + 6.0], 4.0, INK);
+    }
+    // Somebody was in a hurry.
+    let y = (luck % 3) * 31.0 - 44.0;
+    g.tri([18.0, y + 6.0], [36.0, y - 3.0], [38.0, y + 8.0], PAPER);
+}

@@ -1,0 +1,11 @@
+let DEEP = rgb(0.42, 0.72, 0.9);
+let SHINE = rgb(0.92, 0.99, 1.0);
+
+fn draw(g, luck) {
+    g.rect(0.0, 0.0, 78.0, 78.0, DEEP);
+    g.rect(-3.0, -3.0, 66.0, 66.0, rgb(0.6, 0.86, 0.97));
+    let x = noise(luck, 1) * 20.0 - 10.0;
+    g.line([x - 26.0, 14.0], [x + 6.0, -26.0], 7.0, SHINE);
+    g.line([x - 8.0, 20.0], [x + 16.0, -10.0], 4.0, SHINE);
+    for n in 0..3 { g.circ(noise(luck, n + 3) * 50.0 - 25.0, noise(luck, n + 6) * 50.0 - 25.0, 3.0, SHINE); }
+}

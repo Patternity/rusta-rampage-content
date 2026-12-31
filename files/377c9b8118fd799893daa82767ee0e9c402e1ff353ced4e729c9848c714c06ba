@@ -1,0 +1,22 @@
+let GLOW = rgb(1.0, 0.72, 0.2);
+let CRUST = rgb(0.4, 0.1, 0.08);
+
+fn draw(g, luck) {
+    for n in 0..4 {
+        let x = noise(luck, n) * 70.0 - 35.0;
+        let y = noise(luck, n + 4) * 70.0 - 35.0;
+        g.ell(x, y, 13.0 + noise(luck, n + 8) * 7.0, 8.0, CRUST);
+    }
+}
+
+fn live(g, block) {
+    for n in 0..3 {
+        let y = n * 30.0 - 30.0;
+        let x = sin(block.time * 0.7 + n * 2.0 + block.luck) * 14.0;
+        g.line([x - 16.0, y], [x + 16.0, y + 3.0], 4.0, GLOW);
+    }
+    let pop = fract(block.time * 0.45 + noise(block.luck, 12));
+    let x = noise(block.luck, 13) * 60.0 - 30.0;
+    let y = noise(block.luck, 14) * 60.0 - 30.0;
+    if pop < 0.8 { g.circ(x, y, 2.0 + pop * 11.0, GLOW); } else { g.arc(x, y, 12.0 + (pop - 0.8) * 30.0, 0.0, TAU, 2.5, GLOW); }
+}

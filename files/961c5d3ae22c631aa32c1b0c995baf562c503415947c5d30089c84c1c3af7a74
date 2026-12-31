@@ -1,0 +1,21 @@
+let WOOD = rgb(0.86, 0.45, 0.2);
+let DARK = rgb(0.62, 0.3, 0.15);
+let HOOP = rgb(0.3, 0.26, 0.34);
+
+fn draw(g, luck) {
+    g.circ(0.0, 0.0, 46.0, INK);
+    g.circ(0.0, 0.0, 41.0, HOOP);
+    g.circ(0.0, 0.0, 34.0, WOOD);
+    for x in [-20.0, -7.0, 7.0, 20.0] {
+        let y = sqrt(34.0 * 34.0 - x * x) - 1.5;
+        g.line([x, -y], [x, y], 3.0, DARK);
+    }
+}
+
+fn live(g, block) {
+    // Glows more, the closer it is to going off.
+    let hot = (1.0 - block.health) * (0.6 + 0.4 * sin(block.time * 12.0));
+    g.circ(0.0, 0.0, 17.0, INK);
+    g.circ(0.0, 0.0, 13.0, blend(GOLD, RED, hot));
+    g.tri([0.0, -10.0], [7.0, 6.0], [-7.0, 6.0], INK);
+}
