@@ -1,0 +1,10 @@
+// It flies to the right, with the tip behind.
+fn draw(g, shot) {
+    let g = g.rotated(PI / 2.0);
+    let r = shot.r;
+    g.circ(0.0, 2.0, r + 3.0, INK);
+    g.tri([-r - 1.0, 0.0], [r + 1.0, 0.0], [0.0, r * 2.0 + 5.0], INK);
+    g.tri([-r * 0.85, 4.0], [r * 0.85, 4.0], [0.0, r * 2.0], shot.color);
+    g.circ(0.0, 2.0, r, shot.color);
+    g.circ(-4.0, -2.0, r * 0.28, WHITE);
+}

@@ -1,0 +1,85 @@
+{
+  "format": 1,
+  "title": "break your way",
+  "floor": "carpet",
+  "scenery": "office",
+  "start": "offices",
+  "places": {
+    "S": "start",
+    "A": { "enemy": "meeting" },
+    "M": { "wall": "crate", "holds": {"mango": 1} },
+    "C": { "wall": "crate", "holds": {"snack": 5, "vibes": 2, "blaster": 3, "charm": 1, "trinket": 1, "grump": 3, "email": 2, "nothing": 2} },
+    "K": { "wall": "cabinet", "holds": {"blaster": 4, "meleepop": 3, "relic": 2, "trinket": 2, "charm": 2} }
+  },
+  "areas": {
+    "offices": {
+      "map": "offices",
+      "arena": "huge",
+      "level": 8,
+      "mix": { "grump": 2, "email": 2, "coffee": 3, "alarm": 3 },
+      "count": 80,
+      "goals": { "meetings": {"enemy": "meeting", "count": 8}, "snacks": {"collect": "mango", "count": 4} },
+      "portals": { "X": {"to": 0, "when": ["meetings"]} }
+    }
+  },
+  "maps": {
+    "offices": [
+      "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+      "rC.....CiC......s......Cb......Cr",
+      "r.......i.......s.......b.......r",
+      "r...A...i...A...s...A...b...A...r",
+      "r.......i.......s.......b.......r",
+      "rC....M.iK.....CsC.....CbC....MKr",
+      "rcccccccrsssssssrooooooorbbbbbbbr",
+      "r.......cC......bC.....CsC......r",
+      "r.......c.......b.......s.......r",
+      "r.......c.......b.......s.......r",
+      "r...S...c...A...b...A...s...A...r",
+      "r.......c.......b.......s.......r",
+      "r.......c.......b.......s.......r",
+      "r.......cC.....CbK....M.sC.....Cr",
+      "rbbbbbbbriiiiiiirbbbbbbbrsssssssr",
+      "rC.....CoK.....Ci......CbC.....Kr",
+      "r.......o.......i.......b.......r",
+      "r...A...o...A...i...A...b...A...r",
+      "r.......o.......i.......b.....X.r",
+      "rC......o.....MCiC.....CbC......r",
+      "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+    ]
+  },
+  "enemies": {
+    "grump": { "body": "blob", "color": "grey", "eyes": "angry", "mouth": "frown", "theme": "mood", "hp": 24, "size": 24, "speed": 105, "gait": "wobble" },
+    "email": { "body": "envelope", "color": "cream", "eyes": "angry", "mouth": "flat", "extras": ["badge"], "theme": "mail", "hp": 12, "size": 19, "speed": 205, "gait": "zigzag" },
+    "coffee": {
+      "body": "mug",
+      "color": "cream",
+      "eyes": "sleepy",
+      "mouth": "gasp",
+      "extras": ["steam"],
+      "theme": "coffee",
+      "hp": 34,
+      "size": 23,
+      "speed": 95,
+      "gait": "keep_distance",
+      "rest": 2,
+      "range": 620,
+      "attacks": [{"type": "fan", "shot": "coffee", "count": 1, "speed": 270}]
+    },
+    "alarm": {
+      "body": "alarm",
+      "color": "red",
+      "eyes": "angry",
+      "mouth": "gasp",
+      "theme": "sleep",
+      "hp": 42,
+      "size": 25,
+      "speed": 140,
+      "gait": "hop",
+      "rest": 2.4,
+      "range": 250,
+      "attacks": [{"type": "ring", "shot": "orb", "count": 9, "speed": 205}]
+    },
+    "meeting": { "body": "board", "color": "blue", "eyes": "angry", "mouth": "scowl", "theme": "office", "hp": 110, "size": 40, "speed": 62, "gait": "chase", "split": {"into": "follow_up", "count": 3} },
+    "follow_up": { "body": "card", "color": "sky", "eyes": "angry", "mouth": "flat", "theme": "office", "hp": 18, "size": 19, "speed": 165, "gait": "wobble" }
+  }
+}

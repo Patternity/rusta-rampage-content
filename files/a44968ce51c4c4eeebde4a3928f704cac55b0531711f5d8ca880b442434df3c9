@@ -1,0 +1,23 @@
+// A sign with two arrows, both of them point at its owner.
+fn draw(g, time) {
+    let g = g.scaled(1.0 + sin(time * 5.0) * 0.05);
+    g.circ(0, 0, 20, INK);
+    g.circ(0, 0, 17, rgb(1.0, 0.48, 0.24));
+    g.eye(-6.5, -3, 6, [sin(time * 2.0), 0.4]);
+    g.eye(6.5, -3, 6, [sin(time * 2.0), 0.4]);
+    g.arc(0, 4, 7, 0.3, PI - 0.3, 3, INK);
+}
+
+// Everybody look here.
+fn aura(g, time, left) {
+    let calm = clamp(left * 2.0, 0.0, 1.0);
+    for i in 0..2 {
+        let k = fract(time * 1.1 + i * 0.5);
+        g.arc(0, 0, 34 + k * 40, 0, TAU, 6 * (1.0 - k) + 1, fade(rgb(1.0, 0.48, 0.24), 0.7 * (1.0 - k) * calm));
+    }
+    for i in 0..4 {
+        let a = i * TAU / 4.0 + time * 0.8;
+        let r = 58 + sin(time * 8.0) * 5;
+        g.moved(cos(a) * r, sin(a) * r).rotated(a + PI).tri([9, 0], [-7, -8], [-7, 8], fade(GOLD, 0.85 * calm));
+    }
+}

@@ -1,0 +1,218 @@
+{
+  "events": [
+    {
+      "key": "new_year_hangover",
+      "name": "The Morning After",
+      "from": "01-01",
+      "to": "01-01",
+      "floor": "snow",
+      "visitors": {
+        "weight": 1,
+        "enemies": {
+          "hungover_santa": {
+            "body": "hungover_santa",
+            "color": "red",
+            "eyes": "sleepy",
+            "mouth": "gasp",
+            "theme": "home",
+            "hp": 6200,
+            "size": 78,
+            "speed": 120,
+            "gait": "wobble",
+            "rest": 1.4,
+            "attacks": [
+              {
+                "type": "beams",
+                "hands": 3,
+                "spread": 2.0944,
+                "color": "purple",
+                "secs": 3,
+                "long": true
+              },
+              {
+                "type": "fan",
+                "shot": "orb",
+                "count": 5,
+                "volleys": 2,
+                "speed": 225,
+                "spread": 0.24
+              }
+            ],
+            "boss": {
+              "title": "hungover santa",
+              "taunt": "ho... ho... hic!",
+              "farewell": "See you next year, mon!",
+              "shouts": [
+                "WHERE ARE MY REINDEER?",
+                "HIC!",
+                "WHO MOVED THE NORTH POLE?"
+              ],
+              "furious": "WHERE ARE MY PANTS?!",
+              "phases": [
+                {
+                  "below": 0.66,
+                  "rest": 1,
+                  "attacks": [
+                    {
+                      "type": "beams",
+                      "hands": 3,
+                      "spread": 2.0944,
+                      "color": "purple",
+                      "secs": 3.5,
+                      "long": true
+                    },
+                    {
+                      "type": "spiral",
+                      "shot": "orb",
+                      "arms": 3,
+                      "secs": 2.5,
+                      "speed": 205,
+                      "turn": 1.6
+                    },
+                    {
+                      "type": "charge",
+                      "times": 1
+                    }
+                  ]
+                },
+                {
+                  "below": 0.33,
+                  "rest": 0.85,
+                  "attacks": [
+                    {
+                      "type": "charge",
+                      "times": 3
+                    },
+                    {
+                      "type": "charge",
+                      "times": 2
+                    },
+                    {
+                      "type": "stomp",
+                      "shot": "orb",
+                      "count": 14
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "snowflake": {
+            "body": "star",
+            "color": "sky",
+            "eyes": "worried",
+            "mouth": "gasp",
+            "extras": [
+              "party_hat"
+            ],
+            "theme": "home",
+            "hp": 16,
+            "size": 20,
+            "speed": 120,
+            "gait": "zigzag"
+          }
+        },
+        "boss": {
+          "who": "hungover_santa",
+          "after": 6
+        }
+      },
+      "modifiers": [
+        "slow"
+      ],
+      "gift": "snowcat"
+    },
+    {
+      "key": "winter", "name": "Let It Slow", "from": "12-15", "to": "01-15",
+      "modifiers": ["slow"], "gift": "snowcat", "floor": "ocean",
+      "visitors": {
+        "weight": 1,
+        "enemies": {
+          "snowflake": { "body": "star", "color": "sky", "eyes": "worried", "mouth": "gasp", "extras": ["party_hat"], "theme": "home", "hp": 16, "size": 20, "speed": 120, "gait": "zigzag" },
+          "last_needle": {
+            "body": "bare_fir",
+            "color": "green",
+            "eyes": "angry",
+            "mouth": "teeth",
+            "theme": "home",
+            "hp": 6200,
+            "size": 78,
+            "speed": 105,
+            "gait": "wobble",
+            "rest": 1.25,
+            "attacks": [
+              {"type": "rain", "style": "bauble", "color": "purple", "secs": 2.4, "every": 0.8},
+              {"type": "fan", "shot": "needle", "count": 7, "volleys": 2, "speed": 270, "spread": 0.13},
+              {"type": "ring", "shot": "needle", "count": 14, "volleys": 2, "speed": 210}
+            ],
+            "trail": {"style": "litter", "every": 0.65},
+            "boss": {
+              "title": "the last needle",
+              "taunt": "the holidays are over",
+              "farewell": "Happy new year, mon!",
+              "shouts": ["I HATE JANUARY.", "JUST ONE MORE NEEDLE!"],
+              "furious": "I WAS BEAUTIFUL TWO WEEKS AGO!",
+              "phases": [
+                {
+                  "below": 0.75,
+                  "rest": 1.15,
+                  "attacks": [
+                    {"type": "fan", "shot": "hunter", "count": 3, "volleys": 2, "speed": 190, "spread": 0.4, "every": 0.7},
+                    {"type": "rain", "style": "bauble", "color": "purple", "secs": 2.6, "every": 0.65},
+                    {"type": "ring", "shot": "needle", "count": 15, "volleys": 2, "speed": 220}
+                  ]
+                },
+                {
+                  "below": 0.5,
+                  "rest": 1.05,
+                  "attacks": [
+                    {"type": "spiral", "shot": "needle", "arms": 3, "secs": 2.6, "speed": 210, "turn": 1.6},
+                    {"type": "fan", "shot": "hunter", "count": 3, "volleys": 3, "speed": 200, "spread": 0.45, "every": 0.7},
+                    {"type": "rain", "style": "bauble", "color": "purple", "secs": 2.6, "every": 0.55},
+                    {"type": "charge", "times": 1}
+                  ]
+                },
+                {
+                  "below": 0.25,
+                  "rest": 0.9,
+                  "attacks": [
+                    {"type": "charge", "times": 2},
+                    {"type": "ring", "shot": "needle", "count": 16, "volleys": 3, "speed": 220},
+                    {"type": "fan", "shot": "hunter", "count": 5, "volleys": 2, "speed": 205, "spread": 0.4, "every": 0.8},
+                    {"type": "spiral", "shot": "needle", "arms": 4, "secs": 2.4, "speed": 210, "turn": 1.6}
+                  ]
+                }
+              ],
+              "last": {"shout": "MAKE A WISH!", "shot": "ray", "color": "gold", "count": 5, "secs": 3.4, "speed": 430}
+            }
+          }
+        },
+        "boss": { "who": "last_needle", "after": 6, "trophy": "next_needle" }
+      }
+    },
+    {
+      "key": "spring", "name": "Everything Sprouts", "from": "03-20", "to": "04-10",
+      "modifiers": ["feast"], "gift": "sprout", "floor": "jungle"
+    },
+    {
+      "key": "summer", "name": "Out Of Office", "from": "07-01", "to": "07-31",
+      "modifiers": ["loud"], "gift": "surfsun", "floor": "sunset"
+    },
+    {
+      "key": "haunted", "name": "Night Of The Living Emails", "from": "10-24", "to": "11-07",
+      "level": "haunted_office", "gift": "ghostmail"
+    }
+  ],
+  "daily": [
+    { "level": "campaign", "modifiers": ["rush"] },
+    { "level": "campaign", "modifiers": ["hail", "feast"] },
+    { "level": "haunted_office", "modifiers": ["loud"] },
+    { "level": "campaign", "modifiers": ["crowd", "loud"] },
+    { "level": "haunted_office", "modifiers": ["feast"] }
+  ],
+  "weekly": [
+    { "level": "haunted_office", "modifiers": ["rush", "loud"] },
+    { "level": "campaign", "modifiers": ["crowd", "hail", "feast"] },
+    { "level": "campaign", "modifiers": ["rush", "crowd", "loud"] }
+  ]
+}

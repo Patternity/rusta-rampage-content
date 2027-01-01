@@ -1,0 +1,68 @@
+let CANDY = [rgb(1.0, 0.25, 0.35), rgb(1.0, 0.85, 0.2), rgb(0.25, 0.85, 0.45), rgb(0.3, 0.7, 1.0), rgb(0.85, 0.45, 1.0), rgb(1.0, 0.55, 0.2)];
+
+// Wrapped, with both ends twisted.
+fn sweet(g, x, y, turn, c) {
+    let g = g.moved(x, y).rotated(turn);
+    g.tri([-4, 0], [-11, -5], [-11, 5], c);
+    g.tri([4, 0], [11, -5], [11, 5], c);
+    g.circ(0, 0, 5.4, c);
+}
+
+fn draw(g, pop) {
+    g.line([-8, 0], [34, 0], 8, INK);
+    g.line([-7, 0], [34, 0], 4.4, WHITE);
+    for i in 0..5 {
+        g.line([-4 + i * 7, -1.8], [-1 + i * 7, 1.8], 2, RED);
+    }
+    g.circ(54, 0, 26, INK);
+    g.circ(54, 0, 23, WHITE);
+    let turn = pop.time * 0.9;
+    for i in 0..6 {
+        let c = CANDY[i];
+        // Every stripe winds from the middle to the edge.
+        for n in 0..5 {
+            let a = turn + i * TAU / 6.0 + n * 0.42;
+            g.circ(54 + cos(a) * (3 + n * 3.7), sin(a) * (3 + n * 3.7), 2.6 + n * 0.85, c);
+        }
+    }
+    g.arc(54, 0, 23, 0, TAU, 2.4, pop.color);
+    g.arc(54, 0, 17, PI + 0.4, PI + 1.3, 3.4, fade(WHITE, 0.8));
+    // A bow where the stick begins.
+    g.tri([30, 0], [22, -11], [34, -9], RED);
+    g.tri([30, 0], [22, 11], [34, 9], RED);
+    g.circ(30, 0, 3.4, GOLD);
+}
+
+// A glowing crescent from where the stroke began to where it is now.
+fn crescent(g, s, r, w, c) {
+    let from = s.arc * (s.faded * 0.8 - 0.5);
+    let step = (s.turn - from) / 8.0;
+    for i in 0..8 {
+        let k = (i + 1) / 8.0;
+        g.arc(0, 0, r, from + step * i, from + step * (i + 1) + 0.006, w * k, fade(c, s.fade * k));
+    }
+}
+
+fn swing(g, s) {
+    for i in 0..4 {
+        crescent(g, s, s.reach * (0.9 - i * 0.12), 11, CANDY[i]);
+    }
+    let many = if s.special { 9 } else { 4 };
+    for i in 0..many {
+        let a = s.turn - i * s.arc / (many + 1);
+        let r = s.reach * (0.82 + 0.25 * fract(i * 0.47) + s.faded * 0.2);
+        if i % 3 == 2 {
+            g.flower(cos(a) * r, sin(a) * r, 9, fade(CANDY[i % 6], s.fade), s.time * 5.0);
+        } else {
+            sweet(g, cos(a) * r, sin(a) * r, s.time * 8.0 + i, fade(CANDY[i % 6], s.fade));
+        }
+    }
+}
+
+// Sugar rush: sweets around a dizzy head.
+fn aura(g, pop) {
+    for i in 0..6 {
+        let a = i * TAU / 6.0 + pop.time * 3.2;
+        sweet(g, cos(a) * 46, sin(a) * 34, pop.time * 5.0 + i, fade(CANDY[i], 0.85));
+    }
+}

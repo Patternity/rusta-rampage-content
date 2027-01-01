@@ -1,0 +1,50 @@
+let IRON = rgb(0.3, 0.3, 0.38);
+let YOLK = rgb(1.0, 0.75, 0.15);
+
+fn draw(g, pop) {
+    g.line([-6, 0], [26, 0], 9, INK);
+    g.line([-5, 0], [25, 0], 5, pop.color);
+    g.circ(44, 0, 21, INK);
+    g.circ(44, 0, 18, IRON);
+    g.circ(44, 0, 14.5, rgb(0.2, 0.2, 0.27));
+    let wobble = sin(pop.time * 7.0) * 0.8;
+    g.ell(44, wobble, 11, 9.5, WHITE);
+    g.circ(39, 4 + wobble, 5, WHITE);
+    g.circ(45, wobble, 4.6, YOLK);
+    g.circ(43.6, wobble - 1.4, 1.3, WHITE);
+}
+
+// A glowing crescent from where the stroke began to where it is now.
+fn crescent(g, s, r, w, c) {
+    let from = s.arc * (s.faded * 0.8 - 0.5);
+    let step = (s.turn - from) / 8.0;
+    for i in 0..8 {
+        let k = (i + 1) / 8.0;
+        g.arc(0, 0, r, from + step * i, from + step * (i + 1) + 0.006, w * k, fade(c, s.fade * k));
+    }
+}
+
+fn swing(g, s) {
+    crescent(g, s, s.reach * 0.72, 30, s.color);
+    crescent(g, s, s.reach * 0.86, 7, WHITE);
+    let g = g.rotated(s.turn);
+    // Clang!
+    for i in 0..5 {
+        let a = (i - 2) * 0.35;
+        let far = s.reach * (0.8 + 0.25 * s.part);
+        g.line([cos(a) * far, sin(a) * far * 0.5], [cos(a) * (far + 14), sin(a) * (far + 14) * 0.5], 3.5, fade(GOLD, s.fade));
+    }
+    if s.special {
+        g.circ(s.reach * 0.8, 0, 26, fade(WHITE, s.fade * 0.8));
+        g.circ(s.reach * 0.8, 0, 12, fade(YOLK, s.fade));
+    }
+}
+
+// A frying sun.
+fn aura(g, pop) {
+    for i in 0..10 {
+        let a = i * TAU / 10.0 + pop.time * 1.5;
+        let r = 40 + sin(pop.time * 9.0 + i) * 4;
+        g.line([cos(a) * r, sin(a) * r], [cos(a) * (r + 11), sin(a) * (r + 11)], 4, fade(YOLK, 0.55));
+    }
+}

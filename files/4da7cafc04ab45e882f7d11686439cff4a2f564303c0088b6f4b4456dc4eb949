@@ -1,0 +1,19 @@
+// A crumpled sheet: still flying while `height` is above 0, then it lies in the way.
+let PAPER = rgb(0.98, 0.95, 0.87);
+
+fn draw(g, color, height) {
+    let fold = blend(color, INK, 0.3);
+    let p = if height > 0.0 { g.rotated(height * 0.05) } else { g };
+    for it in [[4, INK], [0, PAPER]] {
+        for a in 0..7 {
+            let t = a * TAU / 7.0;
+            let r = 15 + (a * 2.4).sin() * 3;
+            p.circ(t.cos() * r, t.sin() * r * 0.85, 11 + it[0], it[1]);
+        }
+        p.circ(0, 0, 17 + it[0], it[1]);
+    }
+    p.line([-16, -6], [-2, 3], 2.5, fold);
+    p.line([-2, 3], [6, -13], 2.5, fold);
+    p.line([-2, 3], [15, 9], 2.5, fold);
+    p.line([-12, 13], [-2, 3], 2.5, fold);
+}

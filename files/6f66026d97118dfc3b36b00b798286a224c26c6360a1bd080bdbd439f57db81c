@@ -1,0 +1,44 @@
+fn disc(g, x, y, r, turn, pop) {
+    g.circ(x, y, r + 3, INK);
+    g.circ(x, y, r, pop.tint);
+    for i in 0..3 {
+        let a = turn + i * TAU / 3.0;
+        g.ell(x + cos(a) * r * 0.55, y + sin(a) * r * 0.55, r * 0.26, r * 0.26, pop.color);
+    }
+    g.circ(x, y, r * 0.3, INK);
+    g.circ(x, y, r * 0.16, GOLD);
+}
+
+fn draw(g, pop) {
+    if pop.out > 0.0 {
+        g.line([0, 0], [pop.out, 0], 2.4, CREAM);
+        disc(g, pop.out, 0, 15, pop.time * 30.0, pop);
+    } else {
+        // Up and down while nothing happens.
+        let y = 12 + (sin(pop.time * 4.0) + 1.0) * 9;
+        g.line([6, 0], [6, y], 1.8, CREAM);
+        disc(g, 6, y, 10, pop.time * 9.0, pop);
+    }
+}
+
+fn swing(g, s) {
+    for i in 0..3 {
+        g.arc(s.far, 0, 20 + i * 5, s.time * 20.0 + i * 2.1, s.time * 20.0 + i * 2.1 + 2.2, 4 - i, fade(if i == 1 { WHITE } else { s.color }, s.fade));
+    }
+    for i in 1..5 {
+        g.circ(s.far - i * 16 * (if s.part < 0.5 { 1 } else { -1 }), 0, 9 - i * 1.6, fade(s.color, s.fade * (0.6 - i * 0.12)));
+    }
+    if s.special {
+        let a = s.part * TAU;
+        g.arc(0, 0, s.reach * 0.45, a - 1.8, a, 7, fade(GOLD, s.fade));
+    }
+}
+
+// The string draws a cradle.
+fn aura(g, pop) {
+    for i in 0..5 {
+        let a = i * TAU / 5.0 + pop.time * 2.0;
+        let b = a + TAU * 0.4;
+        g.line([cos(a) * 42, sin(a) * 42], [cos(b) * 42, sin(b) * 42], 2, fade(pop.tint, 0.55));
+    }
+}

@@ -1,0 +1,60 @@
+// The one who was here first. Her bag has seen many queues.
+let SKIN = rgb(0.99, 0.72, 0.56);
+let HAIR = rgb(0.78, 0.77, 0.83);
+let GREY = rgb(0.68, 0.67, 0.75);
+let SHOES = rgb(0.27, 0.24, 0.33);
+let BAG = rgb(0.9, 0.24, 0.3);
+
+fn outlined(g, x, y, rx, ry, c) {
+    g.ell(x, y, rx + 4, ry + 4, INK);
+    g.ell(x, y, rx, ry, c);
+}
+
+fn bag(g, swing) {
+    let b = g.rotated(swing);
+    b.arc(0, 14, 11, PI, TAU, 9.5, INK);
+    b.arc(0, 14, 11, PI, TAU, 4.5, BAG);
+    b.slab(0, 30, 36.5, 24.5, BAG);
+    b.rect(0, 22, 32, 3, fade(WHITE, 0.25));
+    b.slab(0, 27, 11, 7, GOLD);
+}
+
+fn draw(g, mood) {
+    let time = mood.time;
+    let hurry = 7.0 + mood.rage * 8.0;
+    g.layer("feet");
+    for s in [-1, 1] {
+        let step = max(0.0, (time * hurry + s * PI / 2.0).sin()) * 7.0;
+        outlined(g, s * 19, 64 - step, 15, 8, SHOES);
+    }
+    g.layer("hair behind");
+    outlined(g, 0, -72, 21, 18, HAIR);
+    g.ell(-6, -78, 8, 5, fade(WHITE, 0.3));
+    outlined(g, 0, -28, 46, 39, HAIR);
+    g.layer("dress");
+    outlined(g, 0, 34, 42, 30, mood.color);
+    g.ell(-14, 26, 17, 11, fade(WHITE, 0.1));
+    g.layer("head");
+    outlined(g, 0, -19, 37, 32, SKIN);
+    g.ell(-25, -5, 7, 4, fade(RED, 0.28));
+    g.ell(25, -5, 7, 4, fade(RED, 0.28));
+    g.layer("hair");
+    for s in [-1, 1] {
+        g.tri([0, -56], [s * 43, -28], [s * 33, -56], HAIR);
+        g.tri([0, -56], [s * 43, -28], [s * 15, -40], HAIR);
+        g.line([0, -55], [s * 20, -42], 3.5, INK);
+        g.line([s * 20, -42], [s * 39, -28], 3.5, INK);
+    }
+    g.ell(0, -58, 31, 8, HAIR);
+    g.line([0, -64], [0, -55], 3, fade(GREY, 0.9));
+    g.layer("collar");
+    for i in 0..5 { g.circ(i * 11 - 22, 17 - (i - 2) * (i - 2) * 1.2, 9, INK); }
+    for i in 0..5 { g.circ(i * 11 - 22, 17 - (i - 2) * (i - 2) * 1.2, 6, WHITE); }
+    g.rect(0, 12, 46, 7, WHITE);
+    g.layer("arms");
+    let fist = (time * hurry).sin() * (3.0 + mood.rage * 6.0);
+    outlined(g, -45, 24 + fist, 11, 11, SKIN);
+    g.layer("bag");
+    bag(g.moved(50, 22), (time * 4.0).sin() * (0.16 + mood.rage * 0.3));
+    outlined(g, 50, 21, 10.5, 10.5, SKIN);
+}

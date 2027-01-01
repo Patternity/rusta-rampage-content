@@ -1,0 +1,24 @@
+fn draw(g, time) {
+    let g = g.rotated(sin(time * 5.0) * 0.18);
+    for it in [[3.0, INK], [0.0, rgb(0.56, 0.89, 1.0)]] {
+        let grow = it[0];
+        g.circ(0, -6, 10 + grow, it[1]);
+        g.rect(0, 2, 20 + grow * 2, 16 + grow, it[1]);
+        g.ell(0, 11, 16 + grow, 4 + grow, it[1]);
+    }
+    g.circ(0, 17, 4.5, INK);
+    g.circ(0, 17, 2.6, GOLD);
+    // The peace sign on it.
+    g.arc(0, 0, 7, 0, TAU, 2, INK);
+    g.line([0, -7], [0, 7], 2, INK);
+    g.line([0, 0], [-5, 5], 2, INK);
+    g.line([0, 0], [5, 5], 2, INK);
+}
+
+fn aura(g, time, left) {
+    let k = 1.0 - clamp(left / 0.6, 0.0, 1.0);
+    for i in 0..4 {
+        let a = i * TAU / 4.0 + 0.6;
+        g.tune(cos(a) * (40 + k * 70), sin(a) * (40 + k * 70), time + i);
+    }
+}

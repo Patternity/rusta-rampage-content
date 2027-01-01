@@ -1,0 +1,5 @@
+fn draw(g, color, height) {
+    let g = g.rotated(height * 0.004);
+    g.slab(0.0, 0.0, 52.0, 34.0, color);
+    g.text("TODO", 0.0, 0.0, 11.0, INK);
+}

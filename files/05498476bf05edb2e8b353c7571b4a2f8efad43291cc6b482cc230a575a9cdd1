@@ -1,0 +1,16 @@
+fn draw(g, time) {
+    let g = g.rotated(sin(time * 2.0) * 0.12);
+    for it in [[15.0, INK], [9.5, rgb(1.0, 0.25, 0.25)]] {
+        g.arc(0, 3, 12, 0, PI, it[0], it[1]);
+        g.line([-12, 3], [-12, -12], it[0], it[1]);
+        g.line([12, 3], [12, -12], it[0], it[1]);
+    }
+    g.rect(-12, -12, 9.5, 7, WHITE);
+    g.rect(12, -12, 9.5, 7, WHITE);
+    let k = fract(time);
+    g.smiley(0, -18 + k * 12, 5, fade(GOLD, 1.0 - k * 0.5));
+}
+
+fn aura(g, time, left) {
+    g.arc(0, 0, 40, 0, TAU, 2, fade(RED, clamp(left, 0.0, 0.5)));
+}

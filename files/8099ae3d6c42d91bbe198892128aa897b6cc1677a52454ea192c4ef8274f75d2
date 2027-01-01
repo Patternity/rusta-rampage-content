@@ -1,0 +1,39 @@
+let STEEL = rgb(0.72, 0.76, 0.86);
+
+fn draw(g, pop) {
+    g.line([-10, 0], [44, 0], 9, INK);
+    g.line([-9, 0], [43, 0], 5, rgb(0.66, 0.42, 0.24));
+    g.rect(52, 0, 27, 44, INK);
+    g.rect(52, 0, 21, 38, STEEL);
+    g.rect(52, -16, 21, 6, pop.color);
+    g.rect(52, 16, 21, 6, pop.color);
+    g.rect(44.5, 0, 3, 26, fade(WHITE, 0.6));
+    g.smiley(53, 0, 8, GOLD);
+}
+
+fn swing(g, s) {
+    // Nothing to see until it lands.
+    let k = clamp((s.part - 0.65) / 0.35, 0.0, 1.0) * 0.5 + s.faded * 0.5;
+    if s.part < 0.65 { return; }
+    let x = s.reach * 0.62;
+    for i in 0..3 {
+        let r = s.reach * (0.25 + k * (0.55 - i * 0.14));
+        g.arc(x, 0, r, 0, TAU, 9 * (1.0 - k) + 2, fade(if i == 1 { WHITE } else { s.color }, s.fade * (1.0 - i * 0.25)));
+    }
+    let cracks = if s.special { 11 } else { 7 };
+    for i in 0..cracks {
+        let a = i * TAU / cracks + 0.3;
+        let r = s.reach * (0.3 + 0.35 * fract(i * 0.41));
+        let mid = [x + cos(a + 0.2) * r * 0.5, sin(a + 0.2) * r * 0.5];
+        g.line([x, 0], mid, 4, fade(INK, s.fade * 0.7));
+        g.line(mid, [x + cos(a) * r, sin(a) * r], 2.6, fade(s.color, s.fade));
+    }
+}
+
+// The floor hums along.
+fn aura(g, pop) {
+    for i in 0..2 {
+        let k = fract(pop.time * 1.4 + i * 0.5);
+        g.arc(0, 18, 20 + k * 36, 0, TAU, 5 * (1.0 - k) + 1, fade(GOLD, 0.6 * (1.0 - k)));
+    }
+}

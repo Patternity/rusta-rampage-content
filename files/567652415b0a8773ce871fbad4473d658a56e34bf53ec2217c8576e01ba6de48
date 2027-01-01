@@ -1,0 +1,59 @@
+// An office printer that has had enough. The sheet in its mouth is stuck for good.
+let SHELL = rgb(0.86, 0.84, 0.78);
+let SHADE = rgb(0.64, 0.62, 0.6);
+let DARK = rgb(0.27, 0.25, 0.35);
+let PAPER = rgb(0.99, 0.97, 0.91);
+
+fn draw(g, mood) {
+    let time = mood.time;
+    let heat = mood.heat;
+    let shell = blend(blend(SHELL, RED, heat * 0.55), mood.color, 0.22);
+    let shake = (time * 70.0).sin() * heat * 2.0;
+    g.layer("wheels");
+    for s in [-1, 1] {
+        g.circ(s * 38, 55, 10, INK);
+        g.circ(s * 38, 55, 5, SHADE);
+    }
+    g.layer("tray");
+    let p = g.moved(shake, 0);
+    for i in 0..3 {
+        let up = p.moved(i * 5 - 5, -62 - i * 3).rotated((i - 1) * 0.07 + (time * 3.0 + i).sin() * 0.02);
+        up.slab(0, 0, 54, 42, PAPER);
+        up.rect(0, -9, 36, 3, fade(DARK, 0.35));
+        up.rect(-4, -2, 28, 3, fade(DARK, 0.35));
+    }
+    g.layer("box");
+    p.slab(0, 4, 124, 92, shell);
+    p.slab(0, -44, 132, 14, blend(shell, INK, 0.28));
+    p.rect(0, 43, 118, 9, fade(INK, 0.16));
+    p.ell(-36, -26, 17, 6, fade(WHITE, 0.3));
+    g.layer("panel");
+    p.slab(44, -27, 24, 13, DARK);
+    let lamp = if heat > 0.0 || (time * 3.0).fract() < 0.5 { RED } else { rgb(0.4, 0.12, 0.16) };
+    p.circ(39, -27, 3.5, lamp);
+    p.circ(49, -27, 3, if heat > 0.0 { DARK } else { GREEN });
+    g.layer("slot");
+    p.slab(0, 24, 84, 22, DARK);
+    p.rect(0, 24, 78, 14, INK);
+    g.layer("stuck paper");
+    // It nearly comes out, and never does.
+    let tug = (time * 5.0).sin() * 3.0 + heat * 6.0;
+    let sheet = p.moved(3, 33);
+    for it in [[3.5, INK], [0, PAPER]] {
+        let o = it[0];
+        sheet.tri([-27 - o, -6 - o], [27 + o, -6 - o], [-21 - o, 17 + tug + o], it[1]);
+        sheet.tri([27 + o, -6 - o], [-21 - o, 17 + tug + o], [24 + o, 23 + tug + o], it[1]);
+    }
+    for i in 0..3 {
+        sheet.line([-19, 0 + i * 6], [-4, 3 + i * 6], 2, fade(DARK, 0.5));
+        sheet.line([-4, 3 + i * 6], [18, 0 + i * 6], 2, fade(DARK, 0.5));
+    }
+    if heat > 0.0 {
+        g.layer("smoke");
+        for i in 0..7 {
+            let k = (time * 1.3 + i / 7.0).fract();
+            let x = (i % 3 - 1) * 40 + (time * 3.0 + i * 2).sin() * 8;
+            g.circ(x, -60 - k * 60, 8 + k * 13, fade(blend(WHITE, DARK, 0.35), (1.0 - k) * heat * 0.75));
+        }
+    }
+}

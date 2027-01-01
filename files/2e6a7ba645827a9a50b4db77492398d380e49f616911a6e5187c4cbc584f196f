@@ -1,0 +1,9 @@
+// What is left of the hair, around both ears.
+fn draw(g, face, time) {
+    let u = face.eye_r;
+    for s in [-1, 1] {
+        g.ell(s * face.side * 1.06, face.eye_y - u * 0.3, u * 1.25, u * 1.75, INK);
+        g.ell(s * face.side * 1.06, face.eye_y - u * 0.3, u * 0.8, u * 1.3, rgb(0.33, 0.3, 0.42));
+    }
+    g.ell(-face.side * 0.35, face.top + u * 1.2, u * 1.1, u * 0.5, fade(WHITE, 0.45));
+}

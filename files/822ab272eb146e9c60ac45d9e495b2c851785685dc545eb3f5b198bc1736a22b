@@ -1,0 +1,16 @@
+// A sheet that came out wrong and holds a grudge.
+let PAPER = rgb(0.99, 0.97, 0.91);
+
+fn draw(g, mood) {
+    let flap = (mood.time * 9.0).sin();
+    g.layer("sheet");
+    for it in [[4, INK], [0, PAPER]] {
+        let o = it[0];
+        g.tri([-20 - o, -27 - o], [20 + o, -25 - o], [-22 - o, 23 + flap * 3 + o], it[1]);
+        g.tri([20 + o, -25 - o], [-22 - o, 23 + flap * 3 + o], [18 + o, 27 - flap * 3 + o], it[1]);
+    }
+    g.layer("stripe");
+    for i in 0..4 { g.rect(-3 + i * 2, -21 + i * 2.5, 26, 2, fade(INK, 0.3)); }
+    g.rect(0, 19, 30, 5, mood.color);
+    g.tri([9, -25], [20, -25], [20, -14], rgb(0.8, 0.76, 0.7));
+}

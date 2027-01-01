@@ -1,0 +1,8 @@
+// A ray of a star, as sharp as it looks.
+fn draw(g, shot) {
+    let r = shot.r;
+    for i in 1..4 { g.circ(-r * (1.0 + i * 0.9), 0, r * (0.6 - i * 0.13), fade(shot.color, 0.4 - i * 0.09)); }
+    g.tri([-r * 1.25, -r * 1.05], [-r * 1.25, r * 1.05], [r * 2.3, 0], INK);
+    g.tri([-r * 0.95, -r * 0.7], [-r * 0.95, r * 0.7], [r * 1.65, 0], shot.color);
+    g.tri([-r * 0.95, -r * 0.7], [-r * 0.95, 0], [r * 1.65, 0], blend(shot.color, WHITE, 0.45));
+}

@@ -1,0 +1,100 @@
+{
+  "like": 5,
+  "welcome": 0.55,
+  "journey": {
+    "areas": {"any": [{"from": 4, "to": 6}, {"from": 4, "to": 6}, {"from": 5, "to": 9}, {"from": 5, "to": 9}, {"from": 8, "to": 14}, {"from": 15, "to": 32}]},
+    "branches": 40,
+    "shortcuts": 20,
+    "locks": 70,
+    "keys": 20,
+    "home": 45,
+    "level": [1, 12],
+    "hard": ["r", "y"],
+    "cache": {
+      "wall": {"any": ["crate", "crate", "cabinet"]},
+      "holds": {"snack": 6, "vibes": 3, "blaster": 3, "charm": 1, "relic": 1, "trinket": 2, "meleepop": 2, "walker": 4, "nothing": 2}
+    },
+    "scenes": [
+      {
+        "weight": 3,
+        "layout": "field",
+        "arena": {"any": ["big", "cozy"]},
+        "count": {"from": 14, "to": 26},
+        "task": "everybody",
+        "caches": {"from": 1, "to": 4}
+      },
+      {
+        "weight": 3,
+        "layout": "maze",
+        "arena": {"any": ["big", "huge"]},
+        "count": {"from": 14, "to": 30},
+        "task": {"collect": "mango", "count": {"from": 2, "to": 4}},
+        "guards": {"from": 1, "to": 4},
+        "caches": {"from": 1, "to": 5},
+        "hidden": 20,
+        "gaps": 12
+      },
+      {
+        "weight": 3,
+        "layout": "rooms",
+        "arena": {"any": ["big", "huge"]},
+        "count": {"from": 12, "to": 28},
+        "task": {"enemy": "giant", "count": {"from": 3, "to": 6}},
+        "bonus": {"collect": "mango", "count": {"from": 1, "to": 3}},
+        "guards": {"from": 4, "to": 8},
+        "caches": {"from": 3, "to": 8},
+        "hidden": 80,
+        "gaps": 25,
+        "solid": 15
+      },
+      {
+        "weight": 2,
+        "layout": "rooms",
+        "arena": "big",
+        "count": {"from": 10, "to": 22},
+        "task": {"collect": "vibes", "count": {"from": 3, "to": 5}},
+        "guards": {"from": 1, "to": 4},
+        "caches": {"from": 2, "to": 5},
+        "hidden": 100,
+        "gaps": 35,
+        "solid": 10
+      },
+      {
+        "weight": 2,
+        "layout": "field",
+        "arena": {"any": ["cozy", "big"]},
+        "count": {"from": 8, "to": 14},
+        "task": {"survive": {"from": 25, "to": 50}},
+        "caches": {"from": 0, "to": 3}
+      },
+      {
+        "weight": 2,
+        "layout": "field",
+        "arena": {"any": ["big", "huge"]},
+        "count": {"from": 10, "to": 20},
+        "task": {"collect": "vibes", "count": {"from": 3, "to": 6}},
+        "bonus": "everybody",
+        "guards": {"from": 1, "to": 3},
+        "caches": {"from": 1, "to": 4},
+        "hidden": 40
+      },
+      {"weight": 1, "layout": "stage", "arena": "big", "count": 0, "task": "boss", "caches": {"from": 1, "to": 3}}
+    ],
+    "finales": [
+      {"weight": 3, "layout": "stage", "arena": "big", "count": {"from": 0, "to": 12}, "task": "boss", "caches": {"from": 1, "to": 3}},
+      {
+        "weight": 1,
+        "layout": "rooms",
+        "arena": "huge",
+        "count": {"from": 10, "to": 20},
+        "task": "boss",
+        "bonus": {"collect": "mango", "count": 3},
+        "guards": {"from": 2, "to": 5},
+        "caches": {"from": 3, "to": 6},
+        "hidden": 60,
+        "gaps": 40,
+        "solid": 5
+      }
+    ]
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "grades": [
+    { "name": "", "color": "#fff5db", "power": 1, "price": 0 },
+    { "name": "fresh", "color": "#33d15c", "power": 1.1, "price": 25000 },
+    { "name": "groovy", "color": "#66bfff", "power": 1.28, "price": 60000 },
+    { "name": "royal", "color": "#cc73ff", "power": 1.5, "price": 150000 },
+    { "name": "epic", "color": "#ff8c26", "power": 1.8, "price": 350000 },
+    { "name": "legendary", "color": "hues 0.6", "power": 2.2, "price": 800000 }
+  ],
+  "frames": [
+    {
+      "key": "blaster", "name": "blaster", "pitch": 1,
+      "pattern": { "bolts": 1, "delay": 0.155, "spread": 0.11, "jitter": 0.025 },
+      "fair": { "bolt": 1.03, "bubble": 1, "vinyl": 0.54, "rubber": 0.66, "wave": 0.97, "mango": 0.93, "laser": 0.9, "petal": 0.93, "firework": 0.91, "smoke": 0.9 }
+    },
+    {
+      "key": "twins", "name": "twins", "pitch": 1,
+      "pattern": { "bolts": 2, "delay": 0.2, "spread": 0.02, "gap": 17, "jitter": 0.025 },
+      "fair": { "bolt": 1.01, "bubble": 0.95, "vinyl": 0.54, "rubber": 0.69, "wave": 0.94, "mango": 0.95, "laser": 0.89, "petal": 0.94, "firework": 0.89, "smoke": 0.9 }
+    },
+    {
+      "key": "shaker", "name": "shaker", "pitch": 0.72,
+      "pattern": { "bolts": 6, "delay": 0.5, "spread": 0.1, "jitter": 0.08, "life": 0.62, "haste": [0.8, 1.1] },
+      "with": { "bubble": { "bolts": 12, "delay": 0.5, "spread": 0.055, "jitter": 0.1, "life": 0.8, "haste": [0.55, 1.2] } },
+      "fair": { "bolt": 1.21, "bubble": 1.17, "vinyl": 0.62, "rubber": 0.79, "wave": 1.03, "mango": 1.08, "laser": 1.09, "petal": 1.11, "firework": 0.86, "smoke": 0.92 }
+    },
+    {
+      "key": "bongo", "name": "bongo", "pitch": 1.15,
+      "pattern": { "bolts": 1, "delay": 0.18, "spread": 0.11, "jitter": 0.025, "rhythm": [0.4, 0.4, 2.2] },
+      "fair": { "bolt": 1.05, "bubble": 0.97, "vinyl": 0.51, "rubber": 0.69, "wave": 1.03, "mango": 0.94, "laser": 0.9, "petal": 0.96, "firework": 0.91, "smoke": 0.94 }
+    },
+    {
+      "key": "minigun", "name": "minigun", "pitch": 1.35,
+      "pattern": { "bolts": 1, "delay": 0.045, "spread": 0.11, "jitter": 0.05, "size": 0.75, "spin_up": 0.3 },
+      "fair": { "bolt": 1, "bubble": 0.99, "vinyl": 0.51, "rubber": 0.69, "wave": 1.01, "mango": 0.92, "laser": 0.88, "petal": 0.94, "firework": 0.91, "smoke": 0.89 }
+    },
+    {
+      "key": "tuba", "name": "tuba", "pitch": 0.5,
+      "pattern": { "bolts": 1, "delay": 0.6, "spread": 0.11, "jitter": 0.025, "speed": 0.85, "life": 1.15, "size": 2.1 },
+      "fair": { "bolt": 1.12, "bubble": 0.92, "vinyl": 0.46, "rubber": 0.61, "wave": 0.91, "mango": 0.95, "laser": 0.91, "petal": 1.01, "firework": 0.87, "smoke": 0.84 }
+    },
+    {
+      "key": "trident", "name": "trident", "pitch": 0.9,
+      "pattern": { "bolts": 3, "delay": 0.24, "spread": 0.3, "jitter": 0.025 },
+      "fair": { "bolt": 1.63, "bubble": 1.35, "vinyl": 0.74, "rubber": 0.98, "wave": 1.27, "mango": 1.36, "laser": 1.5, "petal": 1.38, "firework": 0.85, "smoke": 1.13 }
+    },
+    {
+      "key": "apparatus", "name": "apparatus", "pitch": 0.62,
+      "pattern": { "bolts": 1, "delay": 0.3, "spread": 0.11, "jitter": 0.05, "size": 1.3, "cloud": 0.3 },
+      "fair": { "bolt": 0.95, "bubble": 0.88, "vinyl": 0.48, "rubber": 0.61, "wave": 0.83, "mango": 0.85, "laser": 0.82, "petal": 0.87, "firework": 0.8, "smoke": 0.78 }
+    }
+  ],
+  "ammo": [
+    { "key": "bolt", "name": "chill", "color": "roots 0.8", "speed": 880, "life": 1.1, "radius": 7.5 },
+    { "key": "bubble", "name": "bubble", "color": "#80d9ff", "speed": 760, "life": 1.7, "radius": 13, "pierce": 1, "pace": 0.6, "sizes": [0.65, 1.35], "glow": 0.13, "pops": true,
+      "tricks": { "drag": 0.9 } },
+    { "key": "vinyl", "name": "vinyl", "color": "#735999", "speed": 900, "life": 1.7, "radius": 11, "pierce": 99,
+      "tricks": { "returns": { "after": 0.55, "speed": 950 } } },
+    { "key": "rubber", "name": "rubber", "color": "#ff80bf", "speed": 800, "life": 1.3, "radius": 9, "bounce": 2,
+      "tricks": { "off_walls": true } },
+    { "key": "wave", "name": "wavy", "color": "#33d9bf", "speed": 880, "life": 1.1, "radius": 9, "pierce": 1,
+      "tricks": { "swing": { "rate": 15, "wide": 0.75 } } },
+    { "key": "mango", "name": "mango", "color": "#ff9e1a", "speed": 700, "life": 1.2, "radius": 10,
+      "tricks": { "bursts": [{ "splash": { "radius": 78, "power": 0.6 } }] } },
+    { "key": "laser", "name": "disco", "color": "#ff4099", "speed": 1500, "life": 0.65, "radius": 6, "pierce": 2 },
+    { "key": "petal", "name": "flower", "color": "#33d15c", "speed": 760, "life": 1.1, "radius": 9,
+      "tricks": { "bursts": [{ "petals": { "count": 4, "power": 0.35, "speed": 520, "life": 0.42 } }] } },
+    { "key": "firework", "name": "firework", "color": "#f2383d", "speed": 300, "life": 1.4, "radius": 9, "pace": 2.3333333,
+      "tricks": { "homing": 4.8, "thrust": { "force": 1100, "top": 1000 }, "bursts": [{ "splash": { "radius": 95, "power": 0.6, "sparks": true } }] } },
+    { "key": "smoke", "name": "smoky", "color": "#bfd9bf", "speed": 560, "life": 1.5, "radius": 9, "pierce": 99, "pace": 0.7,
+      "tricks": { "drag": 0.7, "grow": 24, "over_walls": true } }
+  ],
+  "progress": [
+    { "wave": 1, "better": [0.06, 0.008, 0.001], "glitches": [0.003, 0.00004, 0.000004] },
+    { "wave": 3, "better": [0.2, 0.03, 0.004], "glitches": [0.005, 0.0001, 0.00001] },
+    { "wave": 5, "better": [0.38, 0.1, 0.015], "glitches": [0.009, 0.0002, 0.00002] },
+    { "wave": 7, "better": [0.45, 0.22, 0.05, 0.005], "glitches": [0.014, 0.0005, 0.00005] },
+    { "wave": 9, "better": [0.42, 0.32, 0.11, 0.015], "glitches": [0.02, 0.0009, 0.0001] },
+    { "wave": 11, "better": [0.36, 0.37, 0.18, 0.04], "glitches": [0.026, 0.0014, 0.0002] }
+  ],
+  "glitches": {
+    "color": "hues 1.6",
+    "rarity": [200000, 400000, 600000],
+    "list": [
+      { "key": "turbo", "name": "turbo", "about": "fires {rate}% faster", "weight": 10, "price": 3,
+        "does": { "rate": 2.2 } },
+      { "key": "giant", "name": "giant", "about": "huge shots go through {pierce} more", "weight": 10, "price": 2.5,
+        "does": { "size": 2.2, "damage": 1.5, "pierce": 3 } },
+      { "key": "magnetic", "name": "magnetic", "about": "no bad vibe gets away", "weight": 10, "price": 2.5,
+        "does": { "homing": 12, "damage": 1.3, "reach": 1.5 } },
+      { "key": "bouncy", "name": "bouncy", "about": "bounces off everything, {bounce} times", "weight": 10, "price": 2,
+        "does": { "bounce": 8, "reach": 2.5, "tricks": { "off_walls": true } } },
+      { "key": "ghostly", "name": "ghostly", "about": "flies through walls and {pierce} more", "weight": 10, "price": 2,
+        "does": { "pierce": 8, "reach": 1.5, "damage": 1.3, "tricks": { "over_walls": true } } },
+      { "key": "homesick", "name": "homesick", "about": "always comes back", "weight": 8, "price": 2,
+        "does": { "pierce": 40, "tricks": { "returns": { "after": 0.6, "speed": 1100 } } } },
+      { "key": "popcorn", "name": "popcorn", "about": "every shot pops into six more", "weight": 8, "price": 2,
+        "does": { "tricks": { "bursts": [{ "petals": { "count": 6, "power": 1.2, "speed": 560, "life": 0.55 } }] } } },
+      { "key": "party", "name": "party", "about": "every shot ends in fireworks", "weight": 8, "price": 2,
+        "does": { "tricks": { "bursts": [{ "splash": { "radius": 130, "power": 1.6, "sparks": true } }] } } },
+      { "key": "choir", "name": "choir", "about": "{bolts} more voices", "weight": 6, "price": 3.5,
+        "does": { "bolts": 4, "volley": 2.6 } },
+      { "key": "dizzy", "name": "dizzy", "about": "{bolts} more, and nobody knows where to", "weight": 8, "price": 3,
+        "does": { "bolts": 2, "volley": 2.2, "fat": 4, "tricks": { "swing": { "rate": 12, "wide": 1.1 } } } },
+      { "key": "jackpot", "name": "jackpot", "about": "every fifth shot hits {lucky} times harder", "weight": 6, "price": 3.5,
+        "does": { "lucky": { "chance": 0.2, "damage": 8 } } },
+      { "key": "icy", "name": "icy", "about": "bad vibes move in slow motion", "weight": 5, "price": 2,
+        "does": { "chill": 0.7, "damage": 1.2 } },
+      { "key": "padded", "name": "padded", "about": "shrugs off a hit every {guard} seconds", "weight": 5, "price": 2.5,
+        "does": { "guard": 15, "damage": 1.2 } }
+    ],
+    "together": [
+      { "of": ["magnetic", "homesick"], "price": 1.4, "chance": 0.3 },
+      { "of": ["magnetic", "vinyl"], "price": 2, "chance": 0.3 },
+      { "of": ["magnetic", "choir"], "price": 1.5, "chance": 0.4 },
+      { "of": ["magnetic", "turbo"], "price": 1.3, "chance": 0.5 },
+      { "of": ["magnetic", "dizzy"], "price": 1.3, "chance": 0.5 },
+      { "of": ["magnetic", "giant"], "price": 1.2 },
+      { "of": ["magnetic", "jackpot"], "price": 1.2 },
+      { "of": ["magnetic", "minigun"], "price": 1.2, "chance": 0.7 },
+      { "of": ["magnetic", "shaker"], "price": 1.2 },
+      { "of": ["magnetic", "trident"], "price": 1.4, "chance": 0.6 },
+      { "of": ["choir", "jackpot"], "price": 1.5, "chance": 0.3 },
+      { "of": ["choir", "turbo"], "price": 1.4, "chance": 0.4 },
+      { "of": ["choir", "dizzy"], "price": 1.4, "chance": 0.4 },
+      { "of": ["choir", "giant"], "price": 1.3, "chance": 0.5 },
+      { "of": ["jackpot", "turbo"], "price": 1.4, "chance": 0.4 },
+      { "of": ["jackpot", "dizzy"], "price": 1.3, "chance": 0.5 },
+      { "of": ["jackpot", "giant"], "price": 1.2 },
+      { "of": ["jackpot", "minigun"], "price": 1.2 },
+      { "of": ["homesick", "choir"], "price": 1.2 },
+      { "of": ["homesick", "jackpot"], "price": 1.2 },
+      { "of": ["homesick", "minigun"], "price": 1.2 },
+      { "of": ["popcorn", "firework"], "price": 1.3 },
+      { "of": ["homesick", "vinyl"], "price": 0.5 },
+      { "of": ["homesick", "laser"], "price": 0.5 },
+      { "of": ["bouncy", "rubber"], "price": 0.7 },
+      { "of": ["bouncy", "wave"], "price": 0.7 },
+      { "of": ["ghostly", "smoke"], "price": 0.6 },
+      { "of": ["ghostly", "vinyl"], "price": 0.7 },
+      { "of": ["bouncy", "ghostly"], "price": 0.7 },
+      { "of": ["homesick", "bouncy"], "price": 0.7 },
+      { "of": ["homesick", "ghostly"], "price": 0.7 },
+      { "of": ["popcorn", "party"], "price": 0.7 },
+      { "of": ["icy", "padded"], "price": 0.8 }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+fn draw(g, time) {
+    let bounce = sin(time * 6.0) * 0.08;
+    let g = g.stretched(1.0 + bounce, 1.0 - bounce);
+    g.heart(0, 0, 21, INK);
+    g.heart(0, 0, 17, rgb(1.0, 0.36, 0.54));
+    g.ell(-7, -6, 3.5, 5, fade(WHITE, 0.75));
+    // A patch.
+    g.rect(6, 3, 9, 7, rgb(1.0, 0.75, 0.55));
+    g.line([3, 3], [9, 3], 1.4, INK);
+}
+
+// A rubber shell that wobbles after every hit.
+fn aura(g, time, left) {
+    let k = clamp(left / 0.6, 0.0, 1.0);
+    let wobble = sin(time * 38.0) * 0.16 * k;
+    let g = g.stretched(1.0 + wobble, 1.0 - wobble);
+    g.circ(0, 0, 46, fade(rgb(1.0, 0.36, 0.54), 0.25 * k));
+    g.arc(0, 0, 46, 0, TAU, 5, fade(rgb(1.0, 0.6, 0.72), 0.9 * k));
+    g.arc(0, 0, 38, PI + 0.4, PI + 1.4, 5, fade(WHITE, 0.8 * k));
+}

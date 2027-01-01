@@ -1,0 +1,7 @@
+let PAPER = rgb(0.98, 0.95, 0.88);
+
+fn draw(g, shot) {
+    let r = shot.r;
+    g.slab(0.0, 0.0, r * 1.8, r * 1.9, PAPER);
+    g.rect(0.0, -r * 0.65, r * 1.8, r * 0.6, blend(shot.color, INK, 0.15));
+}

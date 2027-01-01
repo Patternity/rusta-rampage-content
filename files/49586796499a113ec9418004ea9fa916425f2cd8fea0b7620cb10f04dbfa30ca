@@ -1,0 +1,49 @@
+let BLADE = shape([[14, -3.4, true], [60, -6], [84, -13, true], [70, 0], [44, 3.4], [14, 3.4, true]]);
+let SHINE = shape([[16, -1.6, true], [58, -3.6], [77, -9, true], [60, -1.6], [40, 0.6], [16, 0.6, true]]);
+
+fn draw(g, pop) {
+    g.line([-12, 0], [11, 0], 8, INK);
+    g.line([-11, 0], [10, 0], 4.6, pop.color);
+    for i in 0..4 {
+        g.line([-9 + i * 5, -2], [-7 + i * 5, 2], 1.6, INK);
+    }
+    g.outline(BLADE, INK);
+    g.outline(SHINE, rgb(0.85, 0.95, 1.0));
+    g.ell(12.5, 0, 3.4, 8, INK);
+    g.ell(12.5, 0, 1.8, 6, GOLD);
+    let glint = fract(pop.time * 0.5) * 3.0;
+    if glint < 1.0 {
+        g.circ(18 + glint * 50, -2 - glint * 4, 2.4, WHITE);
+    }
+}
+
+// A glowing crescent from where the stroke began to where it is now.
+fn crescent(g, s, r, w, c) {
+    let from = s.arc * (s.faded * 0.8 - 0.5);
+    let step = (s.turn - from) / 8.0;
+    for i in 0..8 {
+        let k = (i + 1) / 8.0;
+        g.arc(0, 0, r, from + step * i, from + step * (i + 1) + 0.006, w * k, fade(c, s.fade * k));
+    }
+}
+
+fn swing(g, s) {
+    crescent(g, s, s.reach * 0.84, 15, s.color);
+    crescent(g, s, s.reach * 0.9, 5, WHITE);
+    crescent(g, s, s.reach * 0.68, 2.5, s.color);
+    let petals = if s.special { 9 } else { 3 };
+    for i in 0..petals {
+        let a = s.turn - (i + 1) * s.arc / (petals + 2);
+        let r = s.reach * (0.75 + 0.3 * fract(i * 0.37) + s.faded * 0.2);
+        g.ell(cos(a) * r, sin(a) * r, 5, 3, fade(rgb(1.0, 0.65, 0.8), s.fade));
+    }
+}
+
+// Petals in the wind.
+fn aura(g, pop) {
+    for i in 0..8 {
+        let a = i * 0.8 + pop.time * 2.4;
+        let r = 36 + 10 * sin(pop.time * 2.0 + i * 2.1);
+        g.moved(cos(a) * r, sin(a) * r * 0.8).rotated(a * 2.0).ell(0, 0, 5, 2.6, fade(rgb(1.0, 0.65, 0.8), 0.8));
+    }
+}

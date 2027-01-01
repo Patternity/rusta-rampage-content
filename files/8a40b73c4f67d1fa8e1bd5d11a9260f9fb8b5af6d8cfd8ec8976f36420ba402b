@@ -1,0 +1,8 @@
+let PAPER = rgb(1.0, 0.93, 0.62);
+
+fn draw(g, shot) {
+    let r = shot.r;
+    g.slab(0.0, 0.0, r * 2.3, r * 1.5, PAPER);
+    g.line([-r * 0.55, -r * 0.7], [-r * 0.55, r * 0.7], r * 0.14, fade(INK, 0.5));
+    g.text("99", r * 0.3, r * 0.05, r * 0.95, blend(shot.color, INK, 0.2));
+}

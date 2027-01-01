@@ -1,0 +1,103 @@
+{
+  "every": 34,
+  "auto": 0.35,
+  "aimed": 2,
+  "dash": 2.2,
+  "parry": 0.4,
+  "overdrive": { "name": "vibe overdrive", "secs": 7, "rate": 1.7, "dash_wait": 0.5, "breath": 0.5 },
+  "charms": {
+    "every": 48,
+    "list": [
+      {
+        "key": "look", "name": "look at me, bro!", "about": "every {taunt_every} s all eyes on you, for {taunt_secs} s", "joke": "main character energy, now portable.",
+        "color": "#ff7a3d", "sparks": ["star", "smile"], "rings": 2,
+        "feats": { "taunt": { "every": [16, 15, 14, 13, 12], "secs": [3.5, 3.8, 4.2, 4.6, 5], "radius": [300, 320, 340, 360, 400], "armor": [0.5, 0.5, 0.6, 0.6, 0.67], "safe": [0, 0, 0, 0, 1] } }
+      },
+      {
+        "key": "bell", "name": "peace bell", "about": "rings everybody away every {shove_every} s", "joke": "personal space, in g major.",
+        "color": "#8fe3ff", "sparks": ["note"], "rings": 3,
+        "feats": { "shove": { "every": [9, 8.5, 8, 7, 6], "radius": [150, 160, 170, 185, 200], "force": [620, 660, 700, 760, 850] } }
+      },
+      {
+        "key": "tooth", "name": "lucky tooth", "about": "{chance}% of strokes hit {lucky} times harder", "joke": "the tooth fairy wants it back.",
+        "color": "#fff3c4", "sparks": ["star"],
+        "does": { "lucky": { "chance": [0.1, 0.12, 0.14, 0.16, 0.2], "damage": 2.5 } }
+      },
+      {
+        "key": "heart", "name": "rubber heart", "about": "bounces off a hit every {guard} s", "joke": "been hurt before. bounced back.", "says": "boing!",
+        "color": "#ff5c8a", "sparks": ["heart"], "rings": 2,
+        "does": { "guard": [32, 30, 28, 25, 22] }
+      },
+      {
+        "key": "beads", "name": "boom beads", "about": "a much bigger stroke every {wide_every} s", "joke": "grandma called them festive.",
+        "color": "hues 0.7", "sparks": ["dot", "flower", "star"], "rings": 1,
+        "feats": { "wide": { "every": [6, 5.5, 5, 4.5, 4], "arc": 2, "reach": [1.3, 1.33, 1.36, 1.4, 1.5] } }
+      },
+      {
+        "key": "spring", "name": "turbo spring", "about": "strokes that hit bring the dash {spring_cut} s closer", "joke": "fell off a mattress. no regrets.",
+        "color": "#9dff6b", "sparks": ["star"],
+        "feats": { "spring": { "every": 0.5, "cut": [0.15, 0.18, 0.21, 0.25, 0.3] } }
+      },
+      {
+        "key": "sweet", "name": "sweet tooth", "about": "{sweet}% of those you strike down leave a snack", "joke": "the dentist says hi.",
+        "color": "#ff9de2", "sparks": ["candy", "heart"],
+        "feats": { "sweet": [0.03, 0.035, 0.04, 0.05, 0.06] }
+      },
+      {
+        "key": "magnet", "name": "vibe magnet", "about": "bad vibes and presents prefer you", "joke": "attractive, in the worst way.",
+        "color": "#ff4040", "sparks": ["dot", "star"],
+        "feats": { "magnet": { "radius": [380, 400, 420, 450, 500], "seems": [0.5, 0.47, 0.44, 0.4, 0.33], "presents": [1.3, 1.4, 1.5, 1.7, 2] } }
+      }
+    ]
+  },
+  "list": [
+    {
+      "key": "pan", "name": "frying pan", "about": "serves good moods, sunny side up.", "color": "#ffb347", "pitch": 0.85, "fair": 1.03,
+      "stroke": { "secs": 0.15, "rest": 0.33, "arc": 1.9, "reach": 104, "width": 22, "knock": 460 },
+      "sparks": ["star", "dot"],
+      "special": { "name": "sunny side up", "every": 3, "power": 1.6, "reach": 1.3, "arc": 1.3, "tricks": { "bursts": [{ "splash": { "radius": 80, "power": 0.4, "sparks": true } }] } }
+    },
+    {
+      "key": "bat", "name": "baseball bat", "about": "sends bad vibes out of the park.", "color": "#ff5a4d", "pitch": 0.95, "fair": 1.04,
+      "stroke": { "secs": 0.17, "rest": 0.38, "arc": 2.3, "reach": 122, "width": 20, "knock": 820 },
+      "sparks": ["star", "note"],
+      "special": { "name": "home run", "every": 3, "power": 1.8, "reach": 1.3, "arc": 1.3 }
+    },
+    {
+      "key": "katana", "name": "katana", "about": "cuts nothing but the tension.", "color": "#7df0ff", "pitch": 1.7, "fair": 0.97,
+      "stroke": { "secs": 0.1, "rest": 0.17, "arc": 2, "reach": 132, "width": 16, "knock": 150 },
+      "sparks": ["flower", "dot"],
+      "special": { "name": "petal storm", "every": 4, "power": 1.5, "reach": 1.35, "arc": 1.5, "tricks": { "bursts": [{ "petals": { "count": 5, "power": 0.25, "speed": 520, "life": 0.35 } }] } }
+    },
+    {
+      "key": "hammer", "name": "hammer", "about": "good vibes, delivered in one piece.", "color": "#ffd94d", "pitch": 0.5, "fair": 0.93,
+      "stroke": { "motion": "smash", "secs": 0.34, "rest": 0.56, "arc": 1, "reach": 124, "width": 34, "knock": 700, "tricks": { "bursts": [{ "splash": { "radius": 95, "power": 0.45 } }] } },
+      "sparks": ["star", "ring"],
+      "special": { "name": "bass drop", "every": 2, "power": 1.5, "reach": 1.35, "arc": 1.8, "tricks": { "bursts": [{ "splash": { "radius": 150, "power": 0.3, "sparks": true } }] } }
+    },
+    {
+      "key": "staff", "name": "magic staff", "about": "abra, cadabra, calm down.", "color": "#b48cff", "pitch": 1.25, "fair": 0.82,
+      "stroke": { "secs": 0.18, "rest": 0.4, "arc": 0.7, "reach": 176, "width": 24, "knock": 260, "tricks": { "bursts": [{ "splash": { "radius": 62, "power": 0.4, "sparks": true } }] } },
+      "sparks": ["star", "smile"],
+      "special": { "name": "mood swing", "every": 3, "power": 1.5, "reach": 1.25, "arc": 2, "tricks": { "bursts": [{ "petals": { "count": 6, "power": 0.25, "speed": 420, "life": 0.5 } }] } }
+    },
+    {
+      "key": "gloves", "name": "boxing gloves", "about": "hugs, but really fast.", "color": "#ff4d6a", "pitch": 1.4, "fair": 1.03,
+      "stroke": { "secs": 0.08, "rest": 0.12, "arc": 0.35, "reach": 104, "width": 24, "knock": 190 },
+      "sparks": ["heart", "star"],
+      "special": { "name": "group hug", "every": 5, "power": 2.2, "reach": 1.4, "arc": 3, "tricks": { "bursts": [{ "splash": { "radius": 90, "power": 0.4, "sparks": true } }] } }
+    },
+    {
+      "key": "yoyo", "name": "yo-yo", "about": "life has its ups and downs.", "color": "#5dff8f", "pitch": 1.9, "fair": 0.87,
+      "stroke": { "motion": "throw", "secs": 0.46, "rest": 0.14, "arc": 0, "reach": 225, "width": 24, "knock": 130 },
+      "sparks": ["dot", "star"],
+      "special": { "name": "around the world", "every": 3, "power": 1.7, "reach": 1.5, "arc": 1, "tricks": { "bursts": [{ "splash": { "radius": 70, "power": 0.4, "sparks": true } }] } }
+    },
+    {
+      "key": "lollipop", "name": "lollipop", "about": "sweet dreams, bad vibes.", "color": "hues 0.5", "pitch": 1.1, "fair": 0.95,
+      "stroke": { "secs": 0.2, "rest": 0.36, "arc": 2.6, "reach": 128, "width": 26, "knock": 520 },
+      "sparks": ["candy", "star", "flower"],
+      "special": { "name": "sugar rush", "every": 3, "power": 1.6, "reach": 1.35, "arc": 1.5, "tricks": { "bursts": [{ "petals": { "count": 6, "power": 0.25, "speed": 460, "life": 0.45 } }] } }
+    }
+  ]
+}

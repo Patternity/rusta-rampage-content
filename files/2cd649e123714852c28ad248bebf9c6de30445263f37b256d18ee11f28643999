@@ -1,0 +1,31 @@
+{
+  "arena": "big",
+  "floor": "candy",
+  "map": [
+    ".........................",
+    "..@...................@..",
+    ".......cc.......cc.......",
+    "...bb...............bb...",
+    "...b.....s.....s.....b...",
+    "........t.......t........",
+    ".........................",
+    "....pp.............pp....",
+    "....pp.............pp....",
+    ".........................",
+    "........t.......t........",
+    "...b.....s.....s.....b...",
+    "...bb...............bb...",
+    ".......cc.......cc.......",
+    "..@...................@..",
+    "........................."
+  ],
+  "heart": 1.6,
+  "patience": 60,
+  "mercy": 0.35,
+  "ready": 2.6,
+  "prize": 1000,
+  "begin": "VIBE CHECK!",
+  "about": "your friends lost their good mood, bring it back",
+  "cheered": ["MOOD RESTORED!", "THAT'S MY FRIEND!", "WELCOME BACK!", "FEELING BETTER!"],
+  "thanks": ["thanks, I needed that", "ok, ok, I'm smiling", "group hug?"]
+}

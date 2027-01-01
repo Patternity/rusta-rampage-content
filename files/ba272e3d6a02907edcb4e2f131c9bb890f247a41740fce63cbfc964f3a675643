@@ -1,0 +1,20 @@
+fn draw(g, color, height) {
+    let leaf = blend(color, INK, 0.15);
+    let dry = blend(color, CREAM, 0.4);
+    let lies = height < 0.0;
+    let list = if lies {
+        [[-20, -9, 0.4], [-6, -18, 2.6], [13, -14, 1.1], [22, 2, 0.2], [9, 5, 2.2], [-9, 3, 1.7], [-22, 11, 2.9], [-3, 18, 0.7], [15, 19, 2.5]]
+    } else {
+        [[-9, -5, 0.4], [7, -8, 1.4], [0, 6, 2.4]]
+    };
+    let turn = if lies { 0.0 } else { height * 0.06 };
+    for pass in [[7.5, INK], [3.6, leaf]] {
+        let i = 0;
+        for n in list {
+            let x = (n[2] + turn).cos() * 8;
+            let y = (n[2] + turn).sin() * 8;
+            i += 1;
+            g.line([n[0] - x, n[1] - y], [n[0] + x, n[1] + y], pass[0], if pass[0] < 5 && i % 3 == 0 { dry } else { pass[1] });
+        }
+    }
+}

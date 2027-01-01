@@ -1,0 +1,100 @@
+{
+  "format": 1,
+  "title": "maze rampage",
+  "floor": "moss",
+  "scenery": "garden",
+  "start": "maze",
+  "places": {
+    "S": "start",
+    "M": { "item": "mango" },
+    "A": { "enemy": "meeting" }
+  },
+  "areas": {
+    "maze": {
+      "map": "maze",
+      "arena": "huge",
+      "level": 6,
+      "mix": { "grump": 3, "email": 2, "worry": 1, "coffee": 3, "alarm": 2, "meeting": 1 },
+      "count": 60,
+      "boss": "depression",
+      "goals": { "snacks": {"collect": "mango", "count": 3}, "beast": "boss" },
+      "portals": { "X": {"to": 0, "when": ["snacks"]} }
+    }
+  },
+  "maps": {
+    "maze": [
+      "M.......rM.............rM.......r",
+      ".A......r.A............r.A......r",
+      "rrr..r..rrrr.......rr..rrrrrrr..r",
+      ".....r.....r........r..r........r",
+      ".....r.....r........r..r........r",
+      "..rbbr..r..r..r..r..r..r........r",
+      "..r.....r..rc.r..r..r..r........r",
+      "..r.....r..r..r..r..r..r........r",
+      "........r..rrrr..r..r..r..r..r..r",
+      "...........r.....b.....r..r.....r",
+      "...S.......r.....b.....r..r.....r",
+      "........rrrr..r.......br..r..rrrr",
+      ".....r.....r..............r..bc.r",
+      ".....r.....r..............r..b..r",
+      "..rrrr..r..rrrr..r..r..rrrr..r..r",
+      "..r.....r........r.....r........r",
+      "..r.....r........r.....r........r",
+      "..r..r..rbbrrrrrrr..r..r..rbbr..r",
+      ".....r.................r........r",
+      ".....r.................r.......Xr",
+      "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+    ]
+  },
+  "enemies": {
+    "grump": { "body": "blob", "color": "grey", "eyes": "angry", "mouth": "frown", "theme": "mood", "hp": 24, "size": 24, "speed": 105, "gait": "wobble" },
+    "email": { "body": "envelope", "color": "cream", "eyes": "angry", "mouth": "flat", "extras": ["badge"], "theme": "mail", "hp": 12, "size": 19, "speed": 205, "gait": "zigzag" },
+    "worry": { "body": "orb", "color": "purple", "eyes": "wide", "mouth": "gasp", "theme": "thoughts", "hp": 9, "size": 15, "speed": 185, "gait": "wobble" },
+    "coffee": {
+      "body": "mug",
+      "color": "cream",
+      "eyes": "sleepy",
+      "mouth": "gasp",
+      "extras": ["steam"],
+      "theme": "coffee",
+      "hp": 34,
+      "size": 23,
+      "speed": 95,
+      "gait": "keep_distance",
+      "rest": 2,
+      "range": 620,
+      "attacks": [{"type": "fan", "shot": "coffee", "count": 1, "speed": 270}]
+    },
+    "alarm": {
+      "body": "alarm",
+      "color": "red",
+      "eyes": "angry",
+      "mouth": "gasp",
+      "theme": "sleep",
+      "hp": 42,
+      "size": 25,
+      "speed": 140,
+      "gait": "hop",
+      "rest": 2.4,
+      "range": 250,
+      "attacks": [{"type": "ring", "shot": "orb", "count": 9, "speed": 205}]
+    },
+    "meeting": { "body": "board", "color": "blue", "eyes": "angry", "mouth": "scowl", "theme": "office", "hp": 110, "size": 40, "speed": 62, "gait": "chase", "split": {"into": "follow_up", "count": 3} },
+    "follow_up": { "body": "card", "color": "sky", "eyes": "angry", "mouth": "flat", "theme": "office", "hp": 18, "size": 19, "speed": 165, "gait": "wobble" },
+    "depression": {
+      "body": "cloud",
+      "color": "night",
+      "eyes": "sleepy",
+      "mouth": "frown",
+      "extras": ["party_hat", "tears"],
+      "theme": "mood",
+      "hp": 8200,
+      "size": 92,
+      "speed": 66,
+      "gait": "chase",
+      "rest": 1.16,
+      "attacks": [{"type": "ring", "shot": "tear", "count": 12, "volleys": 4, "speed": 182}, {"type": "summon", "who": ["grump"], "count": 4}, {"type": "rain", "style": "drops", "secs": 3.8}],
+      "boss": { "title": "depression", "taunt": "it has seen your backlog", "farewell": "Sun's out, mon!", "auras": ["gloom", "pull"], "shouts": ["meh...", "why bother...", "stay in bed...", "everything is grey...", "*sigh*"] }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+let WOOD = rgb(0.5, 0.32, 0.56);
+
+fn star(g, x, y, r, turn, c) {
+    for i in 0..5 {
+        let a = turn + i * TAU / 5.0;
+        g.tri([x + cos(a) * r, y + sin(a) * r], [x + cos(a + 1.9) * r * 0.5, y + sin(a + 1.9) * r * 0.5], [x + cos(a - 1.9) * r * 0.5, y + sin(a - 1.9) * r * 0.5], c);
+    }
+    g.circ(x, y, r * 0.42, c);
+}
+
+fn draw(g, pop) {
+    g.line([-20, 0], [54, 0], 8, INK);
+    g.line([-19, 0], [53, 0], 4.4, WOOD);
+    g.arc(62, 0, 12, 0.9, TAU - 0.9, 7, INK);
+    g.arc(62, 0, 12, 0.9, TAU - 0.9, 3.4, pop.color);
+    let glow = 1.0 + 0.15 * sin(pop.time * 6.0);
+    g.circ(63, 0, 11 * glow, fade(pop.tint, 0.35));
+    star(g, 63, 0, 9 * glow, pop.time * 1.2, pop.tint);
+    g.circ(63, 0, 2.4, WHITE);
+}
+
+fn swing(g, s) {
+    let out = s.reach * (0.35 + 0.65 * s.part);
+    // A magic flash that flies ahead of the staff.
+    for i in 0..3 {
+        g.arc(0, 0, out * (1.0 - i * 0.12), s.turn - 0.5, s.turn + 0.5, 12 - i * 3, fade(if i == 0 { WHITE } else { s.color }, s.fade * (0.9 - i * 0.25)));
+    }
+    let stars = if s.special { 8 } else { 4 };
+    for i in 0..stars {
+        let a = s.turn + (i - (stars - 1) / 2.0) * 0.28;
+        let r = out * (0.8 + 0.3 * fract(i * 0.63)) + s.faded * 20;
+        star(g, cos(a) * r, sin(a) * r, 8 + 4 * fract(i * 0.37), s.time * 6.0 + i, fade(hue(s.time * 0.4 + i * 0.13), s.fade));
+    }
+}
+
+// Runes walk around.
+fn aura(g, pop) {
+    g.arc(0, 14, 44, 0, TAU, 2.4, fade(pop.tint, 0.6));
+    for i in 0..5 {
+        let a = i * TAU / 5.0 - pop.time * 1.3;
+        star(g, cos(a) * 44, 14 + sin(a) * 44, 7, pop.time * 3.0, fade(pop.tint, 0.85));
+    }
+}

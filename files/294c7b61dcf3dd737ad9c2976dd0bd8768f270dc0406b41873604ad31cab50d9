@@ -1,0 +1,7 @@
+// A paper that took three other queues, held in the hand.
+fn draw(g, face, time) {
+    let u = face.eye_r;
+    let p = g.moved(face.side * 1.5, face.chin + u * 8.0).rotated(0.18 + (time * 5.0).sin() * 0.1);
+    p.slab(0, 0, u * 3.9, u * 5.1, WHITE);
+    for i in 0..4 { p.rect(0, (i - 1.5) * u * 1.0, u * 2.6, u * 0.35, rgb(0.6, 0.62, 0.72)); }
+}

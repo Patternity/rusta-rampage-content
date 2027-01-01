@@ -1,0 +1,18 @@
+let TOOTH = shape([[-13, -12], [-4, -15], [4, -12], [13, -14], [15, 0], [9, 17], [4, 6], [0, 4], [-4, 6], [-9, 17], [-15, 0]]);
+
+fn draw(g, time) {
+    let g = g.moved(0, sin(time * 3.0));
+    g.scaled(1.22).outline(TOOTH, INK);
+    g.outline(TOOTH, rgb(1.0, 0.97, 0.88));
+    g.smiley(0, -3, 7, GOLD);
+    let k = fract(time * 0.7);
+    g.line([10 - 5 * k, -16], [10 + 5 * k, -16], 2, WHITE);
+    g.line([10, -16 - 5 * k], [10, -16 + 5 * k], 2, WHITE);
+}
+
+fn aura(g, time, left) {
+    for i in 0..5 {
+        let a = i * TAU / 5.0 + time * 6.0;
+        g.circ(cos(a) * 36, sin(a) * 36, 4, fade(GOLD, clamp(left * 2.0, 0.0, 1.0)));
+    }
+}

@@ -1,0 +1,16 @@
+// A beach ball. It never turns, so its stripes stay where they are.
+fn draw(g, luck) {
+    let colors = [RED, WHITE, GOLD, WHITE, GREEN, WHITE];
+    g.circ(0.0, 0.0, 44.0, INK);
+    for i in 0..6 {
+        let a = PI / 3.0 * i + 0.3 + luck * 0.9;
+        g.arc(0.0, 0.0, 19.5, a, a + PI / 3.0, 39.0, colors[i]);
+    }
+    for i in 0..6 {
+        let a = PI / 3.0 * i + 0.3 + luck * 0.9;
+        g.line([a.cos() * 8.0, a.sin() * 8.0], [a.cos() * 39.0, a.sin() * 39.0], 2.5, INK);
+    }
+    g.circ(0.0, 0.0, 10.0, INK);
+    g.circ(0.0, 0.0, 7.0, WHITE);
+    g.ell(-15.0, -19.0, 10.0, 6.0, fade(WHITE, 0.55));
+}

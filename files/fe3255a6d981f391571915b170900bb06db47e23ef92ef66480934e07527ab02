@@ -1,0 +1,18 @@
+fn draw(g, time) {
+    let high = 5.0 + sin(time * 7.0) * 1.2;
+    for it in [[7.0, INK], [3.6, rgb(0.62, 1.0, 0.42)]] {
+        for i in 0..4 {
+            let y = 15 - i * high * 1.4;
+            g.line([-11, y], [11, y - high * 0.7], it[0], it[1]);
+            if i < 3 { g.line([11, y - high * 0.7], [-11, y - high * 1.4], it[0] * 0.8, it[1]); }
+        }
+    }
+    g.tri([0, -24], [-8, -13], [8, -13], GOLD);
+}
+
+fn aura(g, time, left) {
+    let k = clamp(left / 0.6, 0.0, 1.0);
+    for i in 0..3 {
+        g.ell(0, 30 + i * 6 * k, 20 - i * 4, 4, fade(rgb(0.62, 1.0, 0.42), 0.8 * k));
+    }
+}

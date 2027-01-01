@@ -1,0 +1,5 @@
+fn draw(g, shot) {
+    g.circ(0.0, 0.0, shot.r + 4.0, INK);
+    g.circ(0.0, 0.0, shot.r + 1.0, shot.color);
+    g.text(shot.digit.to_string(), 0.0, 0.0, 10.0, WHITE);
+}

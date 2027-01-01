@@ -1,0 +1,66 @@
+// A man who has been waiting since the morning. Hair and papers are extras.
+let SKIN = rgb(0.98, 0.72, 0.56);
+let SHADE = rgb(0.84, 0.54, 0.42);
+let SHOES = rgb(0.23, 0.2, 0.3);
+
+fn outlined(g, x, y, rx, ry, c) {
+    g.ell(x, y, rx + 3, ry + 3, INK);
+    g.ell(x, y, rx, ry, c);
+}
+
+// From the shoulder over the elbow to the hand.
+fn arm(g, s, sway, c) {
+    let elbow = [s * 25, 17 + sway * 0.5];
+    let hand = [s * 24, 30 + sway];
+    g.line([s * 17, 3], elbow, 15, INK);
+    g.line(elbow, hand, 14, INK);
+    g.circ(s * 25, 17 + sway * 0.5, 7.5, INK);
+    g.line([s * 17, 3], elbow, 9, c);
+    g.circ(s * 25, 17 + sway * 0.5, 4.5, c);
+    g.line(elbow, hand, 8, c);
+    outlined(g, hand[0], hand[1], 5, 5.5, SKIN);
+}
+
+// A long grown-up face with a nose, tired eyes and lines beside the mouth.
+fn head(g, wide) {
+    g.rect(0, -6, 17, 12, INK);
+    g.rect(0, -6, 11, 12, SHADE);
+    for s in [-1, 1] { outlined(g, s * wide, -25, 3, 4.5, SKIN); }
+    outlined(g, 0, -27, wide, 19, SKIN);
+    for s in [-1, 1] {
+        g.arc(s * 7, -24, 5.5, 0.5, PI - 0.5, 1.6, SHADE);
+        g.line([s * 7, -17], [s * 9, -12], 1.6, SHADE);
+    }
+    g.line([0, -25], [2.5, -19.5], 2, SHADE);
+    g.line([2.5, -19.5], [-1, -19], 2, SHADE);
+}
+
+fn draw(g, mood) {
+    let time = mood.time;
+    let shirt = mood.color;
+    let trousers = rgb(0.3, 0.33, 0.5);
+    let walk = (time * 8.0).sin();
+    g.layer("legs");
+    for s in [-1, 1] {
+        let up = max(0.0, s * walk) * 5.0;
+        outlined(g, s * 10, 57 - up, 9, 4.5, SHOES);
+        g.line([s * 8, 32], [s * 9, 53 - up], 17, INK);
+        g.line([s * 8, 32], [s * 9, 53 - up], 11, trousers);
+    }
+    g.layer("shirt");
+    // Round shoulders on a straight body.
+    for it in [[3, INK], [0, shirt]] {
+        g.ell(0, 9, 18 + it[0], 11 + it[0], it[1]);
+        g.rect(0, 22, 36 + it[0] * 2, 25 + it[0] * 2, it[1]);
+    }
+    g.ell(0, 23, 15, 11, fade(WHITE, 0.13));
+    g.rect(0, 33, 37, 4, INK);
+    g.rect(0, 33, 7, 4, GOLD);
+    for i in 0..3 { g.circ(0, 9 + i * 8, 1.5, fade(INK, 0.55)); }
+    g.layer("arms");
+    for s in [-1, 1] { arm(g, s, s * walk * 3.0, shirt); }
+    g.layer("head");
+    head(g, 16);
+    g.layer("collar");
+    for s in [-1, 1] { g.tri([0, 2], [s * 12, -5], [s * 10, 6], INK); g.tri([s * 2, 1], [s * 11, -3], [s * 9, 4], WHITE); }
+}

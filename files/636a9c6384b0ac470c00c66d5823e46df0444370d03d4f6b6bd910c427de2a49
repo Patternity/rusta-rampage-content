@@ -1,0 +1,68 @@
+// A lady who only took an hour off for this. Hair and papers are extras.
+let SKIN = rgb(0.98, 0.72, 0.56);
+let SHADE = rgb(0.84, 0.54, 0.42);
+let SHOES = rgb(0.23, 0.2, 0.3);
+
+fn outlined(g, x, y, rx, ry, c) {
+    g.ell(x, y, rx + 3, ry + 3, INK);
+    g.ell(x, y, rx, ry, c);
+}
+
+// From the shoulder over the elbow to the hand.
+fn arm(g, s, sway, c) {
+    let elbow = [s * 25, 17 + sway * 0.5];
+    let hand = [s * 24, 30 + sway];
+    g.line([s * 17, 3], elbow, 15, INK);
+    g.line(elbow, hand, 14, INK);
+    g.circ(s * 25, 17 + sway * 0.5, 7.5, INK);
+    g.line([s * 17, 3], elbow, 9, c);
+    g.circ(s * 25, 17 + sway * 0.5, 4.5, c);
+    g.line(elbow, hand, 8, c);
+    outlined(g, hand[0], hand[1], 5, 5.5, SKIN);
+}
+
+// A long grown-up face with a nose, tired eyes and lines beside the mouth.
+fn head(g, wide) {
+    g.rect(0, -6, 17, 12, INK);
+    g.rect(0, -6, 11, 12, SHADE);
+    for s in [-1, 1] { outlined(g, s * wide, -25, 3, 4.5, SKIN); }
+    outlined(g, 0, -27, wide, 19, SKIN);
+    for s in [-1, 1] {
+        g.arc(s * 7, -24, 5.5, 0.5, PI - 0.5, 1.6, SHADE);
+        g.line([s * 7, -17], [s * 9, -12], 1.6, SHADE);
+    }
+    g.line([0, -25], [2.5, -19.5], 2, SHADE);
+    g.line([2.5, -19.5], [-1, -19], 2, SHADE);
+}
+
+fn draw(g, mood) {
+    let time = mood.time;
+    let blouse = mood.color;
+    let skirt = rgb(0.36, 0.28, 0.46);
+    let walk = (time * 8.0).sin();
+    g.layer("legs");
+    for s in [-1, 1] {
+        let up = max(0.0, s * walk) * 5.0;
+        outlined(g, s * 8, 57 - up, 7, 4, SHOES);
+        g.line([s * 7, 42], [s * 7, 54 - up], 13, INK);
+        g.line([s * 7, 42], [s * 7, 54 - up], 7, SKIN);
+    }
+    g.layer("skirt");
+    g.tri([0, 2], [-27, 47], [27, 47], INK);
+    g.tri([0, 8], [-21, 43.5], [21, 43.5], skirt);
+    g.layer("blouse");
+    // Round shoulders on a straight body.
+    for it in [[3, INK], [0, blouse]] {
+        g.ell(0, 9, 16 + it[0], 11 + it[0], it[1]);
+        g.rect(0, 18, 31 + it[0] * 2, 18 + it[0] * 2, it[1]);
+    }
+    g.ell(-5, 10, 9, 8, fade(WHITE, 0.14));
+    g.rect(0, 27, 31, 4, INK);
+    g.layer("arms");
+    for s in [-1, 1] { arm(g, s, s * walk * 3.0, blouse); }
+    g.layer("head");
+    head(g, 15);
+    for s in [-1, 1] { g.circ(s * 17, -18, 2.4, GOLD); }
+    g.layer("beads");
+    for i in 0..5 { g.circ(i * 5 - 10, 3 - (i - 2) * (i - 2) * 1.3, 2.8, WHITE); }
+}

@@ -1,0 +1,53 @@
+// A record that somebody opened a hole in. It sleeps until its goals are reached.
+let STONE = rgb(0.34, 0.3, 0.4);
+let DUST = rgb(0.25, 0.22, 0.31);
+let DEEP = rgb(0.1, 0.05, 0.2);
+let GROOVE = rgb(0.45, 0.4, 0.52);
+
+fn draw(g, portal) {
+    let time = portal.time;
+    g.ell(0, 54, 52, 13, fade(INK, 0.35));
+    if !portal.open {
+        g.circ(0, 0, 58, INK);
+        g.circ(0, 0, 53, STONE);
+        g.circ(0, 0, 42, DUST);
+        for r in [48.0, 37.0, 31.0] { g.arc(0, 0, r, 0.0, TAU, 1.2, GROOVE); }
+        // Fast asleep.
+        let breath = sin(time * 1.6) * 1.5;
+        for side in [-1.0, 1.0] { g.arc(side * 12.0, -6.0, 7.0, 0.3, PI - 0.3, 3.5, CREAM); }
+        g.circ(0, 12.0, 4.5 + breath, INK);
+        for i in 0..3 {
+            let up = fract(time * 0.28 + i / 3.0);
+            g.text("z", 24.0 + up * 22.0, -26.0 - up * 34.0, 9.0 + up * 9.0, fade(CREAM, 1.0 - up));
+        }
+        return;
+    }
+    let beat = 1.0 + sin(time * 5.0) * 0.03;
+    let g = g.scaled(beat);
+    g.circ(0, 0, 64, INK);
+    g.circ(0, 0, 59, portal.color);
+    g.circ(0, 0, 51, DEEP);
+    // Three arms that wind into the middle.
+    let colors = [RED, GOLD, GREEN];
+    for arm in 0..3 {
+        let start = arm * TAU / 3.0 + time * 2.4;
+        for i in 0..9 {
+            let r = 47.0 - i * 5.0;
+            let from = start + i * 0.52;
+            g.arc(0, 0, r, from, from + 0.95, 7.0 - i * 0.5, colors[arm]);
+        }
+    }
+    g.circ(0, 0, 7, WHITE);
+    // Notes are drawn in.
+    for i in 0..6 {
+        let way = fract(time * 0.5 + i / 6.0);
+        let turn = i * TAU / 6.0 + way * 2.5;
+        let r = 92.0 * (1.0 - way);
+        g.circ(cos(turn) * r, sin(turn) * r, 1.5 + 3.0 * way, fade(colors[i % 3], way));
+    }
+    // How much of the wait is left.
+    if portal.left > 0.0 {
+        g.arc(0, 0, 73, 0.0, TAU, 11.0, INK);
+        g.arc(0, 0, 73, -PI / 2.0, -PI / 2.0 + TAU * portal.left, 6.0, CREAM);
+    }
+}

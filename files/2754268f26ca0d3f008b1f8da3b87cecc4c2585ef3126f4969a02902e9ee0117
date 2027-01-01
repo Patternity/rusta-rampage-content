@@ -1,0 +1,35 @@
+{
+  "share": "https://github.com/Patternity/rusta-rampage-promo/issues/new",
+  "worlds": [
+    {
+      "code": "FAAA-AAAA-ARTM",
+      "title": "sad kitchen",
+      "by": "Patternity",
+      "hash": "3958a3360b467edb2dccfc6b178caba6"
+    },
+    {
+      "code": "FAAA-AAAA-A9AK",
+      "title": "evil lagoon",
+      "by": "Patternity",
+      "hash": "601677c10f01a45d6430a8a008c9b158"
+    },
+    {
+      "code": "FAAA-AAAA-CXEU",
+      "title": "silent forest",
+      "by": "Patternity",
+      "hash": "e7125aba32c84108b22f5273f33b4e0e"
+    },
+    {
+      "code": "FAAA-AAAA-BGZ2",
+      "title": "endless station",
+      "by": "Patternity",
+      "hash": "787c7f065bb6fcd12a810da2cfe8b190"
+    },
+    {
+      "code": "FAAA-AAAA-C66B",
+      "title": "lost traffic",
+      "by": "Patternity",
+      "hash": "9db19db84110f3acb43122cf0782d039"
+    }
+  ]
+}

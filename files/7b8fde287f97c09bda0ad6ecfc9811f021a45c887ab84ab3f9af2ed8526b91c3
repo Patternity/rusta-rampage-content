@@ -1,0 +1,1740 @@
+{
+  "room": 35,
+  "lists": {
+    "sizes": ["huge", "huge", "huge", "big", "big"],
+    "looks": [
+      {"body": "blob", "theme": "mood", "name": "sulk"},
+      {"body": "envelope", "theme": "mail", "name": "junk_mail"},
+      {"body": "card", "theme": "office", "name": "reminder"},
+      {"body": "mug", "theme": "coffee", "name": "cold_brew"},
+      {"body": "alarm", "theme": "sleep", "name": "snooze"},
+      {"body": "board", "theme": "office", "name": "slideshow"},
+      {"body": "orb", "theme": "thoughts", "name": "doubt"},
+      {"body": "monitor", "theme": "tech", "name": "popup"},
+      {"body": "ghost", "theme": "home", "name": "old_friend"},
+      {"body": "star", "theme": "office", "name": "overachiever"},
+      {"body": "spiky", "theme": "thoughts", "name": "nerves"},
+      {"body": "clock", "theme": "sleep", "name": "overtime"},
+      {"body": "cloud", "theme": "mood", "name": "drizzle"},
+      {"body": "calendar", "theme": "office", "name": "appointment"}
+    ],
+    "boss_looks": [
+      {"body": "blob", "theme": "mood"},
+      {"body": "envelope", "theme": "mail"},
+      {"body": "card", "theme": "office"},
+      {"body": "mug", "theme": "coffee"},
+      {"body": "alarm", "theme": "sleep"},
+      {"body": "board", "theme": "office"},
+      {"body": "orb", "theme": "thoughts"},
+      {"body": "monitor", "theme": "tech"},
+      {"body": "ghost", "theme": "home"},
+      {"body": "star", "theme": "office"},
+      {"body": "spiky", "theme": "thoughts"},
+      {"body": "clock", "theme": "sleep"},
+      {"body": "cloud", "theme": "mood"},
+      {"body": "calendar", "theme": "office"}
+    ],
+    "colors": ["grey", "cream", "red", "orange", "gold", "green", "teal", "sky", "blue", "purple", "pink", "brown"],
+    "eyes": ["angry", "angry", "sleepy", "worried", "wide", "cyclops", "many"],
+    "mouths": ["frown", "scowl", "zigzag", "gasp", "flat", "grin"],
+    "extras": ["tie", "party_hat", "crown", "horns", "headphones", "briefcase", "steam", "tears", "badge", "bow"],
+    "moods": [
+      "ancient", "angry", "awkward", "broken", "cold", "cosmic", "dark", "empty", "endless", "eternal", "evil", "final", "forgotten", "giant", "grey",
+      "grumpy", "haunted", "hungry", "last", "late", "little", "lost", "mad", "old", "royal", "sad", "secret", "silent", "super", "tired", "tropical",
+      "ultimate", "unpaid"
+    ],
+    "places": [
+      "beach", "blues", "chaos", "island", "jungle", "karma", "midnight", "monday", "morning", "night", "office", "rampage", "school", "space",
+      "storm", "summer", "sunday", "tuesday", "vibes", "weather", "wednesday", "week", "winter"
+    ],
+    "jumps": [{"type": "charge", "times": 1, "speed": {"from": 420, "to": 560}}],
+    "throws": [{"type": "fan", "shot": "orb", "count": {"from": 1, "to": 2}, "speed": {"from": 230, "to": 275}}]
+  },
+  "habits": {
+    "blob": {
+      "roles": ["walker", "giant"],
+      "eyes": ["sleepy", "sleepy", "angry"],
+      "mouths": ["frown", "flat", "gasp"],
+      "extras": ["tears", "crown", "bow"],
+      "moods": ["grumpy", "tired", "sad", "giant", "hungry", "old"],
+      "troubles": ["boredom", "laziness", "hangover", "flu", "mood"],
+      "gaits": ["wobble", "hop"],
+      "pieces": [{"body": "blob", "theme": "mood", "name": "blobling"}],
+      "moves": [
+        {"type": "stomp", "shot": "tear", "count": {"any": "splashes"}},
+        {"type": "fan", "shot": "tear", "count": {"any": "fans"}, "volleys": {"from": 2, "to": 3}, "speed": {"from": 240, "to": 285}},
+        {"type": "summon", "count": {"any": "friends"}},
+        {"type": "rain", "style": "drops", "secs": {"from": 2.6, "to": 3.6}}
+      ],
+      "taunts": ["it ate your leftovers", "it forgot why it came here", "it says it is fine. it is not fine."],
+      "shouts": ["meh...", "why bother...", "stay in bed...", "*sigh*", "WHO ATE MY YOGURT?"],
+      "furious": ["UNEXPECTED ITEM!"],
+      "farewells": ["Sweet dreams!", "Problem solved itself!", "Back to the beach!"]
+    },
+    "envelope": {
+      "roles": ["runner", "thrower"],
+      "eyes": ["angry", "worried"],
+      "mouths": ["flat", "frown", "zigzag"],
+      "extras": ["badge", "bow"],
+      "moods": ["unpaid", "late", "last", "endless", "angry", "forgotten"],
+      "troubles": ["email", "bill", "invoice", "taxes", "rent"],
+      "gaits": ["zigzag", "chase"],
+      "throws": [{"type": "fan", "shot": "page", "count": {"from": 1, "to": 2}, "speed": {"from": 230, "to": 275}}],
+      "pieces": [{"body": "card", "theme": "mail", "name": "attachment"}],
+      "moves": [
+        {
+          "type": "fan",
+          "shot": "page",
+          "count": 2,
+          "volleys": 4,
+          "spread": {"from": 0.08, "to": 0.14},
+          "every": {"from": 0.24, "to": 0.32},
+          "speed": {"from": 265, "to": 300}
+        },
+        {
+          "type": "spiral",
+          "shot": "page",
+          "arms": {"any": "arms"},
+          "secs": {"from": 2.0, "to": 2.8},
+          "speed": {"from": 200, "to": 230},
+          "turn": {"any": [-1.6, 1.6]}
+        },
+        {"type": "charge", "times": {"any": "charges"}},
+        {"type": "summon", "count": {"any": "friends"}}
+      ],
+      "taunts": ["it replied to all", "terms and conditions apply", "it has seen your backlog"],
+      "shouts": ["PER MY LAST EMAIL...", "ANY UPDATES?", "SEEN 14:02. NO REPLY.", "ONE MORE THING..."],
+      "furious": ["RENT IS DUE!", "INSUFFICIENT FUNDS!"],
+      "farewells": ["Unsubscribed for good!", "Paid in full!"],
+      "colors": ["cream", "sky", "pink", "gold"]
+    },
+    "card": {
+      "roles": ["runner", "walker", "thrower"],
+      "eyes": ["angry", "sleepy", "worried"],
+      "mouths": ["flat", "scowl", "frown"],
+      "extras": ["badge", "tie", "bow"],
+      "moods": ["final", "unpaid", "late", "secret", "forgotten", "last"],
+      "troubles": ["ticket", "exam", "paperwork", "report", "homework"],
+      "gaits": ["chase", "wobble"],
+      "throws": [
+        {"type": "fan", "shot": "page", "count": {"from": 1, "to": 2}, "speed": {"from": 230, "to": 275}},
+        {"type": "spiral", "shot": "page", "arms": 1, "secs": {"from": 0.8, "to": 1.2}, "speed": {"from": 180, "to": 215}}
+      ],
+      "pieces": [{"body": "card", "theme": "office", "name": "copy"}],
+      "moves": [
+        {"type": "fan", "shot": "page", "count": {"any": "fans"}, "volleys": {"from": 2, "to": 3}, "speed": {"from": 240, "to": 285}},
+        {"type": "ring", "shot": "page", "count": {"any": "rings"}, "volleys": {"from": 2, "to": 3}, "speed": {"from": 180, "to": 220}},
+        {"type": "charge", "times": {"any": "charges"}},
+        {"type": "summon", "count": {"any": "friends"}}
+      ],
+      "taunts": ["it was due yesterday", "terms and conditions apply", "it remembers what you said in school"],
+      "shouts": ["ANY UPDATES?", "ONE MORE THING...", "PLEASE TAKE A SEAT", "IS THIS A BAD TIME?"],
+      "furious": ["ASAP!!!", "INSUFFICIENT FUNDS!"],
+      "farewells": ["Case closed, mon!", "Closed as won't fix!", "Paid in full!"]
+    },
+    "mug": {
+      "roles": ["thrower", "walker"],
+      "eyes": ["sleepy", "sleepy", "wide"],
+      "mouths": ["gasp", "frown", "grin"],
+      "extras": ["steam"],
+      "moods": ["cold", "tired", "little", "last", "awkward", "old"],
+      "troubles": ["coffee", "morning", "dishes", "kitchen", "hangover"],
+      "gaits": ["wobble"],
+      "throws": [
+        {"type": "fan", "shot": "coffee", "count": {"from": 1, "to": 2}, "speed": {"from": 230, "to": 275}},
+        {"type": "spiral", "shot": "coffee", "arms": 1, "secs": {"from": 0.8, "to": 1.2}, "speed": {"from": 180, "to": 215}}
+      ],
+      "pieces": [{"body": "orb", "theme": "coffee", "name": "bean"}],
+      "moves": [
+        {
+          "type": "spiral",
+          "shot": "coffee",
+          "arms": {"any": "arms"},
+          "secs": {"from": 2.0, "to": 2.8},
+          "speed": {"from": 200, "to": 230},
+          "turn": {"any": [-1.6, 1.6]}
+        },
+        {"type": "spiral", "shot": "coffee", "arms": 1, "secs": 2.6, "every": 0.08, "speed": {"from": 215, "to": 240}, "turn": {"any": [-3.2, 3.2]}},
+        {"type": "stomp", "shot": "coffee", "count": {"any": "splashes"}},
+        {"type": "ring", "shot": "coffee", "count": {"any": "rings"}, "volleys": {"from": 2, "to": 3}, "speed": {"from": 180, "to": 220}},
+        {"type": "charge", "times": {"any": "charges"}}
+      ],
+      "taunts": ["it never washes its cup", "it chews very loudly"],
+      "shouts": ["BZZZZZ!", "EAT YOUR SOUP!", "WHO ATE MY YOGURT?", "WHERE IS MY CUP?"],
+      "furious": ["BOILING OVER!"],
+      "farewells": ["Sweet dreams!", "Peace and quiet!"],
+      "colors": ["cream", "brown", "red", "orange", "teal"]
+    },
+    "alarm": {
+      "roles": ["jumper", "runner"],
+      "eyes": ["angry", "wide"],
+      "mouths": ["gasp", "zigzag"],
+      "extras": ["headphones"],
+      "moods": ["mad", "angry", "evil", "super", "haunted", "endless"],
+      "troubles": ["alarm", "morning", "rush", "noise"],
+      "gaits": ["hop", "zigzag"],
+      "jumps": [{"type": "ring", "shot": "orb", "count": {"from": 6, "to": 9}, "speed": {"from": 180, "to": 210}}],
+      "moves": [
+        {"type": "ring", "shot": "orb", "count": {"any": "rings"}, "volleys": 4, "every": 0.34, "speed": {"from": 190, "to": 215}},
+        {"type": "stomp", "shot": "orb", "count": {"any": "splashes"}},
+        {"type": "charge", "times": {"any": "charges"}},
+        {"type": "summon", "count": {"any": "friends"}}
+      ],
+      "taunts": ["it starts drilling at seven", "it only needs a minute", "it chews very loudly"],
+      "shouts": ["BZZZZZ!", "TICK TOCK!", "RISE AND SHINE!", "MIND THE GAP!"],
+      "furious": ["RUSH HOUR!", "FIVE MORE MINUTES? NO!"],
+      "farewells": ["Sweet dreams!", "Peace and quiet!"],
+      "colors": ["red", "gold", "teal", "orange"]
+    },
+    "board": {
+      "roles": ["giant", "thrower"],
+      "eyes": ["angry", "sleepy"],
+      "mouths": ["scowl", "flat", "frown"],
+      "extras": ["tie", "badge"],
+      "moods": ["endless", "eternal", "awkward", "final", "last", "secret"],
+      "troubles": ["meeting", "standup", "plan", "report", "budget"],
+      "gaits": ["chase"],
+      "throws": [{"type": "fan", "shot": "page", "count": {"from": 1, "to": 2}, "speed": {"from": 230, "to": 275}}],
+      "pieces": [{"body": "card", "theme": "office", "name": "handout"}],
+      "moves": [
+        {"type": "beams", "hands": 1, "spread": 1.0, "secs": {"from": 2.6, "to": 3.4}, "long": true, "turn": {"any": [-1.1, 1.1]}},
+        {"type": "fan", "shot": "page", "count": {"any": "fans"}, "volleys": {"from": 2, "to": 3}, "speed": {"from": 240, "to": 285}},
+        {"type": "rain", "style": "todo", "secs": {"from": 2.6, "to": 3.6}},
+        {"type": "summon", "count": {"any": "friends"}}
+      ],
+      "taunts": ["it brought a slide deck", "it will only take a minute", "it has five more questions"],
+      "shouts": ["QUICK SYNC?", "SHARE YOUR SCREEN!", "CIRCLE BACK!", "LET'S TAKE IT OFFLINE", "STAND-UP IN 5!"],
+      "furious": ["GET A REAL JOB!"],
+      "farewells": ["Meeting cancelled!", "Out of office forever!"],
+      "colors": ["blue", "cream", "sky", "orange"]
+    },
+    "orb": {
+      "roles": ["runner", "jumper", "walker"],
+      "eyes": ["wide", "cyclops", "worried"],
+      "mouths": ["gasp", "zigzag", "flat"],
+      "extras": ["horns", "tears"],
+      "moods": ["secret", "dark", "endless", "little", "silent", "eternal"],
+      "troubles": ["doubt", "dread", "overthinking", "fear", "insomnia"],
+      "gaits": ["drift", "wobble"],
+      "jumps": [{"type": "charge", "times": 1, "speed": {"from": 420, "to": 560}}, {"type": "blink", "shot": "orb", "count": {"from": 3, "to": 5}}],
+      "moves": [
+        {"type": "blink", "shot": "question", "count": {"any": "splashes"}},
+        {"type": "ring", "shot": "question", "count": {"any": "rings"}, "volleys": {"from": 2, "to": 3}, "speed": {"from": 180, "to": 220}},
+        {
+          "type": "spiral",
+          "shot": "question",
+          "arms": {"any": "arms"},
+          "secs": {"from": 2.0, "to": 2.8},
+          "speed": {"from": 200, "to": 230},
+          "turn": {"any": [-1.6, 1.6]}
+        },
+        {"type": "summon", "count": {"any": "friends"}}
+      ],
+      "taunts": ["what if you left the stove on?", "it was here before you", "it knows your browser history"],
+      "shouts": ["WHAT IF?!", "DID I LOCK IT?", "THEY SAW THAT!", "WE NEED TO TALK"],
+      "furious": ["AND WHAT IF NOT?!"],
+      "farewells": ["Problem solved itself!", "Sweet dreams!", "Peace and quiet!"]
+    },
+    "monitor": {
+      "roles": ["thrower", "giant"],
+      "eyes": ["wide", "cyclops"],
+      "mouths": ["flat", "zigzag", "grin"],
+      "extras": ["headphones"],
+      "moods": ["broken", "endless", "mad", "haunted", "forgotten", "last"],
+      "troubles": ["error", "update", "wifi", "bug", "password", "merge", "spreadsheet", "lag"],
+      "gaits": ["drift", "chase"],
+      "throws": [
+        {"type": "fan", "shot": "digit", "count": {"from": 1, "to": 2}, "speed": {"from": 230, "to": 275}},
+        {"type": "spiral", "shot": "digit", "arms": 1, "secs": {"from": 0.8, "to": 1.2}, "speed": {"from": 180, "to": 215}}
+      ],
+      "pieces": [{"body": "orb", "theme": "tech", "name": "pixel"}],
+      "moves": [
+        {"type": "beams", "hands": 2, "spread": 3.1416, "secs": {"from": 2.6, "to": 3.4}, "long": true, "turn": {"any": [-0.9, 0.9]}},
+        {
+          "type": "fan",
+          "shot": "digit",
+          "count": 2,
+          "volleys": 4,
+          "spread": {"from": 0.08, "to": 0.14},
+          "every": {"from": 0.24, "to": 0.32},
+          "speed": {"from": 265, "to": 300}
+        },
+        {
+          "type": "spiral",
+          "shot": "digit",
+          "arms": {"any": "arms"},
+          "secs": {"from": 2.0, "to": 2.8},
+          "speed": {"from": 200, "to": 230},
+          "turn": {"any": [-1.6, 1.6]}
+        },
+        {"type": "summon", "count": {"any": "friends"}}
+      ],
+      "taunts": ["have you tried turning it off?", "it needs you to update everything", "your free trial has ended"],
+      "shouts": ["UPDATING... 3%", "404: JOY NOT FOUND", "WORKS ON MY MACHINE!", "WHO BROKE PROD?"],
+      "furious": ["WRONG PASSWORD!", "MERGE CONFLICT!"],
+      "farewells": ["Turned off and on again!", "Closed as won't fix!"],
+      "colors": ["sky", "teal", "grey", "green", "purple"]
+    },
+    "ghost": {
+      "roles": ["walker", "jumper"],
+      "eyes": ["worried", "wide", "sleepy"],
+      "mouths": ["gasp", "frown"],
+      "extras": ["tears", "crown"],
+      "moods": ["haunted", "forgotten", "silent", "lost", "old", "late"],
+      "troubles": ["neighbor", "regret", "loneliness", "secret", "guilt", "uncle"],
+      "gaits": ["drift", "wobble"],
+      "jumps": [{"type": "blink", "shot": "orb", "count": {"from": 3, "to": 5}}],
+      "moves": [
+        {"type": "blink", "shot": "orb", "count": {"any": "splashes"}},
+        {
+          "type": "spiral",
+          "shot": "orb",
+          "arms": {"any": "arms"},
+          "secs": {"from": 2.0, "to": 2.8},
+          "speed": {"from": 200, "to": 230},
+          "turn": {"any": [-1.6, 1.6]}
+        },
+        {"type": "charge", "times": {"any": "charges"}},
+        {"type": "summon", "count": {"any": "friends"}}
+      ],
+      "taunts": ["it was here before you", "nobody invited it. it came anyway.", "it liked your photo from 2011"],
+      "shouts": ["WE NEED TO TALK", "IS THIS A BAD TIME?", "WHEN ARE YOU GETTING MARRIED?", "SMILE FOR THE CAMERA!"],
+      "furious": ["REMEMBER ME?!"],
+      "farewells": ["Peace and quiet!", "Case closed, mon!"],
+      "colors": ["teal", "purple", "cream", "sky", "grey"]
+    },
+    "star": {
+      "roles": ["jumper", "runner", "giant"],
+      "eyes": ["angry", "wide"],
+      "mouths": ["grin", "scowl"],
+      "extras": ["crown", "bow", "party_hat"],
+      "moods": ["super", "royal", "ultimate", "cosmic", "mad", "giant"],
+      "troubles": ["rush", "show", "karaoke", "jealousy", "gym"],
+      "gaits": ["hop", "zigzag"],
+      "jumps": [
+        {"type": "charge", "times": 1, "speed": {"from": 420, "to": 560}},
+        {"type": "ring", "shot": "orb", "count": {"from": 6, "to": 9}, "speed": {"from": 180, "to": 210}}
+      ],
+      "pieces": [{"body": "star", "theme": "home", "name": "sparkle"}],
+      "moves": [
+        {"type": "charge", "times": {"any": "charges"}},
+        {
+          "type": "beams",
+          "hands": 5,
+          "spread": 1.2566,
+          "secs": {"from": 2.6, "to": 3.4},
+          "long": false,
+          "turn": {"any": [-0.6, 0.6]}
+        },
+        {"type": "stomp", "shot": "orb", "count": {"any": "splashes"}},
+        {"type": "ring", "shot": "orb", "count": {"any": "rings"}, "volleys": {"from": 2, "to": 3}, "speed": {"from": 180, "to": 220}}
+      ],
+      "taunts": ["it is not angry, just disappointed", "it parks across two spots"],
+      "shouts": ["SMILE FOR THE CAMERA!", "LOOK AT ME!", "ONE MORE THING...", "MIND THE GAP!"],
+      "furious": ["GET A REAL JOB!"],
+      "farewells": ["Back to the beach!", "Happy new year, mon!"],
+      "colors": ["gold", "orange", "sky", "pink", "red"]
+    },
+    "spiky": {
+      "roles": ["jumper", "walker", "runner"],
+      "eyes": ["angry", "many", "worried"],
+      "mouths": ["zigzag", "scowl", "gasp"],
+      "extras": ["horns"],
+      "moods": ["angry", "mad", "evil", "grumpy", "giant", "dark"],
+      "troubles": ["anxiety", "stress", "panic", "headache", "traffic"],
+      "gaits": ["chase", "zigzag"],
+      "jumps": [
+        {"type": "ring", "shot": "needle", "count": {"from": 6, "to": 9}, "speed": {"from": 180, "to": 210}},
+        {"type": "charge", "times": 1, "speed": {"from": 420, "to": 560}}
+      ],
+      "pieces": [{"body": "spiky", "theme": "thoughts", "name": "splint"}],
+      "moves": [
+        {"type": "ring", "shot": "needle", "count": {"any": "rings"}, "volleys": {"from": 2, "to": 3}, "speed": {"from": 180, "to": 220}},
+        {"type": "fan", "shot": "needle", "count": {"any": "fans"}, "volleys": {"from": 2, "to": 3}, "speed": {"from": 240, "to": 285}},
+        {"type": "stomp", "shot": "needle", "count": {"any": "splashes"}},
+        {"type": "charge", "times": {"any": "charges"}}
+      ],
+      "taunts": ["it is not angry, just disappointed", "what if you left the stove on?"],
+      "shouts": ["THEY SAW THAT!", "WE NEED TO TALK", "MIND THE GAP!", "WHAT IF?!"],
+      "furious": ["DO NOT TOUCH ME!"],
+      "farewells": ["Peace and quiet!", "Problem solved itself!"]
+    },
+    "clock": {
+      "roles": ["walker", "jumper"],
+      "eyes": ["angry", "sleepy"],
+      "mouths": ["scowl", "flat", "frown"],
+      "extras": ["tie", "crown"],
+      "moods": ["late", "last", "final", "endless", "eternal", "ancient"],
+      "troubles": ["deadline", "hour", "week", "monday"],
+      "gaits": ["chase", "chase", "drift"],
+      "jumps": [
+        {"type": "ring", "shot": "digit", "count": {"from": 6, "to": 9}, "speed": {"from": 180, "to": 210}},
+        {"type": "charge", "times": 1, "speed": {"from": 420, "to": 560}}
+      ],
+      "moves": [
+        {"type": "beams", "hands": {"any": "hands"}, "secs": {"from": 2.8, "to": 3.6}, "long": {"any": [true, false]}, "turn": {"any": [-1.15, 0.95]}},
+        {"type": "ring", "shot": "digit", "count": {"any": "rings"}, "volleys": {"from": 2, "to": 3}, "speed": {"from": 180, "to": 220}},
+        {
+          "type": "spiral",
+          "shot": "digit",
+          "arms": {"any": "arms"},
+          "secs": {"from": 2.0, "to": 2.8},
+          "speed": {"from": 200, "to": 230},
+          "turn": {"any": [-1.1, 1.1]}
+        },
+        {"type": "charge", "times": {"any": "charges"}}
+      ],
+      "taunts": ["it was due yesterday", "it will only take a minute"],
+      "shouts": ["TICK TOCK!", "EOD MEANS NOW!", "ASAP!!!", "BE THERE IN 5 MINUTES"],
+      "furious": ["NO WEEKEND FOR YOU!"],
+      "farewells": ["It's Friday now!", "Deadline cancelled!"],
+      "colors": ["red", "cream", "gold", "brown"]
+    },
+    "cloud": {
+      "roles": ["thrower", "giant", "walker"],
+      "eyes": ["sleepy", "worried", "angry"],
+      "mouths": ["frown", "gasp", "flat"],
+      "extras": ["tears"],
+      "moods": ["sad", "grey", "dark", "cold", "endless", "silent"],
+      "troubles": ["rain", "storm", "gloom", "weather", "melancholy", "blues"],
+      "gaits": ["drift", "wobble"],
+      "throws": [{"type": "fan", "shot": "tear", "count": {"from": 1, "to": 2}, "speed": {"from": 230, "to": 275}}],
+      "pieces": [{"body": "blob", "theme": "mood", "name": "raindrop"}],
+      "moves": [
+        {"type": "rain", "style": "drops", "secs": {"from": 2.6, "to": 3.6}},
+        {"type": "ring", "shot": "tear", "count": {"any": "rings"}, "volleys": {"from": 2, "to": 3}, "speed": {"from": 180, "to": 220}},
+        {"type": "fan", "shot": "tear", "count": {"any": "fans"}, "volleys": {"from": 2, "to": 3}, "speed": {"from": 240, "to": 285}},
+        {"type": "summon", "count": {"any": "friends"}}
+      ],
+      "taunts": ["it forgot why it came here", "it says it is fine. it is not fine."],
+      "shouts": ["everything is grey...", "*sigh*", "why bother...", "meh..."],
+      "furious": ["THUNDER TIME!"],
+      "farewells": ["Sun's out, mon!", "Back to the beach!"],
+      "colors": ["grey", "sky", "blue", "purple", "cream"]
+    },
+    "calendar": {
+      "roles": ["thrower", "giant", "walker"],
+      "eyes": ["angry", "sleepy"],
+      "mouths": ["scowl", "flat"],
+      "extras": ["tie", "briefcase"],
+      "moods": ["endless", "last", "late", "unpaid", "final", "broken"],
+      "troubles": ["calendar", "monday", "week", "tuesday", "deadline"],
+      "gaits": ["chase"],
+      "throws": [
+        {"type": "fan", "shot": "page", "count": {"from": 1, "to": 2}, "speed": {"from": 230, "to": 275}},
+        {"type": "fan", "shot": "digit", "count": {"from": 1, "to": 2}, "speed": {"from": 230, "to": 275}}
+      ],
+      "pieces": [{"body": "card", "theme": "office", "name": "calendar_page"}],
+      "moves": [
+        {"type": "stomp", "shot": "page", "count": {"any": "splashes"}},
+        {"type": "rain", "style": "todo", "secs": {"from": 2.6, "to": 3.6}},
+        {
+          "type": "spiral",
+          "shot": "page",
+          "arms": {"any": "arms"},
+          "secs": {"from": 2.0, "to": 2.8},
+          "speed": {"from": 200, "to": 230},
+          "turn": {"any": [-1.6, 1.6]}
+        },
+        {"type": "fan", "shot": "page", "count": {"any": "fans"}, "volleys": {"from": 2, "to": 3}, "speed": {"from": 240, "to": 285}},
+        {"type": "summon", "count": {"any": "friends"}}
+      ],
+      "taunts": ["nobody invited it. it came anyway.", "it was due yesterday", "it has seen your backlog"],
+      "shouts": ["QUICK SYNC?", "CIRCLE BACK!", "ANY UPDATES?", "STAND-UP IN 5!", "EOD MEANS NOW!"],
+      "furious": ["NO WEEKEND FOR YOU!"],
+      "farewells": ["It's Friday now!", "Out of office forever!"],
+      "colors": ["cream", "red", "blue", "orange"]
+    }
+  },
+  "world": {"title": {"join": [{"any": "moods"}, {"any": "places"}]}, "arena": {"any": "sizes"}},
+  "themes": [
+    {
+      "world": {"scenery": "beach"},
+      "floors": ["beach", "dance_floor", "lagoon"],
+      "lists": {
+        "places": ["beach", "island", "summer", "sunday", "vibes"],
+        "colors": ["sky", "teal", "orange", "gold", "pink", "red"],
+        "extras": ["party_hat", "headphones", "tears", "bow"],
+        "looks": [
+          {"body": "blob", "theme": "mood", "name": "sunburn"},
+          {"body": "cloud", "theme": "mood", "name": "drizzle"},
+          {"body": "envelope", "theme": "mail", "name": "work_mail"},
+          {"body": "mug", "theme": "coffee", "name": "warm_soda"},
+          {"body": "alarm", "theme": "sleep", "name": "early_flight"},
+          {"body": "ghost", "theme": "home", "name": "beach_towel"},
+          {"body": "star", "theme": "home", "name": "starfish"},
+          {"body": "spiky", "theme": "thoughts", "name": "sea_urchin"},
+          {"body": "orb", "theme": "home", "name": "beach_ball"}
+        ],
+        "boss_looks": [
+          {"body": "cloud", "theme": "mood"},
+          {"body": "star", "theme": "home"},
+          {"body": "spiky", "theme": "thoughts"},
+          {"body": "calendar", "theme": "office"},
+          {"body": "alarm", "theme": "sleep"}
+        ]
+      },
+      "field": {
+        "walls": {"t": 5, "c": 3, "s": 3, "p": 3},
+        "kinds": {"from": 2, "to": 3},
+        "stamps": [
+          ["a..a..a..a", "..........", "..........", "a..a..a..a"],
+          [".ab", "aab", "ba."],
+          ["a..a..a", "........", "..b..b.."],
+          [".aa.", "aaaa", ".aa."],
+          ["aa"],
+          ["aaaa", "a...", "a..."]
+        ],
+        "share": {"from": 6, "to": 11}
+      },
+      "stage": {"walls": {"t": 2, "s": 3, "p": 2}, "kinds": {"from": 1, "to": 2}}
+    },
+    {
+      "world": {"scenery": "office"},
+      "floors": ["carpet", "parquet", "concrete"],
+      "lists": {
+        "places": ["office", "monday", "meeting", "museum"],
+        "colors": ["cream", "grey", "blue", "red", "orange", "sky"],
+        "extras": ["tie", "tie", "briefcase", "badge", "headphones", "steam"],
+        "looks": [
+          {"body": "envelope", "theme": "mail", "name": "junk_mail"},
+          {"body": "card", "theme": "office", "name": "reminder"},
+          {"body": "board", "theme": "office", "name": "slideshow"},
+          {"body": "calendar", "theme": "office", "name": "appointment"},
+          {"body": "monitor", "theme": "tech", "name": "popup"},
+          {"body": "mug", "theme": "coffee", "name": "cold_brew"},
+          {"body": "clock", "theme": "sleep", "name": "overtime"},
+          {"body": "star", "theme": "office", "name": "overachiever"},
+          {"body": "alarm", "theme": "sleep", "name": "standup_call"}
+        ],
+        "boss_looks": [
+          {"body": "board", "theme": "office"},
+          {"body": "calendar", "theme": "office"},
+          {"body": "clock", "theme": "sleep"},
+          {"body": "monitor", "theme": "tech"},
+          {"body": "card", "theme": "office"}
+        ],
+        "moods": ["angry", "awkward", "endless", "eternal", "final", "grey", "last", "late", "unpaid", "tired", "haunted", "secret"]
+      },
+      "field": {
+        "walls": {"k": 5, "b": 2, "c": 2, "s": 1},
+        "kinds": {"from": 2, "to": 3},
+        "stamps": [
+          ["aaa", "a..", "a.b"],
+          ["aaa", "a..", "a.b"],
+          ["aaa.aaa", "a.....a", "a.....a", ".......", "a.....a", "aaa.aaa"],
+          ["aaaaaaa", "a..a..a", "a..a..a"],
+          ["aaaaaaaa", "........", "........", "bbbbbbbb"],
+          ["aaaaa"],
+          ["aaaa", "a...", "a..."],
+          ["aa"]
+        ],
+        "share": {"from": 12, "to": 18}
+      },
+      "stage": {"walls": {"k": 3, "b": 1, "s": 1}, "kinds": {"from": 1, "to": 2}}
+    },
+    {
+      "world": {"scenery": "winter"},
+      "floors": ["snow", "ice", "night"],
+      "lists": {
+        "places": ["winter", "glacier", "mountain", "midnight"],
+        "colors": ["sky", "blue", "cream", "purple", "red", "teal"],
+        "extras": ["party_hat", "bow", "tears", "horns"],
+        "looks": [
+          {"body": "cloud", "theme": "mood", "name": "blizzard"},
+          {"body": "star", "theme": "home", "name": "frostbite"},
+          {"body": "orb", "theme": "thoughts", "name": "snowball"},
+          {"body": "ghost", "theme": "home", "name": "cold_draft"},
+          {"body": "mug", "theme": "coffee", "name": "cold_tea"},
+          {"body": "blob", "theme": "mood", "name": "slush"},
+          {"body": "spiky", "theme": "thoughts", "name": "icicle"},
+          {"body": "alarm", "theme": "sleep", "name": "snooze_button"},
+          {"body": "envelope", "theme": "mail", "name": "late_card"}
+        ],
+        "boss_looks": [
+          {"body": "cloud", "theme": "mood"},
+          {"body": "ghost", "theme": "home"},
+          {"body": "spiky", "theme": "thoughts"},
+          {"body": "orb", "theme": "thoughts"},
+          {"body": "star", "theme": "home"}
+        ],
+        "moods": ["cold", "cold", "silent", "lost", "ancient", "broken", "empty", "eternal", "sad", "last", "grumpy", "giant"]
+      },
+      "field": {
+        "walls": {"i": 5, "f": 5, "r": 2},
+        "kinds": {"from": 2, "to": 3},
+        "stamps": [
+          [".ab", "aab", "ba."],
+          [".aa.", "aaaa", ".aa."],
+          ["a..a..a", "........", "..b..b.."],
+          ["aa...aa", "a.....a", ".......", "a.....a", "aa...aa"],
+          ["aa...", ".aa..", "..aa.", "...aa"],
+          ["aaaa", "a...", "a..."],
+          ["aa"],
+          ["aabb", "aabb", "bbaa"]
+        ],
+        "share": {"from": 8, "to": 14}
+      },
+      "stage": {"walls": {"i": 3, "f": 3, "r": 2}, "kinds": {"from": 1, "to": 2}}
+    },
+    {
+      "world": {"scenery": "desert"},
+      "floors": ["desert", "canyon", "sunset"],
+      "lists": {
+        "places": ["desert", "ruins", "summer", "temple"],
+        "colors": ["purple", "teal", "blue", "red", "cream", "green"],
+        "extras": ["horns", "crown", "steam", "tears"],
+        "looks": [
+          {"body": "spiky", "theme": "thoughts", "name": "tumbleweed"},
+          {"body": "orb", "theme": "thoughts", "name": "mirage"},
+          {"body": "blob", "theme": "mood", "name": "heat"},
+          {"body": "ghost", "theme": "home", "name": "desert_wind"},
+          {"body": "mug", "theme": "coffee", "name": "empty_mug"},
+          {"body": "star", "theme": "home", "name": "scorpion"},
+          {"body": "card", "theme": "office", "name": "postcard"},
+          {"body": "clock", "theme": "sleep", "name": "high_noon"},
+          {"body": "cloud", "theme": "mood", "name": "sandstorm"}
+        ],
+        "boss_looks": [
+          {"body": "spiky", "theme": "thoughts"},
+          {"body": "cloud", "theme": "mood"},
+          {"body": "clock", "theme": "sleep"},
+          {"body": "orb", "theme": "thoughts"},
+          {"body": "star", "theme": "home"}
+        ],
+        "moods": ["ancient", "empty", "endless", "forgotten", "lost", "silent", "last", "eternal", "broken", "angry", "mad"],
+        "sizes": ["huge", "huge", "huge", "big"]
+      },
+      "field": {
+        "walls": {"g": 5, "r": 3, "y": 1, "c": 2},
+        "kinds": {"from": 2, "to": 3},
+        "stamps": [
+          ["a..a..a", "........", "..b..b.."],
+          ["a..a..a..a", "..........", "..........", "a..a..a..a"],
+          [".ab", "aab", "ba."],
+          ["a.b.b.a", ".......", "b.....b", ".......", "a.b.b.a"],
+          ["a"],
+          ["aa"],
+          ["aa...", ".aa..", "..aa.", "...aa"]
+        ],
+        "share": {"from": 5, "to": 10}
+      },
+      "stage": {"walls": {"g": 3, "r": 2, "y": 2}, "kinds": {"from": 1, "to": 2}}
+    },
+    {
+      "world": {"scenery": "jungle"},
+      "floors": ["undergrowth", "moss", "jungle"],
+      "lists": {
+        "places": ["jungle", "temple", "ruins", "island"],
+        "colors": ["orange", "gold", "red", "purple", "pink", "cream"],
+        "extras": ["horns", "crown", "steam", "bow"],
+        "looks": [
+          {"body": "spiky", "theme": "thoughts", "name": "thorn"},
+          {"body": "orb", "theme": "home", "name": "fruit_fly"},
+          {"body": "blob", "theme": "mood", "name": "humidity"},
+          {"body": "ghost", "theme": "home", "name": "old_spirit"},
+          {"body": "star", "theme": "home", "name": "big_spider"},
+          {"body": "cloud", "theme": "mood", "name": "monsoon"},
+          {"body": "mug", "theme": "coffee", "name": "jungle_juice"},
+          {"body": "card", "theme": "office", "name": "lost_map"},
+          {"body": "clock", "theme": "sleep", "name": "sundial"}
+        ],
+        "boss_looks": [
+          {"body": "star", "theme": "home"},
+          {"body": "cloud", "theme": "mood"},
+          {"body": "ghost", "theme": "home"},
+          {"body": "spiky", "theme": "thoughts"},
+          {"body": "blob", "theme": "mood"}
+        ],
+        "moods": ["ancient", "forgotten", "hungry", "lost", "giant", "tropical", "tropical", "mad", "secret", "royal", "dark"]
+      },
+      "field": {
+        "walls": {"h": 4, "y": 2, "t": 4, "r": 2, "p": 2, "m": 1},
+        "kinds": {"from": 2, "to": 3},
+        "stamps": [
+          ["a.b.b.a", ".......", "b.....b", ".......", "a.b.b.a"],
+          ["aaaaaaaa", "........", "........", "bbbbbbbb"],
+          ["aabb", "aabb", "bbaa"],
+          ["aa...aa", "a.....a", ".......", "a.....a", "aa...aa"],
+          [".ab", "aab", "ba."],
+          ["aaa.aaa", "a.....a", "a.....a", ".......", "a.....a", "aaa.aaa"],
+          ["aaaa", "a...", "a..."],
+          ["a..a..a", "........", "..b..b.."]
+        ],
+        "share": {"from": 13, "to": 20}
+      },
+      "stage": {"walls": {"y": 3, "r": 2, "t": 2}, "kinds": {"from": 1, "to": 2}}
+    },
+    {
+      "world": {"scenery": "space"},
+      "floors": ["space", "nebula", "night"],
+      "lists": {
+        "places": ["space", "moon", "station", "midnight"],
+        "colors": ["gold", "green", "orange", "cream", "sky", "pink"],
+        "extras": ["headphones", "horns", "badge", "crown"],
+        "looks": [
+          {"body": "orb", "theme": "thoughts", "name": "small_moon"},
+          {"body": "star", "theme": "home", "name": "dwarf_star"},
+          {"body": "monitor", "theme": "tech", "name": "lost_signal"},
+          {"body": "ghost", "theme": "home", "name": "dark_matter"},
+          {"body": "spiky", "theme": "thoughts", "name": "space_junk"},
+          {"body": "alarm", "theme": "sleep", "name": "countdown"},
+          {"body": "clock", "theme": "sleep", "name": "time_dilation"},
+          {"body": "cloud", "theme": "mood", "name": "stardust"},
+          {"body": "envelope", "theme": "mail", "name": "distant_mail"}
+        ],
+        "boss_looks": [
+          {"body": "orb", "theme": "thoughts"},
+          {"body": "star", "theme": "home"},
+          {"body": "monitor", "theme": "tech"},
+          {"body": "spiky", "theme": "thoughts"},
+          {"body": "clock", "theme": "sleep"}
+        ],
+        "moods": ["cosmic", "cosmic", "cosmic", "dark", "silent", "lost", "endless", "empty", "ancient", "giant", "forgotten"],
+        "sizes": ["huge", "huge", "huge", "big"]
+      },
+      "field": {
+        "walls": {"r": 4, "s": 2, "i": 3, "o": 2},
+        "kinds": {"from": 2, "to": 3},
+        "stamps": [
+          ["a..a..a", "........", "..b..b.."],
+          ["aa...aa", "a.....a", ".......", "a.....a", "aa...aa"],
+          [".ab", "aab", "ba."],
+          ["a.b.a.b", ".......", "b.a.b.a"],
+          ["a"],
+          ["aa...", ".aa..", "..aa.", "...aa"],
+          [".aa.", "aaaa", ".aa."]
+        ],
+        "share": {"from": 5, "to": 11}
+      },
+      "stage": {"walls": {"r": 3, "s": 2, "i": 2}, "kinds": {"from": 1, "to": 2}}
+    },
+    {
+      "world": {"scenery": "city"},
+      "floors": ["neon", "asphalt", "boardwalk"],
+      "lists": {
+        "places": ["city", "night", "station", "rampage", "traffic"],
+        "colors": ["gold", "green", "orange", "cream", "red", "sky"],
+        "extras": ["headphones", "tie", "party_hat", "badge", "steam"],
+        "looks": [
+          {"body": "monitor", "theme": "tech", "name": "billboard"},
+          {"body": "card", "theme": "office", "name": "parking_fine"},
+          {"body": "alarm", "theme": "sleep", "name": "car_alarm"},
+          {"body": "mug", "theme": "coffee", "name": "takeaway"},
+          {"body": "ghost", "theme": "home", "name": "loud_neighbor"},
+          {"body": "board", "theme": "office", "name": "detour"},
+          {"body": "clock", "theme": "sleep", "name": "last_train"},
+          {"body": "envelope", "theme": "mail", "name": "phone_bill"},
+          {"body": "orb", "theme": "thoughts", "name": "headlight"}
+        ],
+        "boss_looks": [
+          {"body": "monitor", "theme": "tech"},
+          {"body": "alarm", "theme": "sleep"},
+          {"body": "board", "theme": "office"},
+          {"body": "ghost", "theme": "home"},
+          {"body": "clock", "theme": "sleep"}
+        ],
+        "moods": ["angry", "endless", "mad", "tired", "secret", "super", "ultimate", "late", "lost", "dark", "broken"]
+      },
+      "field": {
+        "walls": {"b": 4, "s": 3, "o": 3, "c": 2, "k": 1},
+        "kinds": {"from": 2, "to": 3},
+        "stamps": [
+          ["aabb", "aabb", "bbaa"],
+          ["aaaaaaaa", "........", "........", "bbbbbbbb"],
+          ["a..a..a..a", "..........", "..........", "a..a..a..a"],
+          ["aaa.aaa", "a.....a", "a.....a", ".......", "a.....a", "aaa.aaa"],
+          ["aaaaaaa", "a..a..a", "a..a..a"],
+          ["aaaaa"],
+          ["aaaa", "a...", "a..."],
+          ["a.b.a.b", ".......", "b.a.b.a"]
+        ],
+        "share": {"from": 12, "to": 19}
+      },
+      "stage": {"walls": {"s": 3, "b": 2, "o": 2}, "kinds": {"from": 1, "to": 2}}
+    },
+    {
+      "world": {"scenery": "volcano"},
+      "floors": ["lava", "basalt", "embers"],
+      "lists": {
+        "places": ["volcano", "cave", "chaos", "temple"],
+        "colors": ["cream", "sky", "gold", "teal", "grey", "pink"],
+        "extras": ["horns", "horns", "steam", "crown"],
+        "looks": [
+          {"body": "blob", "theme": "mood", "name": "hot_temper"},
+          {"body": "spiky", "theme": "thoughts", "name": "burnout"},
+          {"body": "mug", "theme": "coffee", "name": "boiling_tea"},
+          {"body": "cloud", "theme": "mood", "name": "ash_cloud"},
+          {"body": "orb", "theme": "thoughts", "name": "ember"},
+          {"body": "alarm", "theme": "sleep", "name": "fire_drill"},
+          {"body": "star", "theme": "home", "name": "spark"},
+          {"body": "ghost", "theme": "home", "name": "smoke"},
+          {"body": "clock", "theme": "sleep", "name": "hot_minute"}
+        ],
+        "boss_looks": [
+          {"body": "spiky", "theme": "thoughts"},
+          {"body": "blob", "theme": "mood"},
+          {"body": "cloud", "theme": "mood"},
+          {"body": "orb", "theme": "thoughts"},
+          {"body": "alarm", "theme": "sleep"}
+        ],
+        "moods": ["ancient", "angry", "angry", "evil", "mad", "hungry", "giant", "ultimate", "eternal", "dark", "grumpy"]
+      },
+      "field": {
+        "walls": {"l": 5, "r": 4, "o": 2, "y": 1},
+        "kinds": {"from": 2, "to": 3},
+        "stamps": [
+          ["a.....", "aaa...", "..aaa.", "....aa"],
+          ["a.....", "aaa...", "..aaa.", "....aa"],
+          ["aaaa......", "...aaaa...", "......aaaa"],
+          [".aa.", "aaaa", ".aa."],
+          ["aa...", ".aa..", "..aa.", "...aa"],
+          [".ab", "aab", "ba."],
+          ["a..a..a", "........", "..b..b.."],
+          ["aa...aa", "a.....a", ".......", "a.....a", "aa...aa"]
+        ],
+        "share": {"from": 9, "to": 15}
+      },
+      "stage": {"walls": {"l": 3, "r": 3}, "kinds": {"from": 1, "to": 2}}
+    },
+    {
+      "world": {"scenery": "autumn"},
+      "floors": ["autumn", "forest_floor", "boardwalk"],
+      "lists": {
+        "places": ["forest", "orchard", "wednesday", "weather", "school"],
+        "colors": ["sky", "teal", "purple", "cream", "blue", "green"],
+        "extras": ["tears", "tears", "bow", "tie", "steam"],
+        "looks": [
+          {"body": "cloud", "theme": "mood", "name": "drizzle"},
+          {"body": "blob", "theme": "mood", "name": "puddle"},
+          {"body": "mug", "theme": "coffee", "name": "cold_cocoa"},
+          {"body": "orb", "theme": "thoughts", "name": "acorn"},
+          {"body": "card", "theme": "office", "name": "school_note"},
+          {"body": "alarm", "theme": "sleep", "name": "snooze_button"},
+          {"body": "ghost", "theme": "home", "name": "fog"},
+          {"body": "spiky", "theme": "thoughts", "name": "chestnut"},
+          {"body": "envelope", "theme": "mail", "name": "gas_bill"}
+        ],
+        "boss_looks": [
+          {"body": "cloud", "theme": "mood"},
+          {"body": "blob", "theme": "mood"},
+          {"body": "ghost", "theme": "home"},
+          {"body": "spiky", "theme": "thoughts"},
+          {"body": "calendar", "theme": "office"}
+        ],
+        "moods": ["sad", "tired", "grey", "old", "lost", "late", "silent", "cold", "forgotten", "little", "grumpy"]
+      },
+      "field": {
+        "walls": {"h": 3, "o": 3, "c": 3, "m": 2, "r": 2},
+        "kinds": {"from": 2, "to": 3},
+        "stamps": [
+          ["aaaaaaaa", "........", "........", "bbbbbbbb"],
+          [".ab", "aab", "ba."],
+          ["a..a..a..a", "..........", "..........", "a..a..a..a"],
+          ["aaaa", "a...", "a..."],
+          ["a..a..a", "........", "..b..b.."],
+          ["aabb", "aabb", "bbaa"],
+          ["aa"]
+        ],
+        "share": {"from": 9, "to": 15}
+      },
+      "stage": {"walls": {"h": 2, "c": 2, "r": 2}, "kinds": {"from": 1, "to": 2}}
+    },
+    {
+      "world": {"scenery": "garden"},
+      "floors": ["meadow", "blossom", "mint"],
+      "lists": {
+        "places": ["garden", "orchard", "morning", "karma", "sunday"],
+        "colors": ["red", "purple", "orange", "blue", "gold", "brown"],
+        "extras": ["bow", "party_hat", "crown", "tears"],
+        "looks": [
+          {"body": "orb", "theme": "home", "name": "bumblebee"},
+          {"body": "star", "theme": "home", "name": "daisy"},
+          {"body": "spiky", "theme": "thoughts", "name": "thistle"},
+          {"body": "cloud", "theme": "mood", "name": "pollen"},
+          {"body": "blob", "theme": "mood", "name": "slug"},
+          {"body": "alarm", "theme": "sleep", "name": "early_bird"},
+          {"body": "ghost", "theme": "home", "name": "scarecrow"},
+          {"body": "card", "theme": "office", "name": "garden_rules"},
+          {"body": "mug", "theme": "coffee", "name": "weak_tea"}
+        ],
+        "boss_looks": [
+          {"body": "spiky", "theme": "thoughts"},
+          {"body": "star", "theme": "home"},
+          {"body": "cloud", "theme": "mood"},
+          {"body": "alarm", "theme": "sleep"},
+          {"body": "orb", "theme": "thoughts"}
+        ],
+        "moods": ["little", "secret", "royal", "silent", "lost", "sad", "hungry", "awkward", "old", "tropical", "forgotten"]
+      },
+      "field": {
+        "walls": {"h": 6, "p": 3, "r": 2, "t": 1},
+        "kinds": {"from": 2, "to": 3},
+        "stamps": [
+          ["aaa.aaa", "a.....a", "a.....a", ".......", "a.....a", "aaa.aaa"],
+          ["aaaaaaaa", "........", "........", "bbbbbbbb"],
+          ["aaaaaaa", "a..a..a", "a..a..a"],
+          ["aa...aa", "a.....a", ".......", "a.....a", "aa...aa"],
+          ["aaaa", "a...", "a..."],
+          ["aaaaa"],
+          ["a.b.b.a", ".......", "b.....b", ".......", "a.b.b.a"]
+        ],
+        "share": {"from": 15, "to": 22}
+      },
+      "stage": {"walls": {"h": 3, "p": 2, "r": 1}, "kinds": {"from": 1, "to": 2}}
+    },
+    {
+      "world": {"scenery": "candy"},
+      "floors": ["frosting", "biscuit", "candy"],
+      "lists": {
+        "places": ["school", "sunday", "kitchen", "vibes"],
+        "colors": ["teal", "sky", "green", "red", "gold", "purple"],
+        "extras": ["party_hat", "party_hat", "bow", "crown", "tie"],
+        "looks": [
+          {"body": "blob", "theme": "mood", "name": "sugar_rush"},
+          {"body": "mug", "theme": "coffee", "name": "hot_sauce"},
+          {"body": "star", "theme": "home", "name": "sour_drop"},
+          {"body": "orb", "theme": "home", "name": "gumball"},
+          {"body": "card", "theme": "office", "name": "diet_plan"},
+          {"body": "alarm", "theme": "sleep", "name": "oven_timer"},
+          {"body": "ghost", "theme": "home", "name": "candy_wrapper"},
+          {"body": "spiky", "theme": "thoughts", "name": "toothache"},
+          {"body": "calendar", "theme": "office", "name": "dentist"}
+        ],
+        "boss_looks": [
+          {"body": "spiky", "theme": "thoughts"},
+          {"body": "mug", "theme": "coffee"},
+          {"body": "star", "theme": "home"},
+          {"body": "calendar", "theme": "office"},
+          {"body": "blob", "theme": "mood"}
+        ],
+        "moods": ["super", "hungry", "little", "giant", "mad", "royal", "secret", "evil", "ultimate", "sad", "last"]
+      },
+      "field": {
+        "walls": {"s": 3, "i": 3, "m": 3, "o": 2, "c": 2},
+        "kinds": {"from": 2, "to": 3},
+        "stamps": [
+          ["a.b.a.b", ".......", "b.a.b.a"],
+          ["aa...aa", "a.....a", ".......", "a.....a", "aa...aa"],
+          [".aa.", "aaaa", ".aa."],
+          [".ab", "aab", "ba."],
+          ["aaaaa"],
+          ["a..a..a", "........", "..b..b.."],
+          ["aaaa", "a...", "a..."]
+        ],
+        "share": {"from": 8, "to": 14}
+      },
+      "stage": {"walls": {"s": 2, "i": 2, "m": 2}, "kinds": {"from": 1, "to": 2}}
+    },
+    {
+      "world": {"scenery": "swamp"},
+      "floors": ["swamp", "mud", "jungle"],
+      "lists": {
+        "places": ["swamp", "blues", "forest", "lagoon"],
+        "colors": ["purple", "pink", "orange", "cream", "sky", "gold"],
+        "extras": ["tears", "horns", "steam", "bow"],
+        "looks": [
+          {"body": "orb", "theme": "home", "name": "gnat"},
+          {"body": "blob", "theme": "mood", "name": "mudslide"},
+          {"body": "ghost", "theme": "home", "name": "will_o_wisp"},
+          {"body": "star", "theme": "home", "name": "water_strider"},
+          {"body": "cloud", "theme": "mood", "name": "fog"},
+          {"body": "spiky", "theme": "thoughts", "name": "splinter"},
+          {"body": "mug", "theme": "coffee", "name": "pond_water"},
+          {"body": "clock", "theme": "sleep", "name": "slow_day"},
+          {"body": "envelope", "theme": "mail", "name": "soggy_letter"}
+        ],
+        "boss_looks": [
+          {"body": "blob", "theme": "mood"},
+          {"body": "ghost", "theme": "home"},
+          {"body": "cloud", "theme": "mood"},
+          {"body": "star", "theme": "home"},
+          {"body": "orb", "theme": "thoughts"}
+        ],
+        "moods": ["sad", "sad", "dark", "hungry", "lost", "silent", "haunted", "ancient", "tired", "forgotten", "evil"]
+      },
+      "field": {
+        "walls": {"p": 4, "m": 4, "h": 2, "r": 2},
+        "kinds": {"from": 2, "to": 3},
+        "stamps": [
+          ["a.....", "aaa...", "..aaa.", "....aa"],
+          [".aa.", "aaaa", ".aa."],
+          ["aaaa......", "...aaaa...", "......aaaa"],
+          [".ab", "aab", "ba."],
+          ["a..a..a", "........", "..b..b.."],
+          ["aa...", ".aa..", "..aa.", "...aa"],
+          ["aabb", "aabb", "bbaa"]
+        ],
+        "share": {"from": 10, "to": 17}
+      },
+      "stage": {"walls": {"p": 3, "m": 2, "r": 2}, "kinds": {"from": 1, "to": 2}}
+    },
+    {
+      "world": {"scenery": "reef"},
+      "floors": ["coral", "deep_sea", "lagoon"],
+      "lists": {
+        "places": ["reef", "lagoon", "island", "beach", "storm"],
+        "colors": ["gold", "orange", "pink", "red", "cream", "green"],
+        "extras": ["crown", "tears", "bow", "headphones"],
+        "looks": [
+          {"body": "star", "theme": "home", "name": "starfish"},
+          {"body": "spiky", "theme": "thoughts", "name": "sea_urchin"},
+          {"body": "ghost", "theme": "home", "name": "jellyfish"},
+          {"body": "orb", "theme": "thoughts", "name": "deep_thought"},
+          {"body": "blob", "theme": "mood", "name": "undertow"},
+          {"body": "envelope", "theme": "mail", "name": "bottle_mail"},
+          {"body": "cloud", "theme": "mood", "name": "squid_ink"},
+          {"body": "alarm", "theme": "sleep", "name": "fog_horn"},
+          {"body": "mug", "theme": "coffee", "name": "salty_tea"}
+        ],
+        "boss_looks": [
+          {"body": "ghost", "theme": "home"},
+          {"body": "spiky", "theme": "thoughts"},
+          {"body": "star", "theme": "home"},
+          {"body": "blob", "theme": "mood"},
+          {"body": "orb", "theme": "thoughts"}
+        ],
+        "moods": ["tropical", "tropical", "silent", "lost", "royal", "ancient", "hungry", "giant", "dark", "sad", "secret"]
+      },
+      "field": {
+        "walls": {"r": 4, "p": 3, "i": 2, "m": 2},
+        "kinds": {"from": 2, "to": 3},
+        "stamps": [
+          ["aa...aa", "a.....a", ".......", "a.....a", "aa...aa"],
+          [".aa.", "aaaa", ".aa."],
+          [".ab", "aab", "ba."],
+          ["aa...", ".aa..", "..aa.", "...aa"],
+          ["a..a..a", "........", "..b..b.."],
+          ["aaaa......", "...aaaa...", "......aaaa"],
+          ["aaaa", "a...", "a..."]
+        ],
+        "share": {"from": 8, "to": 14}
+      },
+      "stage": {"walls": {"r": 3, "p": 2, "i": 1}, "kinds": {"from": 1, "to": 2}}
+    }
+  ],
+  "crowd": [
+    {
+      "role": "walker",
+      "wave": 1,
+      "weight": {"from": 4, "to": 7},
+      "helps": true,
+      "enemy": {
+        "with": [
+          {"any": "looks"},
+          {
+            "eyes": {"any": "eyes"},
+            "mouth": {"any": "mouths"},
+            "color": {"any": "colors"},
+            "extras": {"some": "extras", "count": {"from": 0, "to": 1}},
+            "hp": {"from": 20, "to": 28},
+            "size": {"from": 22, "to": 26},
+            "speed": {"from": 95, "to": 115},
+            "gait": {"any": ["wobble", "chase"]}
+          }
+        ]
+      }
+    },
+    {
+      "role": "runner",
+      "wave": 1,
+      "weight": {"from": 2, "to": 3},
+      "helps": true,
+      "enemy": {
+        "with": [
+          {"any": "looks"},
+          {
+            "eyes": {"any": "eyes"},
+            "mouth": {"any": "mouths"},
+            "color": {"any": "colors"},
+            "extras": {"some": "extras", "count": {"from": 0, "to": 1}},
+            "hp": {"from": 9, "to": 16},
+            "size": {"from": 16, "to": 20},
+            "speed": {"from": 170, "to": 205},
+            "gait": {"any": ["zigzag", "wobble", "chase"]}
+          }
+        ]
+      }
+    },
+    {
+      "role": "thrower",
+      "wave": 2,
+      "weight": {"from": 1, "to": 2},
+      "enemy": {
+        "with": [
+          {"any": "looks"},
+          {
+            "eyes": {"any": "eyes"},
+            "mouth": {"any": "mouths"},
+            "color": {"any": "colors"},
+            "extras": {"some": "extras", "count": {"from": 0, "to": 1}},
+            "hp": {"from": 28, "to": 40},
+            "size": {"from": 21, "to": 25},
+            "speed": {"from": 85, "to": 100},
+            "gait": {"any": ["keep_distance"]},
+            "rest": {"from": 1.9, "to": 2.6},
+            "range": {"from": 560, "to": 660},
+            "attacks": [{"any": "throws"}]
+          }
+        ]
+      }
+    },
+    {
+      "role": "jumper",
+      "wave": 4,
+      "weight": {"from": 1, "to": 2},
+      "enemy": {
+        "with": [
+          {"any": "looks"},
+          {
+            "eyes": {"any": "eyes"},
+            "mouth": {"any": "mouths"},
+            "color": {"any": "colors"},
+            "extras": {"some": "extras", "count": {"from": 0, "to": 1}},
+            "hp": {"from": 30, "to": 46},
+            "size": {"from": 22, "to": 26},
+            "speed": {"from": 130, "to": 155},
+            "gait": {"any": ["hop", "zigzag"]},
+            "rest": {"from": 2.3, "to": 2.9},
+            "range": {"from": 250, "to": 320},
+            "attacks": [{"any": "jumps"}]
+          }
+        ]
+      }
+    },
+    {
+      "role": "giant",
+      "wave": 5,
+      "weight": {"from": 1, "to": 2},
+      "enemy": {
+        "with": [
+          {"any": "looks"},
+          {
+            "eyes": {"any": "eyes"},
+            "mouth": {"any": "mouths"},
+            "color": {"any": "colors"},
+            "extras": {"some": "extras", "count": {"from": 1, "to": 2}},
+            "hp": {"from": 85, "to": 115},
+            "size": {"from": 36, "to": 42},
+            "speed": {"from": 58, "to": 78},
+            "gait": {"any": ["chase", "hop"]}
+          }
+        ]
+      },
+      "pieces": {
+        "count": {"from": 2, "to": 3},
+        "enemy": {
+          "with": [
+            {"any": "pieces"},
+            {
+              "eyes": {"any": "eyes"},
+              "mouth": {"any": "mouths"},
+              "color": {"any": "colors"},
+              "extras": {"some": "extras", "count": {"from": 0, "to": 0}},
+              "hp": {"from": 12, "to": 18},
+              "size": {"from": 16, "to": 19},
+              "speed": {"from": 150, "to": 175},
+              "gait": {"any": ["wobble", "zigzag"]}
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "acts": [
+    {
+      "waves": [{"from": 18, "to": 22}, {"from": 24, "to": 28}],
+      "lists": {"fans": [4, 5], "rings": [10, 11, 12], "arms": [2, 3], "splashes": [11, 12, 13, 14], "charges": [2], "friends": [2, 3], "hands": [1, 2]},
+      "boss": {
+        "with": [
+          {"any": "boss_looks"},
+          {
+            "eyes": {"any": "eyes"},
+            "mouth": {"any": "mouths"},
+            "color": {"any": "colors"},
+            "extras": {"some": "extras", "count": {"from": 1, "to": 3}},
+            "hp": {"from": 1500, "to": 1900},
+            "size": {"from": 62, "to": 70},
+            "speed": {"from": 100, "to": 140},
+            "gait": {"any": "gaits"},
+            "rest": {"from": 1.25, "to": 1.45},
+            "attacks": {"some": "moves", "count": {"from": 3, "to": 3}},
+            "boss": {
+              "title": {"join": [{"any": ["the", "", "", ""]}, {"any": "moods"}, {"any": "troubles"}]},
+              "taunt": {"any": "taunts"},
+              "farewell": {"any": "farewells"},
+              "shouts": {"some": "shouts", "count": {"from": 3, "to": 5}},
+              "furious": {"any": "furious"},
+              "auras": {"any": [[], [], ["pull"]]}
+            }
+          }
+        ]
+      },
+      "guest": {"hp": {"from": 1500, "to": 1900}, "rest": {"from": 1.4, "to": 1.6}}
+    },
+    {
+      "waves": [{"from": 34, "to": 40}, {"from": 42, "to": 46}],
+      "lists": {"fans": [5, 6], "rings": [11, 12, 13, 14], "arms": [2, 3, 4], "splashes": [13, 14, 15], "charges": [2, 3], "friends": [2, 3], "hands": [2]},
+      "boss": {
+        "with": [
+          {"any": "boss_looks"},
+          {
+            "eyes": {"any": "eyes"},
+            "mouth": {"any": "mouths"},
+            "color": {"any": "colors"},
+            "extras": {"some": "extras", "count": {"from": 1, "to": 3}},
+            "hp": {"from": 3800, "to": 4600},
+            "size": {"from": 70, "to": 80},
+            "speed": {"from": 90, "to": 130},
+            "gait": {"any": "gaits"},
+            "rest": {"from": 1.15, "to": 1.3},
+            "attacks": {"some": "moves", "count": {"from": 3, "to": 4}},
+            "boss": {
+              "title": {"join": [{"any": ["the", "", "", ""]}, {"any": "moods"}, {"any": "troubles"}]},
+              "taunt": {"any": "taunts"},
+              "farewell": {"any": "farewells"},
+              "shouts": {"some": "shouts", "count": {"from": 3, "to": 5}},
+              "furious": {"any": "furious"},
+              "auras": {"any": [[], ["gloom"], ["pull"]]},
+              "phases": [{"below": 0.5, "rest": {"from": 0.95, "to": 1.1}, "attacks": {"some": "moves", "count": {"from": 2, "to": 3}}}]
+            }
+          }
+        ]
+      },
+      "guest": {"hp": {"from": 3800, "to": 4600}, "rest": {"from": 1.2, "to": 1.35}}
+    },
+    {
+      "waves": [{"from": 54, "to": 60}, {"from": 60, "to": 66}],
+      "lists": {"fans": [6, 7], "rings": [12, 14, 16], "arms": [3, 4, 5], "splashes": [14, 16], "charges": [2, 3, 4], "friends": [2, 3, 4], "hands": [2, 3]},
+      "boss": {
+        "with": [
+          {"any": "boss_looks"},
+          {
+            "eyes": {"any": "eyes"},
+            "mouth": {"any": "mouths"},
+            "color": {"any": "colors"},
+            "extras": {"some": "extras", "count": {"from": 1, "to": 3}},
+            "hp": {"from": 7600, "to": 9000},
+            "size": {"from": 82, "to": 94},
+            "speed": {"from": 80, "to": 115},
+            "gait": {"any": "gaits"},
+            "rest": {"from": 1.05, "to": 1.2},
+            "attacks": {"some": "moves", "count": {"from": 3, "to": 4}},
+            "boss": {
+              "title": {"join": [{"any": ["the", "", "", ""]}, {"any": "moods"}, {"any": "troubles"}]},
+              "taunt": {"any": "taunts"},
+              "farewell": {"any": "farewells"},
+              "shouts": {"some": "shouts", "count": {"from": 3, "to": 5}},
+              "furious": {"any": "furious"},
+              "auras": {"any": [[], ["gloom"], ["pull"], ["gloom", "pull"]]},
+              "phases": [
+                {"below": 0.65, "rest": {"from": 0.95, "to": 1.1}, "attacks": {"some": "moves", "count": {"from": 2, "to": 3}}},
+                {"below": 0.3, "rest": {"from": 0.85, "to": 0.95}, "attacks": {"some": "moves", "count": {"from": 2, "to": 3}}}
+              ]
+            }
+          }
+        ]
+      },
+      "guest": {"hp": {"from": 7600, "to": 9000}, "rest": {"from": 1.05, "to": 1.15}}
+    }
+  ],
+  "maps": {
+    "field": {
+      "walls": {"t": 3, "c": 4, "b": 4, "f": 2, "s": 2, "r": 1, "p": 2, "g": 3, "h": 3, "i": 3, "m": 3, "o": 3, "k": 3, "y": 1, "l": 2},
+      "kinds": {"from": 2, "to": 5},
+      "share": {"any": [{"from": 5, "to": 9}, {"from": 11, "to": 17}, {"from": 11, "to": 17}, {"from": 18, "to": 25}]},
+      "stamps": [
+        ["aaa.aaa", "a.....a", "a.....a", ".......", "a.....a", "aaa.aaa"],
+        ["aaaa..aaaa", "a........a", "a........a", "aaaa..aaaa"],
+        ["aaaaaaaa", "........", "........", "bbbbbbbb"],
+        ["aaa.aaa.aaa"],
+        ["a..a..a..a", "..........", "..........", "b..b..b..b"],
+        [".bb.", "baab", "baab", ".bb."],
+        ["..a..", "..a..", "aabaa", "..a..", "..a.."],
+        ["aaaaaa", "a.....", "a.bbbb", "a.....", "aaa..."],
+        ["a....", "aa...", ".aa..", "..aa.", "...aa"],
+        ["a.b.a.b", ".......", "b.a.b.a"],
+        ["aa...aa", "a.....a", ".......", "a.....a", "aa...aa"],
+        ["aabaa", "a...a", "a...a"],
+        ["aaaa", "...a", "...a", "...aaaa"],
+        ["aaa", "aaa", "bbb"],
+        ["aaa", "a.."],
+        ["aa", "aa"],
+        ["aba"],
+        ["b.b", "aaa"],
+        ["aaaa"],
+        ["ab", "ba"],
+        ["a"]
+      ]
+    },
+    "stage": {
+      "walls": {"r": 2, "p": 2, "t": 2, "s": 3, "f": 2, "g": 2, "h": 2, "i": 2, "m": 2, "o": 2, "y": 2, "l": 2},
+      "kinds": {"from": 2, "to": 3},
+      "share": {"from": 3, "to": 7},
+      "stamps": [["a"], ["aa"], ["a.a"], ["ab"], ["aa", "a."], ["a..a"], ["aba"]]
+    }
+  },
+  "guests": [
+    {
+      "key": "grump",
+      "role": "walker",
+      "enemy": {"body": "blob", "color": "grey", "eyes": "angry", "mouth": "frown", "theme": "mood", "hp": 24, "size": 24, "speed": 105, "gait": "wobble"}
+    },
+    {
+      "key": "email",
+      "role": "runner",
+      "enemy": {
+        "body": "envelope",
+        "color": "cream",
+        "eyes": "angry",
+        "mouth": "flat",
+        "extras": ["badge"],
+        "theme": "mail",
+        "hp": 12,
+        "size": 19,
+        "speed": 205,
+        "gait": "zigzag"
+      }
+    },
+    {
+      "key": "coffee",
+      "role": "thrower",
+      "enemy": {
+        "body": "mug",
+        "color": "cream",
+        "eyes": "sleepy",
+        "mouth": "gasp",
+        "extras": ["steam"],
+        "theme": "coffee",
+        "hp": 34,
+        "size": 23,
+        "speed": 95,
+        "gait": "keep_distance",
+        "rest": 2,
+        "range": 620,
+        "attacks": [{"type": "fan", "shot": "coffee", "count": 1, "speed": 270}]
+      }
+    },
+    {
+      "key": "alarm",
+      "role": "jumper",
+      "enemy": {
+        "body": "alarm",
+        "color": "red",
+        "eyes": "angry",
+        "mouth": "gasp",
+        "theme": "sleep",
+        "hp": 42,
+        "size": 25,
+        "speed": 140,
+        "gait": "hop",
+        "rest": 2.4,
+        "range": 250,
+        "attacks": [{"type": "ring", "shot": "orb", "count": 9, "speed": 205}]
+      }
+    },
+    {
+      "key": "meeting",
+      "role": "giant",
+      "enemy": {"body": "board", "color": "blue", "eyes": "angry", "mouth": "scowl", "theme": "office", "hp": 110, "size": 40, "speed": 62, "gait": "chase"},
+      "pieces": {
+        "count": 3,
+        "enemy": {
+          "body": "card",
+          "color": "sky",
+          "eyes": "angry",
+          "mouth": "flat",
+          "theme": "office",
+          "hp": 18,
+          "size": 19,
+          "speed": 165,
+          "gait": "wobble",
+          "name": "follow_up"
+        }
+      }
+    },
+    {
+      "key": "follow_up",
+      "role": "runner",
+      "enemy": {"body": "card", "color": "sky", "eyes": "angry", "mouth": "flat", "theme": "office", "hp": 18, "size": 19, "speed": 165, "gait": "wobble"}
+    },
+    {
+      "key": "worry",
+      "role": "runner",
+      "enemy": {"body": "orb", "color": "purple", "eyes": "wide", "mouth": "gasp", "theme": "thoughts", "hp": 9, "size": 15, "speed": 185, "gait": "wobble"}
+    },
+    {
+      "key": "anxiety",
+      "role": "boss",
+      "enemy": {
+        "body": "spiky",
+        "color": "purple",
+        "eyes": "many",
+        "mouth": "zigzag",
+        "theme": "thoughts",
+        "hp": 1800,
+        "size": 66,
+        "speed": 143,
+        "gait": "drift",
+        "rest": 1.3,
+        "attacks": [
+          {"type": "blink", "shot": "orb", "count": 15},
+          {"type": "fan", "shot": "question", "count": 5, "volleys": 3, "speed": 286},
+          {"type": "summon", "count": 3},
+          {"type": "spiral", "shot": "question", "arms": 3, "secs": 2.5, "speed": 215}
+        ],
+        "boss": {
+          "title": "anxiety",
+          "taunt": "what if you left the stove on?",
+          "farewell": "Anxiety left the chat!",
+          "shouts": ["WHAT IF?!", "THEY SAW THAT!", "DID I LOCK IT?", "WE NEED TO TALK", "SEEN 14:02. NO REPLY."]
+        }
+      }
+    },
+    {
+      "key": "deadline",
+      "role": "boss",
+      "enemy": {
+        "body": "clock",
+        "color": "red",
+        "eyes": "angry",
+        "mouth": "scowl",
+        "theme": "office",
+        "hp": 4400,
+        "size": 74,
+        "speed": 132,
+        "gait": "chase",
+        "rest": 1.23,
+        "attacks": [
+          {"type": "charge", "times": 3},
+          {"type": "ring", "shot": "digit", "count": 12, "volleys": 3, "speed": 220},
+          {"type": "beams", "hands": 2, "secs": 3.7, "long": true}
+        ],
+        "boss": {
+          "title": "deadline",
+          "taunt": "it was due yesterday",
+          "farewell": "Deadline cancelled!",
+          "shouts": ["TICK TOCK!", "EOD MEANS NOW!", "ASAP!!!", "ANY UPDATES?", "IT'S JUST ONE BUTTON"]
+        }
+      }
+    },
+    {
+      "key": "depression",
+      "role": "boss",
+      "enemy": {
+        "body": "cloud",
+        "color": "night",
+        "eyes": "sleepy",
+        "mouth": "frown",
+        "extras": ["party_hat", "tears"],
+        "theme": "mood",
+        "hp": 8200,
+        "size": 92,
+        "speed": 66,
+        "gait": "chase",
+        "rest": 1.16,
+        "attacks": [
+          {"type": "ring", "shot": "tear", "count": 12, "volleys": 4, "speed": 182},
+          {"type": "summon", "count": 4},
+          {"type": "rain", "style": "drops", "secs": 3.8}
+        ],
+        "boss": {
+          "title": "depression",
+          "taunt": "it has seen your backlog",
+          "farewell": "Sun's out, mon!",
+          "auras": ["gloom", "pull"],
+          "shouts": ["meh...", "why bother...", "stay in bed...", "everything is grey...", "*sigh*"]
+        }
+      }
+    },
+    {
+      "key": "monday",
+      "role": "boss",
+      "enemy": {
+        "body": "calendar",
+        "color": "cream",
+        "eyes": "angry",
+        "mouth": "scowl",
+        "extras": ["tie", "briefcase"],
+        "theme": "office",
+        "hp": 15200,
+        "size": 86,
+        "speed": 105,
+        "gait": "chase",
+        "rest": 1.0,
+        "attacks": [
+          {"type": "stomp", "shot": "page", "color": "red", "count": 20},
+          {"type": "rain", "style": "todo", "secs": 3.3},
+          {"type": "summon", "count": 4},
+          {"type": "spiral", "shot": "coffee", "arms": 5, "secs": 2.6, "speed": 226},
+          {"type": "fan", "shot": "page", "color": "red", "count": 8, "volleys": 4, "speed": 292}
+        ],
+        "boss": {
+          "title": "monday",
+          "taunt": "nobody invited it. it came anyway.",
+          "farewell": "It's Friday now!",
+          "furious": "NO WEEKEND FOR YOU!",
+          "shouts": ["QUICK SYNC?", "PER MY LAST EMAIL...", "CIRCLE BACK!", "STAND-UP IN 5!", "WHO BROKE PROD?", "LET'S TAKE IT OFFLINE", "YOU'RE ON MUTE!"]
+        }
+      }
+    },
+    {
+      "key": "ghost",
+      "role": "walker",
+      "enemy": {"body": "ghost", "color": "teal", "eyes": "worried", "mouth": "gasp", "theme": "home", "hp": 20, "size": 25, "speed": 115, "gait": "wobble"}
+    },
+    {
+      "key": "error",
+      "role": "thrower",
+      "enemy": {
+        "body": "monitor",
+        "color": "sky",
+        "eyes": "wide",
+        "mouth": "flat",
+        "extras": ["headphones"],
+        "theme": "tech",
+        "hp": 40,
+        "size": 27,
+        "speed": 80,
+        "gait": "keep_distance",
+        "rest": 2.5,
+        "range": 600,
+        "attacks": [{"type": "fan", "shot": "digit", "count": 2, "speed": 230}]
+      }
+    },
+    {
+      "key": "mosquito",
+      "role": "jumper",
+      "enemy": {
+        "body": "orb",
+        "color": "orange",
+        "eyes": "cyclops",
+        "mouth": "grin",
+        "extras": ["horns"],
+        "theme": "sleep",
+        "hp": 14,
+        "size": 17,
+        "speed": 170,
+        "gait": "zigzag",
+        "rest": 2.5,
+        "range": 300,
+        "attacks": [{"type": "charge", "times": 1}]
+      }
+    },
+    {
+      "key": "star_worker",
+      "role": "giant",
+      "enemy": {
+        "body": "star",
+        "color": "gold",
+        "eyes": "angry",
+        "mouth": "grin",
+        "extras": ["bow", "crown"],
+        "theme": "office",
+        "hp": 60,
+        "size": 32,
+        "speed": 90,
+        "gait": "hop"
+      },
+      "pieces": {
+        "count": 2,
+        "enemy": {
+          "body": "ghost",
+          "color": "teal",
+          "eyes": "worried",
+          "mouth": "gasp",
+          "theme": "home",
+          "hp": 20,
+          "size": 25,
+          "speed": 115,
+          "gait": "wobble",
+          "name": "ghost"
+        }
+      }
+    },
+    {
+      "key": "printer",
+      "role": "boss",
+      "enemy": {
+        "body": "monitor",
+        "color": "orange",
+        "eyes": "many",
+        "mouth": "zigzag",
+        "extras": ["steam", "tie"],
+        "theme": "tech",
+        "hp": 2050,
+        "size": 70,
+        "speed": 99,
+        "gait": "drift",
+        "rest": 1.16,
+        "attacks": [
+          {"type": "fan", "shot": "page", "count": 6, "volleys": 4, "speed": 264},
+          {"type": "rain", "style": "todo", "secs": 3.0},
+          {"type": "summon", "count": 3}
+        ],
+        "boss": {
+          "title": "the angry printer",
+          "taunt": "have you tried turning it off?",
+          "farewell": "Turned off and on again!",
+          "furious": "PAPER JAM!",
+          "shouts": ["PAPER JAM!", "UPDATING... 3%", "404: JOY NOT FOUND"]
+        }
+      }
+    },
+    {
+      "key": "manager",
+      "role": "boss",
+      "enemy": {
+        "body": "ghost",
+        "color": "purple",
+        "eyes": "cyclops",
+        "mouth": "scowl",
+        "extras": ["crown", "tie", "horns"],
+        "theme": "office",
+        "hp": 6700,
+        "size": 84,
+        "speed": 94,
+        "gait": "chase",
+        "rest": 1.08,
+        "attacks": [
+          {"type": "blink", "shot": "orb", "count": 16},
+          {"type": "beams", "hands": 3, "secs": 3},
+          {"type": "spiral", "shot": "coffee", "arms": 4, "secs": 2.4, "speed": 231},
+          {"type": "stomp", "shot": "question", "count": 16}
+        ],
+        "boss": {
+          "title": "haunted manager",
+          "taunt": "it is not angry, just disappointed",
+          "farewell": "Out of office forever!",
+          "auras": ["gloom"],
+          "furious": "GET A REAL JOB!",
+          "shouts": ["SHARE YOUR SCREEN!", "IS THIS A BAD TIME?", "ONE MORE THING..."]
+        }
+      }
+    },
+    {
+      "key": "snowflake",
+      "role": "runner",
+      "enemy": {
+        "body": "star",
+        "color": "sky",
+        "eyes": "worried",
+        "mouth": "gasp",
+        "extras": ["party_hat"],
+        "theme": "home",
+        "hp": 16,
+        "size": 20,
+        "speed": 120,
+        "gait": "zigzag"
+      }
+    },
+    {
+      "key": "last_needle",
+      "role": "boss",
+      "enemy": {
+        "body": "bare_fir",
+        "color": "green",
+        "eyes": "angry",
+        "mouth": "teeth",
+        "theme": "home",
+        "hp": 6200,
+        "size": 78,
+        "speed": 105,
+        "gait": "wobble",
+        "rest": 1.25,
+        "attacks": [
+          {"type": "rain", "style": "bauble", "color": "purple", "secs": 2.4, "every": 0.8},
+          {"type": "fan", "shot": "needle", "count": 7, "volleys": 2, "speed": 270, "spread": 0.13},
+          {"type": "ring", "shot": "needle", "count": 14, "volleys": 2, "speed": 210}
+        ],
+        "trail": {"style": "litter", "every": 0.65},
+        "boss": {
+          "title": "the last needle",
+          "taunt": "the holidays are over",
+          "farewell": "Happy new year, mon!",
+          "shouts": ["I HATE JANUARY.", "JUST ONE MORE NEEDLE!"],
+          "furious": "I WAS BEAUTIFUL TWO WEEKS AGO!",
+          "phases": [
+            {
+              "below": 0.75,
+              "rest": 1.15,
+              "attacks": [
+                {"type": "fan", "shot": "hunter", "count": 3, "volleys": 2, "speed": 190, "spread": 0.4, "every": 0.7},
+                {"type": "rain", "style": "bauble", "color": "purple", "secs": 2.6, "every": 0.65},
+                {"type": "ring", "shot": "needle", "count": 15, "volleys": 2, "speed": 220}
+              ]
+            },
+            {
+              "below": 0.5,
+              "rest": 1.05,
+              "attacks": [
+                {"type": "spiral", "shot": "needle", "arms": 3, "secs": 2.6, "speed": 210, "turn": 1.6},
+                {"type": "fan", "shot": "hunter", "count": 3, "volleys": 3, "speed": 200, "spread": 0.45, "every": 0.7},
+                {"type": "rain", "style": "bauble", "color": "purple", "secs": 2.6, "every": 0.55},
+                {"type": "charge", "times": 1}
+              ]
+            },
+            {
+              "below": 0.25,
+              "rest": 0.9,
+              "attacks": [
+                {"type": "charge", "times": 2},
+                {"type": "ring", "shot": "needle", "count": 16, "volleys": 3, "speed": 220},
+                {"type": "fan", "shot": "hunter", "count": 5, "volleys": 2, "speed": 205, "spread": 0.4, "every": 0.8},
+                {"type": "spiral", "shot": "needle", "arms": 4, "secs": 2.4, "speed": 210, "turn": 1.6}
+              ]
+            }
+          ],
+          "last": {"shout": "MAKE A WISH!", "shot": "ray", "color": "gold", "count": 5, "secs": 3.4, "speed": 430}
+        }
+      }
+    },
+    {
+      "key": "hungover_santa",
+      "role": "boss",
+      "enemy": {
+        "body": "hungover_santa",
+        "color": "red",
+        "eyes": "sleepy",
+        "mouth": "gasp",
+        "theme": "home",
+        "hp": 6200,
+        "size": 78,
+        "speed": 120,
+        "gait": "wobble",
+        "rest": 1.4,
+        "attacks": [
+          {"type": "beams", "hands": 3, "spread": 2.0944, "color": "purple", "secs": 3, "long": true},
+          {"type": "fan", "shot": "orb", "count": 5, "volleys": 2, "speed": 225, "spread": 0.24}
+        ],
+        "boss": {
+          "title": "hungover santa",
+          "taunt": "ho... ho... hic!",
+          "farewell": "See you next year, mon!",
+          "shouts": ["WHERE ARE MY REINDEER?", "HIC!", "WHO MOVED THE NORTH POLE?"],
+          "furious": "WHERE ARE MY PANTS?!",
+          "phases": [
+            {
+              "below": 0.66,
+              "rest": 1,
+              "attacks": [
+                {"type": "beams", "hands": 3, "spread": 2.0944, "color": "purple", "secs": 3.5, "long": true},
+                {"type": "spiral", "shot": "orb", "arms": 3, "secs": 2.5, "speed": 205, "turn": 1.6},
+                {"type": "charge", "times": 1}
+              ]
+            },
+            {
+              "below": 0.33,
+              "rest": 0.85,
+              "attacks": [{"type": "charge", "times": 3}, {"type": "charge", "times": 2}, {"type": "stomp", "shot": "orb", "count": 14}]
+            }
+          ]
+        }
+      }
+    },
+    {"key": "queue", "role": "boss", "enemy": {"body": "granny", "color": "purple", "eyes": "angry", "mouth": "frown", "theme": "queue", "hp": 5200, "size": 54, "speed": 230, "gait": "surround", "rest": 2.6, "attacks": [{"type": "fan", "shot": "ticket", "count": 5, "volleys": 2, "speed": 230}, {"type": "charge", "times": 1, "speed": 760}], "boss": {"title": "the queue", "taunt": "it was here before you", "farewell": "Number 99, please!", "furious": "WE ARE ALL IN A HURRY!", "shouts": ["I WAS HERE FIRST!", "WHO'S LAST?", "NO CUTTING!"], "tail": {"who": ["cap_guy", "bun_lady", "bald_man", "promo_guy", "curly_one", "bob_lady", "cap_guy", "bald_man", "bun_lady", "promo_guy"], "gap": 70, "shot": "ticket", "every": 6, "speed": 190}, "phases": [{"below": 0.6, "rest": 2.2, "attacks": [{"type": "charge", "times": 2, "speed": 820}, {"type": "ring", "shot": "page", "count": 14, "volleys": 2, "speed": 190}, {"type": "fan", "shot": "ticket", "count": 7, "volleys": 2, "speed": 240}]}, {"below": 0.1, "rest": 1.2, "attacks": [{"type": "stomp", "shot": "ticket", "count": 14}, {"type": "charge", "times": 3, "speed": 900}, {"type": "spiral", "shot": "ticket", "arms": 3, "secs": 2.2, "speed": 210}]}]}}, "line": {"cap_guy": {"body": "customer", "color": "gold", "eyes": "angry", "mouth": "frown", "extras": ["cap", "form"], "theme": "queue", "hp": 45, "size": 36, "speed": 105, "gait": "wobble"}, "bun_lady": {"body": "customer_lady", "color": "pink", "eyes": "angry", "mouth": "frown", "extras": ["bun"], "theme": "queue", "hp": 45, "size": 36, "speed": 105, "gait": "wobble"}, "bald_man": {"body": "customer", "color": "green", "eyes": "angry", "mouth": "frown", "extras": ["bald", "form"], "theme": "queue", "hp": 45, "size": 36, "speed": 105, "gait": "wobble"}, "promo_guy": {"body": "customer", "color": "sky", "eyes": "angry", "mouth": "frown", "extras": ["red_cap"], "theme": "queue", "hp": 45, "size": 36, "speed": 105, "gait": "wobble"}, "curly_one": {"body": "customer", "color": "orange", "eyes": "angry", "mouth": "frown", "extras": ["curls", "form"], "theme": "queue", "hp": 45, "size": 36, "speed": 105, "gait": "wobble"}, "bob_lady": {"body": "customer_lady", "color": "teal", "eyes": "angry", "mouth": "frown", "extras": ["bob"], "theme": "queue", "hp": 45, "size": 36, "speed": 105, "gait": "wobble"}}},
+    {"key": "misprint", "role": "runner", "enemy": {"body": "misprint", "color": "sky", "eyes": "angry", "mouth": "zigzag", "theme": "tech", "hp": 26, "size": 24, "speed": 170, "gait": "zigzag"}},
+    {"key": "printer_jam", "role": "boss", "enemy": {"body": "copier", "color": "cream", "eyes": "angry", "mouth": "zigzag", "theme": "tech", "hp": 6400, "size": 66, "speed": 90, "gait": "hop", "rest": 1.5, "attacks": [{"type": "fan", "shot": "page", "color": "red", "count": 6, "volleys": 3, "speed": 250, "every": 0.5, "spread": 0.16}, {"type": "rain", "style": "crumple", "secs": 2.6, "every": 0.3}, {"type": "spiral", "shot": "page", "color": "red", "arms": 2, "secs": 3.0, "speed": 215, "turn": 1.7, "every": 0.1, "warning": 1.6}], "boss": {"title": "printer jam", "taunt": "it worked until you needed it", "farewell": "Jam cleared!", "furious": "OVERHEATING!", "shouts": ["PAPER JAM!", "LOAD TRAY TWO!", "LOW ON CYAN!", "PRINT IT AGAIN!"], "phases": [{"below": 0.66, "rest": 1.3, "attacks": [{"type": "summon", "count": 3}, {"type": "fan", "shot": "page", "color": "red", "count": 7, "volleys": 3, "speed": 260, "every": 0.45, "spread": 0.16}, {"type": "rain", "style": "crumple", "secs": 3.0, "every": 0.24}, {"type": "spiral", "shot": "page", "color": "red", "arms": 3, "secs": 3.2, "speed": 215, "turn": -1.5, "every": 0.1, "warning": 1.4}]}, {"below": 0.3, "rest": 1.0, "attacks": [{"type": "stomp", "shot": "page", "color": "red", "count": 16}, {"type": "rain", "style": "crumple", "secs": 2.4, "every": 0.2}, {"type": "spiral", "shot": "page", "color": "red", "arms": 4, "secs": 2.6, "speed": 215, "turn": 1.3, "every": 0.1, "warning": 1.3}, {"type": "charge", "times": 2, "speed": 700}, {"type": "spiral", "shot": "page", "color": "red", "arms": 4, "secs": 2.6, "speed": 215, "turn": -1.3, "every": 0.1, "warning": 1.1}]}]}}}
+  ],
+  "welcome": 0.55
+}

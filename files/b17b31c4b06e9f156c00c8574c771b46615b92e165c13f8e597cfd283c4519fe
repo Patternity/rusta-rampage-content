@@ -1,0 +1,5 @@
+fn draw(g, shot) {
+    g.circ(0.0, 0.0, shot.r + 3.0, INK);
+    g.circ(0.0, 0.0, shot.r, shot.color);
+    g.circ(0.0, 0.0, shot.r * 0.5, WHITE);
+}

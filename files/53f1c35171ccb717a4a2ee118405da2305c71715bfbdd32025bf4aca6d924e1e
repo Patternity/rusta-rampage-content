@@ -1,0 +1,46 @@
+let SKIN = rgb(0.95, 0.2, 0.3);
+let DARK = rgb(0.7, 0.1, 0.22);
+
+fn glove(g, x, y, c) {
+    g.circ(x, y, 14.5, INK);
+    g.rect(x - 15, y, 12, 17, INK);
+    g.circ(x, y, 11.5, SKIN);
+    g.ell(x - 1, y - 9, 7, 4.6, INK);
+    g.ell(x - 1, y - 8.6, 5.2, 3, DARK);
+    g.rect(x - 15, y, 8, 13, c);
+    g.ell(x + 4, y - 3, 3, 4.5, fade(WHITE, 0.55));
+}
+
+fn draw(g, pop) {
+    glove(g, 8, 11, pop.color);
+    glove(g, 22, -3, pop.color);
+}
+
+fn swing(g, s) {
+    let out = s.reach * (0.3 + 0.6 * s.part);
+    let g = g.rotated(s.turn);
+    for i in 0..4 {
+        let y = (i - 1.5) * 11;
+        g.line([out * 0.35, y], [out - 12, y * 0.6], 4, fade(s.color, s.fade * 0.7));
+    }
+    let r = if s.special { 24 } else { 15 };
+    g.circ(out, 0, r + 3, fade(WHITE, s.fade * 0.7));
+    g.circ(out, 0, r, fade(SKIN, s.fade));
+    // Pow.
+    for i in 0..7 {
+        let a = (i - 3) * 0.42;
+        let far = r + 6 + s.faded * 14;
+        g.line([out + cos(a) * far, sin(a) * far], [out + cos(a) * (far + 11), sin(a) * (far + 11)], 3.4, fade(GOLD, s.fade));
+    }
+    if s.special {
+        g.heart(out, 0, 13, fade(WHITE, s.fade));
+    }
+}
+
+// Hearts that can not wait.
+fn aura(g, pop) {
+    for i in 0..5 {
+        let k = fract(pop.time * 0.9 + i * 0.2);
+        g.heart((i - 2) * 17 + sin(pop.time * 5.0 + i) * 4, 24 - k * 70, 6, fade(SKIN, 0.8 * (1.0 - k)));
+    }
+}

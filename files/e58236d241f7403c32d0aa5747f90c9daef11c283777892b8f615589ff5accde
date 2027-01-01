@@ -1,0 +1,19 @@
+// Hair with a bun on top.
+// Half a circle with the flat side down.
+let DOME = shape([[-10.00, -0.00], [-9.81, -1.95], [-9.24, -3.83], [-8.31, -5.56], [-7.07, -7.07], [-5.56, -8.31], [-3.83, -9.24], [-1.95, -9.81], [-0.00, -10.00], [1.95, -9.81], [3.83, -9.24], [5.56, -8.31], [7.07, -7.07], [8.31, -5.56], [9.24, -3.83], [9.81, -1.95], [10.00, -0.00]]);
+
+fn dome(g, w, h, y, c) {
+    g.moved(0, y).stretched(w / 10.0, h / 10.0).outline(DOME, c);
+}
+
+fn draw(g, face, time) {
+    let u = face.eye_r;
+    let y = face.eye_y - u * 0.9;
+    let h = y - face.top + u * 0.5;
+    let hair = rgb(0.52, 0.32, 0.22);
+    g.circ(-u * 1.1, face.top - u * 1.1, u * 1.75, INK);
+    g.circ(-u * 1.1, face.top - u * 1.1, u * 1.25, hair);
+    dome(g, face.side * 1.08 + u * 0.5, h + u * 0.55, y + u * 0.45, INK);
+    dome(g, face.side * 1.08, h, y - u * 0.05, hair);
+    g.line([u * 0.5, face.top + u * 0.1], [u * 0.8, y], u * 0.35, INK);
+}
