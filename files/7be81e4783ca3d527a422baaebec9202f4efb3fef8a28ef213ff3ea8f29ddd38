@@ -1,0 +1,93 @@
+{
+  "names": {
+    "legend": "rusta legend",
+    "furniture": "furniture", "lighting": "lighting", "music": "music", "plants": "plants", "decor": "decor", "trophies": "trophies", "pets": "pets", "common": "common", "uncommon": "uncommon", "rare": "rare", "epic": "epic", "legendary": "legendary", "mythic": "mythic", "chill": "chill", "focus": "focus", "obsession": "obsession", "blaster": "blaster"
+  },
+  "titles": [
+    "a", "alarm", "ancient", "and", "angry", "another", "anxiety", "awkward", "backlog", "bad", "beach", "big",
+    "bill", "blues", "boredom", "boss", "broken", "budget", "bug", "bus", "calendar", "chaos", "coffee", "cold",
+    "commute", "cosmic", "crowd", "daily", "dark", "day", "deadline", "delivery", "depression", "dishes", "doom",
+    "doubt", "dread", "email", "empty", "endless", "error", "eternal", "evil", "exam", "family", "fear", "final",
+    "flat", "flu", "forgotten", "fridge", "friday", "from", "giant", "gloom", "grey", "group", "grumpy", "guilt",
+    "gym", "hangover", "haunted", "headache", "hell", "homework", "hour", "house", "hungry", "in", "insomnia",
+    "invoice", "island", "jealousy", "jungle", "karma", "king", "kitchen", "laundry", "lag", "last", "late",
+    "laziness", "legacy", "little", "loneliness", "lost", "mad", "manager", "meeting", "melancholy", "merge",
+    "midnight", "monday", "mood", "morning", "mosquito", "mother", "neighbor", "never", "night", "noise",
+    "notification", "of", "office", "old", "open", "overthinking", "panic", "paperwork", "password", "phone",
+    "pirate", "plan", "printer", "procrastination", "production", "queen", "queue", "rain", "rampage", "regret",
+    "rent", "report", "return", "royal", "rush", "sad", "school", "secret", "shame", "shopping", "silent", "small",
+    "socks", "space", "spreadsheet", "standup", "storm", "stress", "summer", "sunday", "super", "taxes", "the",
+    "ticket", "tired", "toaster", "traffic", "tropical", "tuesday", "ultimate", "uncle", "under", "unpaid",
+    "update", "very", "vibes", "vs", "weather", "wednesday", "week", "wifi", "winter", "with", "work", "zoom", "needle",
+    "cave", "city", "desert", "forest", "garden", "glacier", "lagoon", "mountain", "museum", "orchard", "parking", "reef", "ruins", "station", "swamp", "temple", "volcano", "moon", "lot",
+    "hungover", "santa"
+  ],
+  "taunts": [
+    "what if you left the stove on?", "it was due yesterday", "it has seen your backlog",
+    "nobody invited it. it came anyway.", "it knows your browser history", "it replied to all",
+    "it has five more questions", "it will only take a minute", "your free trial has ended",
+    "it is not angry, just disappointed", "have you tried turning it off?", "it ate your leftovers",
+    "it was here before you", "please hold. your call is important.", "it liked your photo from 2011",
+    "it brought a slide deck", "it forgot why it came here", "it parks across two spots", "it chews very loudly",
+    "it needs you to update everything", "it says it is fine. it is not fine.",
+    "it remembers what you said in school", "terms and conditions apply", "it never washes its cup",
+    "it starts drilling at seven", "the holidays are over",
+    "ho... ho... hic!"
+  ],
+  "shouts": [
+    "WHAT IF?!", "THEY SAW THAT!", "DID I LOCK IT?", "WE NEED TO TALK", "SEEN 14:02. NO REPLY.", "TICK TOCK!",
+    "EOD MEANS NOW!", "ASAP!!!", "ANY UPDATES?", "IT'S JUST ONE BUTTON", "meh...", "why bother...",
+    "stay in bed...", "everything is grey...", "*sigh*", "QUICK SYNC?", "PER MY LAST EMAIL...", "CIRCLE BACK!",
+    "STAND-UP IN 5!", "WHO BROKE PROD?", "LET'S TAKE IT OFFLINE", "YOU'RE ON MUTE!", "NO WEEKEND FOR YOU!",
+    "404: JOY NOT FOUND", "PAPER JAM!", "WRONG PASSWORD!", "INSUFFICIENT FUNDS!", "YOUR CALL IS IMPORTANT",
+    "UPDATING... 3%", "WHO ATE MY YOGURT?", "SMILE FOR THE CAMERA!", "IS THIS A BAD TIME?", "SHARE YOUR SCREEN!",
+    "ONE MORE THING...", "BE THERE IN 5 MINUTES", "WORKS ON MY MACHINE!", "MERGE CONFLICT!", "GET A REAL JOB!",
+    "WHEN ARE YOU GETTING MARRIED?", "EAT YOUR SOUP!", "MIND THE GAP!", "RUSH HOUR!", "BZZZZZ!",
+    "UNEXPECTED ITEM!", "PLEASE TAKE A SEAT", "RENT IS DUE!", "MAKE A WISH!", "I WAS BEAUTIFUL TWO WEEKS AGO!", "I HATE JANUARY.", "JUST ONE MORE NEEDLE!",
+    "WHERE ARE MY REINDEER?", "HIC!", "WHO MOVED THE NORTH POLE?", "WHERE ARE MY PANTS?!"
+  ],
+  "farewells": [
+    "Anxiety left the chat!", "Deadline cancelled!", "Sun's out, mon!", "It's Friday now!",
+    "Unsubscribed for good!", "Problem solved itself!", "Turned off and on again!", "Paid in full!",
+    "Closed as won't fix!", "Meeting cancelled!", "Out of office forever!", "Sweet dreams!", "Peace and quiet!",
+    "Case closed, mon!", "Back to the beach!", "Happy new year, mon!",
+    "See you next year, mon!"
+  ],
+  "kills": [
+    "Don't worry!", "Chill, bro!", "Be happy!", "Irie!", "One love!", "No stress!", "Good vibes!", "Bye, Karen!",
+    "Hug delivered!", "Mood: improved!", "Namaste, sucka!", "Go touch grass!", "Therapy complete!", "Breathe out!",
+    "Serotonin!", "Take a nap!", "Easy, mon!", "Bad vibe? Denied!", "Hakuna moo-tata!", "Everything is a beach!"
+  ],
+  "themes": {
+    "mood": ["Grump dumped!", "Smile, it's free!", "Frown upside down!"],
+    "office": ["Could've been an email!", "Meeting adjourned!", "Camera off!", "Declined!", "Out of office!"],
+    "mail": ["Unsubscribed!", "Marked as spam!", "Inbox zero!", "Reply none!"],
+    "coffee": ["Decaf'd!", "Tea time!", "Spilled the beans!"],
+    "sleep": ["Snoozed forever!", "5 more years!", "Alarm? What alarm?"],
+    "thoughts": ["What if it's fine?", "Overthought!", "Shhh!"],
+    "tech": ["Have you tried off?", "Force quit!", "Rolled back!", "Uninstalled!"],
+    "home": ["Dishes can wait!", "Not my turn!", "Neighbors pacified!"]
+  },
+  "barks": {
+    "wave": ["Wave chilled!", "Vibes restored!", "Irie, mon!"],
+    "furious": ["Grrr!", "Not today!", "I'm fine!", "So done!"],
+    "risen_boss": ["Not so fast!", "Once more!", "I got up again!"],
+    "hurt": ["Not irie!", "My dreads!", "Ouch, mon!", "Harsh, mon!", "Rude!"],
+    "vibed_boss": ["Ew, positivity!", "Stop smiling!", "My aura!"],
+    "sweetie": ["You deserve a treat!", "Good job, sweetie!", "Stay happy!", "Made with love!"]
+  },
+  "says": {
+    "combo": "{}x irie!", "good_vibes": "Good Vibes Only!", "revived": "Rise up!", "second_breath": "second breath!",
+    "tilt": "Tilt! Stand close!", "glitch": "Factory glitch!", "mango": "Mango!",
+    "vibes": "Pure vibes!", "treat": "Yummy!", "heart": "One more heart!", "came_along": "{} came along",
+    "fire_lit": "bonfire lit", "fire_out": "bonfire out", "at_fire": "so warm!", "at_door": "let's go!",
+    "at_mat": "ommm", "not_mine": "just looking!",
+    "signed": "one of a kind, signed by rusta",
+    "bought": "paid for in full"
+  },
+  "traits": {
+    "patterns": ["plain", "striped", "dotted", "zigzag", "checkered", "flowery"],
+    "materials": ["plush", "velvet", "bamboo", "copper", "glass"],
+    "effects": ["sparkling", "glowing", "color shifting", "bubbling"]
+  }
+}
